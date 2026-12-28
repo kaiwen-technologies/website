@@ -1,0 +1,9 @@
+packages:
+  - .
+allowBuilds:
+  esbuild: true
+  sharp: true
+minimumReleaseAgeExclude:
+  - "@kaiwen-ui/core@0.1.1"
+  - "@kaiwen-ui/tokens@0.1.1"
+  - "@kaiwen-ui/web@0.1.1"

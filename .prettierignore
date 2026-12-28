@@ -1,0 +1,10 @@
+dist/
+dist-preview/
+.astro/
+public/
+pnpm-lock.yaml
+src/data/generated/
+reports/
+test-results/
+playwright-report/
+
