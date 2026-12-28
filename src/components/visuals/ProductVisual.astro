@@ -1,0 +1,62 @@
+---
+/**
+ * The panel that represents a product. A product without a drawing or a screenshot gets its logo,
+ * or the Kaiwen mark, on its tone, so a new record needs no new component.
+ */
+import { Image } from "astro:assets";
+import team from "../../assets/products/agent-team.webp";
+import type { Locale } from "../../config/site.ts";
+import type { Product } from "../../lib/data.ts";
+import Mark from "../ui/Mark.astro";
+import DropVisual from "./DropVisual.astro";
+import GatewayVisual from "./GatewayVisual.astro";
+import NotifyVisual from "./NotifyVisual.astro";
+import QuantizationVisual from "./QuantizationVisual.astro";
+import ThemedImage from "./ThemedImage.astro";
+
+interface Props {
+  product: Product;
+  locale: Locale;
+  /** Load at once when the panel is at the top of a page. */
+  eager?: boolean;
+  sizes?: string;
+  class?: string;
+}
+const { product, locale, eager = false, sizes = "(min-width: 80rem) 76rem, 94vw", class: className } = Astro.props;
+const Drawing = { gateway: GatewayVisual, quantization: QuantizationVisual, notify: NotifyVisual, drop: DropVisual, agent: null, ui: null }[
+  product.visual ?? "agent"
+];
+const shot = product.gallery[0];
+---
+
+<div data-tone={product.tone} class:list={["blade bg-tone text-tone-ink flex min-h-0 flex-col justify-center overflow-hidden", className]}>
+  {product.visual === "agent" ? (
+    <Image
+      src={team}
+      alt={locale === "tr" ? "Kaiwen Agent maskot ekibi: her biri farklı renkte altı robot" : "The Kaiwen Agent mascot team: six robots, each in its own color"}
+      widths={[480, 800, 1200, 1800]}
+      sizes={sizes}
+      quality={80}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : undefined}
+      class="mx-auto h-auto w-full max-w-5xl px-[4%] pt-[6%]"
+    />
+  ) : product.visual === "ui" && shot ? (
+    <ThemedImage
+      light={shot.light}
+      dark={shot.dark}
+      alt={shot.alt[locale]}
+      sizes={sizes}
+      eager={eager}
+      class="mt-[7%] ml-[8%] w-[98%] max-w-none rounded-tl-lg shadow-floating"
+    />
+  ) : Drawing ? (
+    <div class="mx-auto w-full max-w-2xl px-[3%] py-[5%]">
+      <Drawing locale={locale} />
+    </div>
+  ) : (
+    <div class="flex aspect-video items-center justify-center">
+      {product.logo ? <Image src={product.logo} alt="" width={160} class="h-32 w-auto" /> : <Mark class="h-32 w-auto" />}
+    </div>
+  )}
+</div>

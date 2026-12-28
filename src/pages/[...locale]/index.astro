@@ -1,0 +1,197 @@
+---
+import DownloadPanel from "../../components/product/DownloadPanel.astro";
+import ProductHeading from "../../components/product/ProductHeading.astro";
+import Badge from "../../components/ui/Badge.astro";
+import Button from "../../components/ui/Button.astro";
+import Command from "../../components/ui/Command.astro";
+import HeroMark from "../../components/visuals/HeroMark.astro";
+import ProductVisual from "../../components/visuals/ProductVisual.astro";
+import ResearchChart from "../../components/visuals/ResearchChart.astro";
+import { profiles } from "../../config/contact.ts";
+import type { Locale } from "../../config/site.ts";
+import { formatDate, useTranslations, type UiKey } from "../../i18n/index.ts";
+import { en } from "../../i18n/en.ts";
+import Base from "../../layouts/Base.astro";
+import { getProducts, getReleases, getResearch, isApplication, packagesOf } from "../../lib/data.ts";
+import { href, localePaths } from "../../lib/paths.ts";
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const products = await getProducts();
+const featured = products.filter((product) => product.featured);
+const [first, ...tools] = featured.filter((product) => !isApplication(product));
+const applications = featured.filter(isApplication);
+const research = (await getResearch())[0];
+const releases = await getReleases();
+// The newest release of each product, so one busy project cannot fill the list.
+const latest = releases.filter((item, index) => releases.findIndex((other) => other.product.id === item.product.id) === index).slice(0, 5);
+const needs = products.flatMap((product) => {
+  const key = `home.need.${product.id.replace("kaiwen-", "")}`;
+  return key in en ? [{ product, need: t(key as UiKey) }] : [];
+});
+---
+
+<Base locale={locale} path="/" title={t("home.title")} description={t("home.description")}>
+  <script is:inline slot="head">
+    // Links to the first version of this site kept the page after a hash.
+    {
+      const old = { projects: "products/", about: "about/", proposal: "contact/", "privacy/campus-meal": "privacy-policy.html" };
+      const target = old[location.hash.replace(/^#\/|\/$/g, "")];
+      if (target) location.replace(new URL(target, location.href.split("#")[0]));
+    }
+  </script>
+
+  <section class="wrap grid items-center gap-x-10 gap-y-12 pt-10 pb-(--section) lg:min-h-[min(46rem,calc(100dvh-var(--header-height)))] lg:grid-cols-[1.1fr_1fr] lg:py-10">
+    <div>
+      <h1 class="text-hero" data-pagefind-meta="title">
+        {t("home.headline")}
+      </h1>
+      <p class="text-lead text-muted-foreground mt-6 max-w-[36rem]">{t("home.lead")}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href={href("/products/", locale)}>{t("home.browse")}</Button>
+        <Button href={profiles[0]!.url} variant="outline">
+          {t("home.source")}
+        </Button>
+      </div>
+    </div>
+    <HeroMark locale={locale} />
+  </section>
+
+  <div class="wrap grid gap-y-20 lg:gap-y-28">
+    {first && (
+      <article class="grid gap-6">
+        <ProductVisual product={first} locale={locale} />
+        <div class="grid gap-x-12 gap-y-4 lg:grid-cols-[1.4fr_1fr]">
+          <ProductHeading product={first} locale={locale} as="h2" />
+          {packagesOf(first)[0]?.command && (
+            <div class="self-end">
+              <Command command={packagesOf(first)[0]!.command!} locale={locale} />
+            </div>
+          )}
+        </div>
+      </article>
+    )}
+    {tools.map((product, index) => (
+      <article class="grid items-center gap-x-14 gap-y-6 lg:grid-cols-12">
+        <ProductVisual
+          product={product}
+          locale={locale}
+          sizes="(min-width: 64rem) 46rem, 94vw"
+          class:list={["min-h-[16rem] lg:col-span-7", index % 2 === 1 && "lg:order-last"].join(" ")}
+        />
+        <ProductHeading product={product} locale={locale} as="h2" class="lg:col-span-5">
+          {packagesOf(product)[0]?.command && (
+            <div class="mt-5">
+              <Command command={packagesOf(product)[0]!.command!} locale={locale} />
+            </div>
+          )}
+        </ProductHeading>
+      </article>
+    ))}
+  </div>
+
+  {applications.length > 0 && (
+    <section class="bg-surface mt-(--section)">
+      <div class="wrap section-gap">
+        <h2 class="text-section">{t("home.desktop.title")}</h2>
+        <p class="text-lead text-muted-foreground mt-3">{t("home.desktop.body")}</p>
+        <div class="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
+          {applications.map((product) => (
+            <article class="flex flex-col gap-6">
+              <ProductVisual product={product} locale={locale} sizes="(min-width: 48rem) 38rem, 94vw" />
+              <ProductHeading product={product} locale={locale} class="flex-1" />
+              <DownloadPanel product={product} locale={locale} />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {research && (
+    <section class="wrap section-gap grid items-center gap-x-14 gap-y-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <h2 class="text-section">{research.title[locale]}</h2>
+        <p class="text-lead text-muted-foreground mt-4">{research.summary[locale]}</p>
+        <p class="text-note text-muted-foreground mt-4">{research.attribution[locale]}</p>
+        <Button href={href(`/research/${research.slug}/`, locale)} variant="outline" class="mt-6">
+          {t("research.read")}
+        </Button>
+      </div>
+      {research.measurements && (
+        <div class="min-w-0 lg:col-span-7">
+          <ResearchChart measurements={research.measurements} locale={locale} />
+        </div>
+      )}
+    </section>
+  )}
+
+  <section class="wrap grid gap-x-14 gap-y-8 border-t pt-16 pb-(--section) lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <h2 class="text-section">{t("home.ecosystem.title")}</h2>
+      <p class="text-muted-foreground mt-4">{t("home.ecosystem.body")}</p>
+    </div>
+    <dl class="lg:col-span-7">
+      <div class="text-note text-muted-foreground hidden grid-cols-2 gap-6 pb-2 lg:grid-cols-[1.6fr_1fr] sm:grid" aria-hidden="true">
+        <span>{t("home.ecosystem.need")}</span>
+        <span>{t("home.ecosystem.use")}</span>
+      </div>
+      {needs.map(({ product, need }) => (
+        <div class="grid items-center gap-x-6 border-t py-2 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr]">
+          <dt>{need}</dt>
+          <dd>
+            <a
+              href={href(`/products/${product.slug}/`, locale)}
+              class="font-display inline-flex min-h-11 items-center gap-2.5 font-semibold hover:underline hover:underline-offset-4"
+            >
+              <span data-tone={product.tone} aria-hidden="true" class="bg-tone size-4 rounded-[2px_7px_2px_7px]" />
+              {product.name}
+            </a>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap grid gap-x-14 gap-y-16 border-t py-16 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <h2 class="text-section">{t("home.releases.title")}</h2>
+      <ul class="mt-6 divide-y border-y">
+        {latest.map(({ product, release }) => (
+          <li class="flex flex-wrap items-center gap-x-4 gap-y-0.5 py-3">
+            <a href={release.url} class="min-w-0 font-medium hover:underline">
+              {product.name}{" "}
+              <span class="font-normal" data-numeric>
+                {release.tag}
+              </span>
+            </a>
+            {release.prerelease && <Badge>{t("release.prerelease")}</Badge>}
+            <time datetime={release.publishedAt} class="text-note text-muted-foreground sm:ms-auto">
+              {formatDate(release.publishedAt, locale)}
+            </time>
+          </li>
+        ))}
+      </ul>
+      <a href={href("/changelog/", locale)} class="text-link mt-3 inline-flex min-h-11 items-center">
+        {t("home.releases.all")}
+      </a>
+    </div>
+    <div class="lg:col-span-5">
+      <h2 class="text-section">{t("home.founder.title")}</h2>
+      <p class="text-muted-foreground mt-6">{t("home.founder.body")}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <Button href={href("/me/", locale)} variant="outline">
+          {t("home.founder.link")}
+        </Button>
+        <Button href={href("/contact/", locale)} variant="outline">
+          {t("nav.contact")}
+        </Button>
+      </div>
+    </div>
+  </section>
+</Base>

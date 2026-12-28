@@ -1,0 +1,124 @@
+---
+import { Download } from "@lucide/astro";
+import Button from "../../components/ui/Button.astro";
+import { channels, curriculumVitae, profiles } from "../../config/contact.ts";
+import { experience, products as productIds, projects, skills } from "../../config/founder.ts";
+import { site, type Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import Base from "../../layouts/Base.astro";
+import { getProducts } from "../../lib/data.ts";
+import { href, localePaths, withBase } from "../../lib/paths.ts";
+import { person } from "../../lib/seo.ts";
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const published = await getProducts();
+const own = productIds.flatMap((id) => published.find((product) => product.id === id) ?? []);
+const email = channels.find((channel) => channel.id === "collaboration")!.email;
+---
+
+<Base
+  locale={locale}
+  path="/me/"
+  title={t("me.title")}
+  description={t("me.description")}
+  image="me"
+  crumbs={[{ label: t("nav.founder"), path: "/me/" }]}
+  jsonLd={[{ "@type": "ProfilePage", mainEntity: person(t("me.role")) }]}
+>
+  <header class="wrap grid gap-x-14 gap-y-8 pt-8 pb-16 sm:pt-12 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      <h1 class="text-hero" data-pagefind-meta="title">
+        {site.founder}
+      </h1>
+      <p class="font-display mt-3 text-[1.25rem] font-medium">{t("me.role")}</p>
+      <p class="text-lead text-muted-foreground reading mt-6">{t("me.lead")}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href={`mailto:${email}`}>{t("me.contact")}</Button>
+        {curriculumVitae && (
+          <Button href={withBase(curriculumVitae)} variant="outline" download>
+            <Download size={16} aria-hidden="true" />
+            {t("me.cv")}
+          </Button>
+        )}
+        {profiles
+          .filter((profile) => profile.scope === "founder")
+          .map((profile) => (
+            <Button href={profile.url} variant="outline" rel="me">
+              {profile.label}
+            </Button>
+          ))}
+      </div>
+    </div>
+  </header>
+
+  <section class="bg-surface">
+    <div class="wrap section-gap">
+      <h2 class="text-section">{t("me.work")}</h2>
+      <p class="text-lead text-muted-foreground mt-3">{t("me.workBody")}</p>
+      <ul class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {own.map((product) => (
+          <li>
+            <span data-tone={product.tone} aria-hidden="true" class="bg-tone block h-9 w-8 rounded-[4px_13px_4px_13px]" />
+            <h3 class="mt-3 text-[1.125rem]">
+              <a href={href(`/products/${product.slug}/`, locale)} class="hover:underline hover:underline-offset-4">
+                {product.name}
+              </a>
+            </h3>
+            <p class="text-muted-foreground mt-1">{product.tagline[locale]}</p>
+          </li>
+        ))}
+        {projects.map((project) => (
+          <li>
+            <span aria-hidden="true" class="border-foreground block h-9 w-8 rounded-[4px_13px_4px_13px] border-2" />
+            <h3 class="mt-3 text-[1.125rem]">
+              <a href={project.url} class="hover:underline hover:underline-offset-4">
+                {project.name}
+              </a>
+            </h3>
+            <p class="text-muted-foreground mt-1">{project.description[locale]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap grid gap-x-14 gap-y-8 pt-(--section) lg:grid-cols-12">
+    <h2 class="text-section lg:col-span-4">{t("me.experience")}</h2>
+    <ol class="divide-y border-y lg:col-span-8">
+      {experience.map((item) => (
+        <li class="grid gap-x-8 gap-y-1 py-6 sm:grid-cols-[9rem_1fr]">
+          <p class="text-note text-muted-foreground sm:pt-0.5">{item.period[locale]}</p>
+          <div>
+            <h3 class="text-[1.125rem]">{item.title[locale]}</h3>
+            <p class="text-muted-foreground mt-1">{item.description[locale]}</p>
+            {item.links && (
+              <p class="text-note flex flex-wrap gap-x-5">
+                {item.links.map((link) => (
+                  <a href={link.url} class="text-link inline-flex min-h-11 items-center">
+                    {link.label}
+                  </a>
+                ))}
+              </p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="wrap section-gap grid gap-x-14 gap-y-8 lg:grid-cols-12">
+    <h2 class="text-section lg:col-span-4">{t("me.skills")}</h2>
+    <dl class="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:col-span-8">
+      {skills.map((skill) => (
+        <div>
+          <dt class="font-semibold">{skill.area[locale]}</dt>
+          <dd class="text-muted-foreground mt-1">{skill.items}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</Base>

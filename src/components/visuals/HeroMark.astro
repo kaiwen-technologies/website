@@ -1,0 +1,95 @@
+---
+/**
+ * The Kaiwen mark at full size. Each blade is a window onto one product and links to its page.
+ * The approval card and the waveform are skewed to the slope of the blade they sit in.
+ */
+import { getImage } from "astro:assets";
+import lead from "../../assets/products/agent-lead.webp";
+import { blades } from "../../config/mark.ts";
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import { href } from "../../lib/paths.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const mascot = await getImage({ src: lead, width: 392, format: "webp", quality: 82 });
+const bars = [0.3, 0.55, 0.85, 0.5, 0.95, 0.65, 0.35, 0.75, 1, 0.6, 0.4, 0.8, 0.5, 0.25, 0.6, 0.9, 0.55, 0.3];
+---
+
+<svg viewBox="-34 -30 685 800" role="group" aria-label={t("home.mark")} class="hero-mark mx-auto h-auto w-full max-w-[34rem]">
+  <defs>
+    <clipPath id="blade-stem">
+      <path d={blades.stem}></path>
+    </clipPath>
+    <clipPath id="blade-upper">
+      <path d={blades.upper}></path>
+    </clipPath>
+    <clipPath id="blade-lower">
+      <path d={blades.lower}></path>
+    </clipPath>
+  </defs>
+
+  <a href={href("/products/agent/", locale)} aria-label="Kaiwen Agent" class="blade-link" data-tone="blue" style="--from: -34px, 0px; --out: -10px, 0px">
+    <g clip-path="url(#blade-stem)">
+      <path d={blades.stem} class="fill-tone-deep"></path>
+      <image href={mascot.src} x="-34" y="92" width="286" height="511" />
+    </g>
+    <path d={blades.stem} class="ring-path"></path>
+  </a>
+
+  <a href={href("/products/ui/", locale)} aria-label="Kaiwen UI" class="blade-link" data-tone="purple" style="--from: 26px, -16px; --out: 8px, -5px">
+    <g clip-path="url(#blade-upper)">
+      <path d={blades.upper} class="fill-tone"></path>
+      <g transform="translate(262 196) skewY(-30.7)" aria-hidden="true">
+        <rect x="52" y="30" width="262" height="122" rx="10" class="fill-background"></rect>
+        <circle cx="76" cy="55" r="7" class="fill-tone-deep"></circle>
+        <rect x="92" y="50" width="118" height="10" rx="5" class="fill-foreground"></rect>
+        <rect x="70" y="76" width="226" height="22" rx="4" class="fill-surface"></rect>
+        <rect x="80" y="84" width="92" height="6" rx="3" class="fill-muted-foreground"></rect>
+        <rect x="222" y="110" width="74" height="28" rx="6" class="fill-foreground"></rect>
+        <path d="m250 124 6 6 11-12" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="stroke-background"></path>
+        <rect x="140" y="111" width="72" height="26" rx="6" fill="none" stroke-width="2" class="stroke-input"></rect>
+      </g>
+    </g>
+    <path d={blades.upper} class="ring-path"></path>
+  </a>
+
+  <a href={href("/products/gateway/", locale)} aria-label="Kaiwen Gateway" class="blade-link" data-tone="green" style="--from: 26px, 16px; --out: 8px, 5px">
+    <g clip-path="url(#blade-lower)">
+      <path d={blades.lower} class="fill-tone"></path>
+      <g transform="translate(262 460) skewY(30.7)" class="fill-tone-ink">
+        {bars.map((height, index) => (
+          <rect x={14 + index * 19.5} y={8 - height * 58} width="9" height={height * 116} rx="4.5" />
+        ))}
+      </g>
+    </g>
+    <path d={blades.lower} class="ring-path"></path>
+  </a>
+</svg>
+
+<style>
+  .blade-link {
+    outline: none;
+    transition: transform 240ms var(--ease);
+    animation: assemble 700ms var(--ease) backwards;
+  }
+  .blade-link:is(:hover, :focus-visible) {
+    transform: translate(var(--out));
+  }
+  .ring-path {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 6;
+  }
+  .blade-link:focus-visible .ring-path {
+    stroke: var(--ring);
+  }
+  @keyframes assemble {
+    from {
+      transform: translate(var(--from));
+    }
+  }
+</style>

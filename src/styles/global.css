@@ -1,0 +1,195 @@
+@import "tailwindcss" source(none);
+@import "../../node_modules/@kaiwen-ui/web/dist/styles/shadcn.css";
+@import "../../node_modules/@kaiwen-ui/web/dist/styles/tokens.generated.css";
+@import "./tokens.css";
+
+@source "../**/*.{astro,ts,tsx}";
+/* Only the Kaiwen UI files this site uses. Scanning the whole library would ship every component's CSS. */
+@source "../../node_modules/@kaiwen-ui/web/dist/ui/{button,badge}.js";
+@source "../../node_modules/@kaiwen-ui/web/dist/ai/{tools,status}.js";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Funnel Sans Variable", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Funnel Display Variable", "Funnel Sans Variable", system-ui, sans-serif;
+  --color-tone: var(--tone);
+  --color-tone-ink: var(--tone-ink);
+  --color-tone-deep: var(--tone-deep);
+  --text-note: 0.875rem;
+  --text-note--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.5;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.25;
+  --text-section: clamp(1.75rem, 1.35rem + 1.7vw, 2.5rem);
+  --text-section--line-height: 1.12;
+  --text-hero: clamp(2.375rem, 1.6rem + 3.1vw, 3.75rem);
+  --text-hero--line-height: 1.04;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  /* Forms that only work with JavaScript. Hiding them here instead of showing them later keeps the page from jumping. */
+  html:not(.js) [data-needs-script] {
+    display: none;
+  }
+  /* Grid items may shrink below their content, so a long command scrolls in its own box. */
+  :where(.grid) > * {
+    min-width: 0;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  main:focus {
+    outline: none;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--ring) 30%, transparent);
+  }
+  time,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+  dialog {
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    color: inherit;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+@utility section-gap {
+  padding-block: var(--section);
+}
+@utility blade {
+  border-radius: var(--blade);
+}
+@utility blade-small {
+  border-radius: var(--blade-small);
+}
+@utility reading {
+  max-width: var(--reading-width);
+}
+@utility text-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  transition: text-decoration-color var(--k-duration-base);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@layer components {
+  /* Rendered Markdown: release notes and journal articles. */
+  .prose > * + * {
+    margin-top: 1em;
+  }
+  .prose :is(h2, h3, h4) {
+    margin-top: 1.8em;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .prose :is(ul, ol) {
+    padding-inline-start: 1.35em;
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li + li {
+    margin-top: 0.35em;
+  }
+  .prose a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .prose code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  .prose :is(pre, table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .prose pre {
+    padding: 1rem;
+    border-radius: var(--k-radius-lg);
+    background: var(--surface);
+  }
+  .prose :is(td, th) {
+    padding: 0.4rem 0.9rem 0.4rem 0;
+    text-align: start;
+    vertical-align: top;
+  }
+  .prose blockquote {
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--border);
+  }
+  .notes :is(h3, h4, h5) {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

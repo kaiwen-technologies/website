@@ -1,0 +1,52 @@
+---
+import type { Locale } from "../../config/site.ts";
+import { formatDate, formatNumber, useTranslations } from "../../i18n/index.ts";
+import type { packagesOf } from "../../lib/data.ts";
+import Badge from "../ui/Badge.astro";
+import Command from "../ui/Command.astro";
+
+interface Props {
+  item: ReturnType<typeof packagesOf>[number];
+  locale: Locale;
+}
+const { item, locale } = Astro.props;
+const t = useTranslations(locale);
+const { verified } = item;
+---
+
+<div class="min-w-0">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+    <h3 class="font-sans text-body font-semibold tracking-normal [overflow-wrap:anywhere]" translate="no">
+      {verified ? (
+        <a href={verified.url} class="hover:underline">
+          {item.name}
+        </a>
+      ) : (
+        item.name
+      )}
+    </h3>
+    <span class="text-note text-muted-foreground" data-numeric>
+      {t(`registry.${item.registry}`)}
+      {verified && ` ${verified.version}`}
+    </span>
+    {verified?.prerelease && <Badge>{t("release.prerelease")}</Badge>}
+  </div>
+  <p class="text-muted-foreground text-note mt-1">{item.role[locale]}</p>
+  {item.command && (
+    <div class="mt-3">
+      <Command command={item.command} locale={locale} />
+    </div>
+  )}
+  <p class="text-note text-muted-foreground mt-2">
+    {verified
+      ? [
+          verified.publishedAt && formatDate(verified.publishedAt, locale),
+          verified.license,
+          verified.requires,
+          verified.metrics && verified.metrics.downloads > 0 && t("metric.month", { count: formatNumber(verified.metrics.downloads, locale) }),
+        ]
+          .filter(Boolean)
+          .join(", ")
+      : t("packages.unverified")}
+  </p>
+</div>

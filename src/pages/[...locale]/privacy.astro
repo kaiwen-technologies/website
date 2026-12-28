@@ -1,0 +1,149 @@
+---
+import PageHeader from "../../components/shared/PageHeader.astro";
+import { readAnalyticsToken } from "../../config/analytics.ts";
+import { channels } from "../../config/contact.ts";
+import type { Locale } from "../../config/site.ts";
+import { formatDate, useTranslations } from "../../i18n/index.ts";
+import Base from "../../layouts/Base.astro";
+import { localePaths, withBase } from "../../lib/paths.ts";
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const analytics = readAnalyticsToken(import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN) !== null;
+const email = channels.find((channel) => channel.id === "collaboration")!.email;
+// Change this date together with the text below.
+const updated = "2026-12-28";
+const link = "text-link";
+---
+
+<Base
+  locale={locale}
+  path="/privacy/"
+  title={t("privacy.title")}
+  description={t("privacy.description")}
+  image="privacy"
+  crumbs={[{ label: t("nav.privacy"), path: "/privacy/" }]}
+>
+  <PageHeader title={t("privacy.title")} lead={t("privacy.lead")} />
+  <div class="wrap pb-(--section)">
+    <div class="prose reading">
+      {locale === "en" ? (
+        <>
+          <h2>What stays in your browser</h2>
+          <p>
+            If you choose the light or dark theme, your browser saves that choice in its local storage under the name “theme”. It is never sent anywhere. Search
+            runs in your browser, so search terms are not sent to us. The site sets no cookies.
+          </p>
+          <h2>Hosting</h2>
+          <p>
+            The site is served by GitHub Pages. GitHub receives your IP address when you open a page and may log it for security purposes. The{" "}
+            <a class={link} href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+              GitHub privacy statement
+            </a>{" "}
+            explains this.
+          </p>
+          <h2>Visitor statistics</h2>
+          {analytics ? (
+            <p>
+              We use Cloudflare Web Analytics to count visits. It reports page views, the referring site, country, browser, device type and page speed as
+              totals. It sets no cookies and does not identify you. Blocking it does not affect the site. See{" "}
+              <a class={link} href="https://www.cloudflare.com/web-analytics/">
+                Cloudflare Web Analytics
+              </a>
+              .
+            </p>
+          ) : (
+            <p>No statistics or tracking service is active on this site.</p>
+          )}
+          <h2>Email</h2>
+          <p>
+            The contact page opens your own mail app. If you write to us, we receive your address and message through our mail provider and use them only to
+            reply. Write to us if you want a conversation deleted.
+          </p>
+          <h2>Downloads and links</h2>
+          <p>Installers are downloaded from GitHub. Other links lead to npm, PyPI, Hugging Face and similar services with their own privacy rules.</p>
+          <h2>Our applications</h2>
+          <p>
+            This page covers the website only. Some mobile apps have their own notice, in Turkish:{" "}
+            <a class={link} href={withBase("/privacy-policy.html")}>
+              Campus Meal
+            </a>{" "}
+            and{" "}
+            <a class={link} href={withBase("/kallor-privacy-policy.html")}>
+              Kallor
+            </a>
+            .
+          </p>
+          <h2>Questions</h2>
+          <p>
+            Write to{" "}
+            <a class={link} href={`mailto:${email}`}>
+              {email}
+            </a>
+            .
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>Tarayıcınızda kalanlar</h2>
+          <p>
+            Açık ya da koyu temayı seçerseniz tarayıcınız bu tercihi yerel depolamada “theme” adıyla saklar. Bu bilgi hiçbir yere gönderilmez. Arama
+            tarayıcınızda çalışır, aradığınız sözcükler bize ulaşmaz. Site çerez kullanmaz.
+          </p>
+          <h2>Barındırma</h2>
+          <p>
+            Siteyi GitHub Pages sunar. Bir sayfa açtığınızda GitHub IP adresinizi alır ve güvenlik amacıyla kaydedebilir. Ayrıntılar{" "}
+            <a class={link} href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+              GitHub gizlilik bildiriminde
+            </a>{" "}
+            (İngilizce).
+          </p>
+          <h2>Ziyaret istatistikleri</h2>
+          {analytics ? (
+            <p>
+              Ziyaretleri saymak için Cloudflare Web Analytics kullanıyoruz. Sayfa görüntülemelerini, yönlendiren siteyi, ülkeyi, tarayıcıyı, cihaz türünü ve
+              sayfa hızını toplam olarak bildirir. Çerez kullanmaz ve sizi tanımlamaz. Engellemeniz siteyi etkilemez. Bkz.{" "}
+              <a class={link} href="https://www.cloudflare.com/web-analytics/">
+                Cloudflare Web Analytics
+              </a>
+              .
+            </p>
+          ) : (
+            <p>Bu sitede etkin bir istatistik ya da izleme servisi yoktur.</p>
+          )}
+          <h2>E-posta</h2>
+          <p>
+            İletişim sayfası kendi e-posta uygulamanızı açar. Bize yazarsanız adresiniz ve mesajınız e-posta sağlayıcımız üzerinden bize ulaşır; bunları
+            yalnızca yanıt vermek için kullanırız. Yazışmanızın silinmesini isterseniz bize yazın.
+          </p>
+          <h2>İndirmeler ve bağlantılar</h2>
+          <p>Kurulum dosyaları GitHub'dan iner. Diğer bağlantılar npm, PyPI, Hugging Face gibi, kendi gizlilik kuralları olan servislere gider.</p>
+          <h2>Uygulamalarımız</h2>
+          <p>
+            Bu sayfa yalnızca web sitesini kapsar. Bazı mobil uygulamaların kendi bildirimi vardır:{" "}
+            <a class={link} href={withBase("/privacy-policy.html")}>
+              Campus Meal
+            </a>{" "}
+            ve{" "}
+            <a class={link} href={withBase("/kallor-privacy-policy.html")}>
+              Kallor
+            </a>
+            .
+          </p>
+          <h2>Sorular</h2>
+          <p>
+            <a class={link} href={`mailto:${email}`}>
+              {email}
+            </a>{" "}
+            adresine yazın.
+          </p>
+        </>
+      )}
+      <p class="text-note text-muted-foreground">{t("privacy.updated", { date: formatDate(updated, locale) })}</p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,67 @@
+---
+/** Releases, newest first. Notes come from GitHub and are sanitized in src/lib/notes.ts. */
+import type { Locale } from "../../config/site.ts";
+import { formatDate, useTranslations } from "../../i18n/index.ts";
+import type { Product } from "../../lib/data.ts";
+import { renderNotes } from "../../lib/notes.ts";
+import { href } from "../../lib/paths.ts";
+import type { Release } from "../../schemas/snapshot.ts";
+import Badge from "../ui/Badge.astro";
+
+interface Props {
+  items: { product: Product; release: Release }[];
+  locale: Locale;
+  showProduct?: boolean;
+  heading?: "h2" | "h3";
+}
+const { items, locale, showProduct = false, heading: Heading = "h3" } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<ol class="divide-y border-y">
+  {items.map(({ product, release }) => (
+    <li class="grid gap-x-8 gap-y-1 py-5 md:grid-cols-[11rem_1fr]" id={showProduct ? `${product.slug}-${release.tag}` : release.tag}>
+      <time datetime={release.publishedAt} class="text-note text-muted-foreground md:pt-1">
+        {formatDate(release.publishedAt, locale)}
+      </time>
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Heading class="font-sans text-body font-semibold tracking-normal">
+            {showProduct ? (
+              <>
+                <a href={href(`/products/${product.slug}/`, locale)} class="hover:underline">
+                  {product.name}
+                </a>{" "}
+                <span class="font-normal" data-numeric>
+                  {release.tag}
+                </span>
+              </>
+            ) : (
+              <span data-numeric>{release.tag}</span>
+            )}
+          </Heading>
+          {release.prerelease && <Badge>{t("release.prerelease")}</Badge>}
+        </div>
+        <div class="text-note mt-1 flex flex-wrap gap-x-6">
+          {release.notes.trim() && (
+            <details class="group w-full">
+              <summary class="text-muted-foreground hover:text-foreground min-h-11 py-2.5">
+                {t("release.notes")}
+                <span class="sr-only">
+                  {product.name} {release.tag}
+                </span>
+              </summary>
+              <div class="prose notes reading pt-1 pb-3" lang={product.releases.notesLanguage} data-pagefind-ignore set:html={renderNotes(release.notes)} />
+            </details>
+          )}
+          <a href={release.url} class="text-link inline-flex min-h-11 items-center">
+            {t("release.source")}
+            <span class="sr-only">
+              : {product.name} {release.tag}
+            </span>
+          </a>
+        </div>
+      </div>
+    </li>
+  ))}
+</ol>

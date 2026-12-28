@@ -1,0 +1,19 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  light: ImageMetadata;
+  dark?: ImageMetadata;
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+const { light, dark, alt, sizes, eager = false, class: className } = Astro.props;
+// Both stay lazy: a browser skips a lazy image that is not displayed, so only one theme is downloaded.
+const shared = { alt, sizes, widths: [480, 800, 1280], quality: 82, loading: "lazy" as const, fetchpriority: eager ? ("high" as const) : undefined };
+---
+
+<Image src={light} {...shared} class:list={["h-auto", className, dark && "dark:hidden"]} />
+{dark && <Image src={dark} {...shared} class:list={["h-auto", className, "hidden dark:block"]} />}

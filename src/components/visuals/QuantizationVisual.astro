@@ -1,0 +1,58 @@
+---
+/** One weight stored in 32 bits and in 8, then the quality gate that decides whether the result is kept. */
+import type { Locale } from "../../config/site.ts";
+interface Props {
+  locale: Locale;
+}
+const text = {
+  en: {
+    label: "One weight takes 32 bits before and 8 bits after quantization. A result within your limit is kept, a result past it is rejected.",
+    before: "Before: 32 bits per weight",
+    after: "After: 8 bits per weight",
+    limit: "your limit",
+    kept: "Kept",
+    rejected: "Rejected",
+  },
+  tr: {
+    label: "Bir ağırlık nicemlemeden önce 32, sonra 8 bit yer kaplar. Sınırınızın içindeki sonuç kabul edilir, sınırı aşan reddedilir.",
+    before: "Önce: ağırlık başına 32 bit",
+    after: "Sonra: ağırlık başına 8 bit",
+    limit: "sınırınız",
+    kept: "Kabul",
+    rejected: "Ret",
+  },
+}[Astro.props.locale];
+const cells = (count: number) => Array.from({ length: count }, (_, index) => index);
+---
+
+<svg viewBox="0 0 640 360" role="img" aria-label={text.label} class="h-auto w-full font-medium">
+  <g class="fill-tone-ink" font-size="21">
+    <text x="32" y="46">
+      {text.before}
+    </text>
+    {cells(32).map((i) => (
+      <rect x={32 + i * 18} y="62" width="14" height="44" rx="3" />
+    ))}
+    <text x="32" y="156">
+      {text.after}
+    </text>
+    {cells(8).map((i) => (
+      <rect x={32 + i * 18} y="172" width="14" height="44" rx="3" class="fill-tone-deep" />
+    ))}
+    <rect x="32" y="284" width="576" height="4" rx="2"></rect>
+    <path d="M400 256V316" class="stroke-tone-ink" stroke-width="4" stroke-linecap="round"></path>
+    <text x="400" y="244" text-anchor="middle">
+      {text.limit}
+    </text>
+    <circle cx="190" cy="286" r="13"></circle>
+    <text x="190" y="336" text-anchor="middle">
+      {text.kept}
+    </text>
+    <g fill="none" class="stroke-tone-deep" stroke-width="5" stroke-linecap="round">
+      <path d="M502 276l20 20M522 276l-20 20"></path>
+    </g>
+    <text x="512" y="336" text-anchor="middle">
+      {text.rejected}
+    </text>
+  </g>
+</svg>

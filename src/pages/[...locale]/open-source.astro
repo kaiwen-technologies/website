@@ -1,0 +1,83 @@
+---
+import DataNote from "../../components/shared/DataNote.astro";
+import PageHeader from "../../components/shared/PageHeader.astro";
+import Status from "../../components/product/Status.astro";
+import Button from "../../components/ui/Button.astro";
+import type { Locale } from "../../config/site.ts";
+import { formatNumber, useTranslations } from "../../i18n/index.ts";
+import Base from "../../layouts/Base.astro";
+import { getProducts, repositoryOf, repositoryUrl } from "../../lib/data.ts";
+import { localePaths } from "../../lib/paths.ts";
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const products = await getProducts();
+const community = "https://github.com/kaiwen-technologies/.github/blob/main";
+---
+
+<Base
+  locale={locale}
+  path="/open-source/"
+  title={t("openSource.title")}
+  description={t("openSource.description")}
+  image="open-source"
+  crumbs={[{ label: t("nav.openSource"), path: "/open-source/" }]}
+>
+  <PageHeader title={t("openSource.title")} lead={t("openSource.lead")} />
+  <ul class="wrap">
+    {products.map((product) => {
+      const repository = repositoryOf(product);
+      return (
+        <li class="grid items-start gap-x-10 gap-y-2 border-t py-8 md:grid-cols-[1fr_1.4fr]">
+          <div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span data-tone={product.tone} aria-hidden="true" class="bg-tone h-7 w-6 rounded-[3px_10px_3px_10px]" />
+              <h2 class="text-title">
+                <a href={repositoryUrl(product)} class="hover:underline hover:underline-offset-4">
+                  {product.name}
+                </a>
+              </h2>
+              <Status product={product} locale={locale} />
+            </div>
+            <p class="text-note text-muted-foreground mt-2 [overflow-wrap:anywhere]" translate="no">
+              {product.repository.owner}/{product.repository.name}
+            </p>
+          </div>
+          <div>
+            <p>{product.summary[locale]}</p>
+            <p class="text-note text-muted-foreground mt-2">
+              {[
+                repository?.license ?? t("openSource.noLicense"),
+                repository?.language,
+                repository && repository.metrics.stars > 0 && `${formatNumber(repository.metrics.stars, locale)} ★`,
+              ]
+                .filter(Boolean)
+                .join(", ")}
+            </p>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+  <section class="wrap pb-(--section)">
+    <div class="grid gap-x-10 gap-y-4 border-t pt-12 md:grid-cols-[1fr_1.4fr]">
+      <h2 class="text-section">{t("openSource.contribute")}</h2>
+      <div>
+        <p class="reading">{t("openSource.contributeBody")}</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <Button href={`${community}/CONTRIBUTING.md`}>{t("openSource.guide")}</Button>
+          <Button href={`${community}/SECURITY.md`} variant="outline">
+            {t("openSource.security")}
+          </Button>
+        </div>
+        <div class="mt-8">
+          <DataNote locale={locale} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

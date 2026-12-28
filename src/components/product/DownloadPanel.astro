@@ -1,0 +1,88 @@
+---
+/** The newest installer of an application. Without a valid file it links to the releases instead. */
+import { Download } from "@lucide/astro";
+import type { Locale } from "../../config/site.ts";
+import { formatDate, formatSize, useTranslations } from "../../i18n/index.ts";
+import { downloadsOf, repositoryUrl, type Product } from "../../lib/data.ts";
+import Button from "../ui/Button.astro";
+import CopyButton from "../ui/CopyButton.astro";
+
+interface Props {
+  product: Product;
+  locale: Locale;
+  /** Show the checksum, the install note and earlier versions as well. */
+  detailed?: boolean;
+}
+const { product, locale, detailed = false } = Astro.props;
+const t = useTranslations(locale);
+const [latest, ...earlier] = downloadsOf(product);
+---
+
+{latest ? (
+  <div>
+    {latest.downloads.map(({ rule, asset }) => (
+      <div class="mt-5 first:mt-0">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Button href={asset.url} data-download>
+            <Download size={16} aria-hidden="true" />
+            {t("product.downloadFor", { platform: t(`platform.${rule.platform}`) })}
+          </Button>
+          <p class="text-note text-muted-foreground" data-numeric>
+            {latest.release.tag}, {rule.kind.toUpperCase()}, {rule.arch}, {formatSize(asset.size, locale)}
+            <br />
+            <time datetime={latest.release.publishedAt}>{formatDate(latest.release.publishedAt, locale)}</time>
+          </p>
+        </div>
+        {detailed && asset.sha256 && (
+          <div class="bg-surface mt-4 flex max-w-2xl items-center rounded-lg ps-4 pe-1">
+            <p class="text-note min-w-0 flex-1 py-2">
+              {t("release.checksum")} <code class="text-muted-foreground block truncate font-mono text-[0.8125rem]">{asset.sha256}</code>
+            </p>
+            <CopyButton value={asset.sha256} label={t("copy.checksum", { value: asset.name })} locale={locale} />
+          </div>
+        )}
+      </div>
+    ))}
+    {detailed && (
+      <>
+        <p class="text-note text-muted-foreground reading mt-4">
+          {product.releases.installNote?.[locale]} {t("release.checksumNote")}
+        </p>
+        <div class="text-note mt-3 flex flex-wrap gap-x-6">
+          <a href={latest.release.url} class="text-link inline-flex min-h-11 items-center">
+            {t("release.notes")}
+          </a>
+          <a href={`${repositoryUrl(product)}/releases`} class="text-link inline-flex min-h-11 items-center">
+            {t("release.all")}
+          </a>
+        </div>
+        {earlier.length > 0 && (
+          <details class="text-note mt-1">
+            <summary class="min-h-11 py-2.5 font-medium">{t("release.previous")}</summary>
+            <ul class="max-w-2xl divide-y">
+              {earlier.map(({ release, downloads }) =>
+                downloads.map(({ asset }) => (
+                  <li class="flex flex-wrap items-center justify-between gap-x-6">
+                    <a href={asset.url} class="text-link inline-flex min-h-11 items-center" data-download>
+                      {release.tag}
+                    </a>
+                    <span class="text-muted-foreground" data-numeric>
+                      {formatDate(release.publishedAt, locale)}, {formatSize(asset.size, locale)}
+                    </span>
+                  </li>
+                )),
+              )}
+            </ul>
+          </details>
+        )}
+      </>
+    )}
+  </div>
+) : (
+  <p class="text-muted-foreground">
+    {t("release.noFile")}{" "}
+    <a href={`${repositoryUrl(product)}/releases`} class="text-link">
+      {t("release.all")}
+    </a>
+  </p>
+)}

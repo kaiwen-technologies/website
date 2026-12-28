@@ -1,0 +1,117 @@
+---
+import ProductHeading from "../../../components/product/ProductHeading.astro";
+import PageHeader from "../../../components/shared/PageHeader.astro";
+import Button from "../../../components/ui/Button.astro";
+import ProductVisual from "../../../components/visuals/ProductVisual.astro";
+import type { Locale } from "../../../config/site.ts";
+import { formatDate, useTranslations } from "../../../i18n/index.ts";
+import Base from "../../../layouts/Base.astro";
+import { getProducts, versionOf } from "../../../lib/data.ts";
+import { localePaths } from "../../../lib/paths.ts";
+import { categories, lifecycles, platforms } from "../../../schemas/product.ts";
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const products = await getProducts();
+const filters = [
+  {
+    name: "category",
+    label: t("filter.category"),
+    options: categories.filter((value) => products.some((item) => item.category === value)).map((value) => ({ value, label: t(`category.${value}`) })),
+  },
+  {
+    name: "platform",
+    label: t("filter.platform"),
+    options: platforms.filter((value) => products.some((item) => item.platforms.includes(value))).map((value) => ({ value, label: t(`platform.${value}`) })),
+  },
+  {
+    name: "status",
+    label: t("filter.status"),
+    options: lifecycles.filter((value) => products.some((item) => item.lifecycle === value)).map((value) => ({ value, label: t(`lifecycle.${value}`) })),
+  },
+];
+---
+
+<Base
+  locale={locale}
+  path="/products/"
+  title={t("products.title")}
+  description={t("products.description")}
+  image="products"
+  crumbs={[{ label: t("nav.products"), path: "/products/" }]}
+>
+  <PageHeader title={t("products.title")} lead={t("products.lead")} />
+
+  <form
+    data-filters
+    data-one={t("filter.count.one")}
+    data-other={t("filter.count.other")}
+    data-empty={t("filter.empty")}
+    class="wrap"
+    data-pagefind-ignore
+    data-needs-script
+  >
+    <div class="grid grid-cols-1 gap-3 border-y py-4 xs:grid-cols-2 md:flex md:items-end">
+      {filters.map((filter) => (
+        <label class="text-note text-muted-foreground block md:w-52">
+          {filter.label}
+          <select name={filter.name} class="border-input bg-background text-foreground mt-1 block h-11 w-full rounded-md border px-3 text-base">
+            <option value="">{t("filter.all")}</option>
+            {filter.options.map((option) => (
+              <option value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </label>
+      ))}
+      <div class="flex min-h-11 items-center gap-4 self-end md:ms-auto">
+        <button type="reset" class="text-link text-note min-h-11" hidden>
+          {t("filter.clear")}
+        </button>
+        <p role="status" class="text-note text-muted-foreground"></p>
+      </div>
+    </div>
+  </form>
+
+  <ul class="wrap grid gap-y-16 pt-12 pb-(--section) lg:gap-y-20">
+    {products.map((product, index) => {
+      const version = versionOf(product);
+      return (
+        <li
+          data-product
+          data-category={product.category}
+          data-platform={product.platforms.join(" ")}
+          data-status={product.lifecycle ?? ""}
+          class="grid items-center gap-x-12 gap-y-5 md:grid-cols-12"
+        >
+          <ProductVisual product={product} locale={locale} eager={index === 0} sizes="(min-width: 48rem) 34rem, 94vw" class="md:col-span-5 md:min-h-60" />
+          <ProductHeading product={product} locale={locale} as="h2" class="md:col-span-7">
+            <p class="text-note text-muted-foreground mt-4">
+              {[t(`category.${product.category}`), product.platforms.map((item) => t(`platform.${item}`)).join(", ")].join(". ")}.
+              {version && (
+                <span data-numeric>
+                  {" "}
+                  {version.version}
+                  {version.date && `, ${formatDate(version.date, locale)}`}
+                </span>
+              )}
+            </p>
+          </ProductHeading>
+        </li>
+      );
+    })}
+  </ul>
+  <div data-filter-empty class="wrap pb-(--section)" hidden data-pagefind-ignore>
+    <p class="text-lead">{t("filter.empty")}</p>
+    <Button variant="outline" class="mt-4" data-filter-clear>
+      {t("filter.clear")}
+    </Button>
+  </div>
+</Base>
+
+<script>
+  import "../../../client/filters.ts";
+</script>

@@ -1,0 +1,15 @@
+---
+/** Lifecycle badge. Renders nothing for a project that does not state one. */
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import type { Product } from "../../lib/data.ts";
+import Badge from "../ui/Badge.astro";
+interface Props {
+  product: Product;
+  locale: Locale;
+}
+const { product, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+{product.lifecycle && <Badge>{t(`lifecycle.${product.lifecycle}`)}</Badge>}

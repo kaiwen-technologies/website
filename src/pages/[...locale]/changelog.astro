@@ -1,0 +1,42 @@
+---
+import { Rss } from "@lucide/astro";
+import ReleaseList from "../../components/product/ReleaseList.astro";
+import DataNote from "../../components/shared/DataNote.astro";
+import PageHeader from "../../components/shared/PageHeader.astro";
+import Button from "../../components/ui/Button.astro";
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import Base from "../../layouts/Base.astro";
+import { getReleases } from "../../lib/data.ts";
+import { href, localePaths } from "../../lib/paths.ts";
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const releases = await getReleases();
+---
+
+<Base
+  locale={locale}
+  path="/changelog/"
+  title={t("changelog.title")}
+  description={t("changelog.description")}
+  image="changelog"
+  crumbs={[{ label: t("nav.changelog"), path: "/changelog/" }]}
+>
+  <PageHeader title={t("changelog.title")} lead={t("changelog.lead")}>
+    <Button href={href("/releases.xml", locale)} variant="outline" class="mt-6">
+      <Rss size={16} aria-hidden="true" />
+      {t("changelog.subscribe")}
+    </Button>
+  </PageHeader>
+  <div class="wrap pb-(--section)">
+    {releases.length > 0 ? <ReleaseList items={releases} locale={locale} showProduct heading="h2" /> : <p class="text-lead">{t("changelog.empty")}</p>}
+    <div class="mt-6">
+      <DataNote locale={locale} />
+    </div>
+  </div>
+</Base>

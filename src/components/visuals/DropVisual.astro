@@ -1,0 +1,49 @@
+---
+/** The nested menus that open next to the cursor, redrawn from the project's README. */
+import type { Locale } from "../../config/site.ts";
+interface Props {
+  locale: Locale;
+}
+const text = {
+  en: {
+    label: "A small menu next to the cursor lists Dev and Documents. Documents opens a second menu with Move here and two folders.",
+    here: "Move here",
+    folders: ["Invoices", "Photos"],
+  },
+  tr: {
+    label: "İmlecin yanındaki küçük menüde Dev ve Documents var. Documents, Buraya taşı ve iki klasör içeren ikinci bir menü açar.",
+    here: "Buraya taşı",
+    folders: ["Faturalar", "Fotoğraflar"],
+  },
+}[Astro.props.locale];
+---
+
+<svg viewBox="0 0 640 360" role="img" aria-label={text.label} class="h-auto w-full font-medium" font-size="23">
+  <g fill="#fff" stroke="#0002">
+    <rect x="92" y="86" width="222" height="112" rx="12"></rect>
+    <rect x="322" y="134" width="238" height="164" rx="12"></rect>
+  </g>
+  <rect x="100" y="142" width="206" height="48" rx="7" class="fill-tone"></rect>
+  <rect x="330" y="142" width="222" height="48" rx="7" class="fill-tone-deep"></rect>
+  <g fill="#1a1a1e">
+    <text x="118" y="126">
+      Dev
+    </text>
+    <text x="118" y="174">
+      Documents
+    </text>
+    <text x="348" y="226">
+      {text.folders[0]}
+    </text>
+    <text x="348" y="276">
+      {text.folders[1]}
+    </text>
+  </g>
+  <text x="348" y="174" fill="#fff">
+    {text.here}
+  </text>
+  <g fill="none" stroke="#1a1a1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M284 111l7 7-7 7M284 159l7 7-7 7M530 211l7 7-7 7M530 261l7 7-7 7"></path>
+  </g>
+  <path d="M54 44l8 42 11-14 18-3z" fill="#1a1a1e" stroke="#fff" stroke-width="3" stroke-linejoin="round"></path>
+</svg>

@@ -1,0 +1,62 @@
+---
+import { profiles } from "../../config/contact.ts";
+import { footerNavigation } from "../../config/navigation.ts";
+import { site, type Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import { href } from "../../lib/paths.ts";
+import Mark from "../ui/Mark.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const link = "text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center sm:min-h-9";
+---
+
+<footer class="mt-auto border-t">
+  <div class="wrap grid gap-x-8 gap-y-10 pt-14 pb-10 md:grid-cols-[1.4fr_2fr]">
+    <div class="max-w-xs">
+      <Mark class="h-12 w-auto" />
+      <p class="text-note text-muted-foreground mt-6">{t("footer.statement")}</p>
+    </div>
+    <nav aria-label={t("footer.explore")} class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+      {footerNavigation.map((group) => (
+        <div>
+          <h2 class="text-note font-sans font-semibold tracking-normal">{t(group.title)}</h2>
+          <ul class="text-note mt-2">
+            {group.links.map((item) => (
+              <li>
+                <a href={href(item.href, locale)} class={link}>
+                  {t(item.label)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div>
+        <h2 class="text-note font-sans font-semibold tracking-normal">{t("footer.profiles")}</h2>
+        <ul class="text-note mt-2">
+          {profiles
+            .filter((profile) => profile.scope === "organization")
+            .map((profile) => (
+              <li>
+                <a href={profile.url} rel="me" class={link}>
+                  {profile.label}
+                </a>
+              </li>
+            ))}
+          <li>
+            <a href={site.repository} class={link}>
+              {t("footer.source")}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <p class="wrap text-note text-muted-foreground pb-[max(2rem,env(safe-area-inset-bottom))]">
+    © {new Date().getUTCFullYear()} {site.name}
+  </p>
+</footer>

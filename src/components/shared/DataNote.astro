@@ -1,0 +1,17 @@
+---
+import type { Locale } from "../../config/site.ts";
+import { formatDate, useTranslations } from "../../i18n/index.ts";
+import { dataDate, dataIsStale } from "../../lib/data.ts";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+{dataDate && (
+  <p class="text-note text-muted-foreground" data-pagefind-ignore>
+    {t("data.asOf", { date: formatDate(dataDate, locale) })}
+    {dataIsStale && ` ${t("data.stale")}`}
+  </p>
+)}

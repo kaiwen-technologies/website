@@ -1,0 +1,37 @@
+---
+import { Code as Highlighted } from "astro:components";
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  source: string;
+  language: "bash" | "python" | "toml" | "tsx";
+  locale: Locale;
+}
+const { source, language, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<div class="code bg-surface relative overflow-hidden rounded-lg" translate="no">
+  <Highlighted code={source} lang={language} themes={{ light: "github-light-high-contrast", dark: "github-dark-high-contrast" }} defaultColor={false} />
+  <div class="flex justify-end border-t px-1">
+    <CopyButton value={source} label={t("copy.copy")} locale={locale} />
+  </div>
+</div>
+
+<style is:global>
+  .code pre {
+    padding: 1.125rem 1.25rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+  .code pre span {
+    color: var(--shiki-light);
+  }
+  .dark .code pre span {
+    color: var(--shiki-dark);
+  }
+</style>

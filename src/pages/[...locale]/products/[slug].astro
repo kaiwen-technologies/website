@@ -1,0 +1,229 @@
+---
+import DownloadPanel from "../../../components/product/DownloadPanel.astro";
+import PackageItem from "../../../components/product/PackageItem.astro";
+import ReleaseList from "../../../components/product/ReleaseList.astro";
+import Status from "../../../components/product/Status.astro";
+import UiDemo from "../../../components/product/UiDemo.tsx";
+import DataNote from "../../../components/shared/DataNote.astro";
+import Button from "../../../components/ui/Button.astro";
+import Code from "../../../components/ui/Code.astro";
+import Command from "../../../components/ui/Command.astro";
+import ProductVisual from "../../../components/visuals/ProductVisual.astro";
+import ThemedImage from "../../../components/visuals/ThemedImage.astro";
+import type { Locale } from "../../../config/site.ts";
+import { formatDate, localizePath, useTranslations } from "../../../i18n/index.ts";
+import Base from "../../../layouts/Base.astro";
+import { relatedProducts } from "../../../lib/catalog.ts";
+import { downloadsOf, getProducts, isApplication, packagesOf, repositoryOf, repositoryUrl, versionOf, type Product } from "../../../lib/data.ts";
+import { absolute, href, localePaths } from "../../../lib/paths.ts";
+
+export async function getStaticPaths() {
+  const products = await getProducts();
+  return localePaths().flatMap(({ params, props }) => products.map((product) => ({ params: { ...params, slug: product.slug }, props: { ...props, product } })));
+}
+interface Props {
+  locale: Locale;
+  product: Product;
+}
+const { locale, product } = Astro.props;
+const t = useTranslations(locale);
+const path = `/products/${product.slug}/`;
+const application = isApplication(product);
+const packages = packagesOf(product);
+const repository = repositoryOf(product);
+const version = versionOf(product);
+const releases = repository?.releases ?? [];
+const related = relatedProducts(product, await getProducts());
+const download = downloadsOf(product)[0];
+const license = repository?.license ?? packages[0]?.verified?.license ?? null;
+const facts = [
+  version && { label: t("fact.version"), value: version.version },
+  version?.date && { label: t("fact.updated"), value: formatDate(version.date, locale) },
+  { label: t("fact.license"), value: license ?? t("fact.noLicense") },
+  { label: t("fact.platforms"), value: product.platforms.map((item) => t(`platform.${item}`)).join(", ") },
+  packages[0]?.verified?.requires && { label: t("fact.requires"), value: packages[0].verified.requires },
+].filter((fact) => !!fact);
+const software = {
+  "@type": application ? "SoftwareApplication" : "SoftwareSourceCode",
+  name: product.name,
+  description: product.summary[locale],
+  url: absolute(localizePath(path, locale)),
+  author: { "@id": absolute("/#organization") },
+  ...(application
+    ? {
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: product.platforms.map((item) => t(`platform.${item}`)).join(", "),
+        ...(download && { softwareVersion: download.release.tag.replace(/^v/, ""), downloadUrl: download.downloads[0]!.asset.url }),
+      }
+    : {
+        codeRepository: repositoryUrl(product),
+        ...(repository?.language && { programmingLanguage: repository.language }),
+        ...(version && { version: version.version }),
+      }),
+  ...(license && { license: `https://spdx.org/licenses/${license}.html` }),
+};
+---
+
+<Base
+  locale={locale}
+  path={path}
+  title={`${product.name}: ${product.tagline[locale]}`}
+  description={product.summary[locale]}
+  image={`product-${product.slug}`}
+  searchGroup="product"
+  crumbs={[
+    { label: t("nav.products"), path: "/products/" },
+    { label: product.name, path },
+  ]}
+  jsonLd={[software]}
+>
+  <header class="wrap grid gap-x-14 gap-y-8 pt-8 pb-12 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-7">
+      <p class="flex flex-wrap items-center gap-3 font-medium">
+        <span data-pagefind-meta="title">{product.name}</span>
+        <Status product={product} locale={locale} />
+      </p>
+      <h1 class="text-hero mt-3">{product.tagline[locale]}</h1>
+      <p class="text-lead text-muted-foreground mt-5 max-w-[42rem]">{product.summary[locale]}</p>
+    </div>
+    <div class="min-w-0 lg:col-span-5">
+      {application ? <DownloadPanel product={product} locale={locale} /> : packages[0]?.command && <Command command={packages[0].command} locale={locale} />}
+      <div class="mt-4 flex flex-wrap gap-3">
+        {product.documentation && (
+          <Button href={product.documentation} variant="outline">
+            {t("product.docs")}
+          </Button>
+        )}
+        <Button href={repositoryUrl(product)} variant="outline">
+          {t("product.repository")}
+        </Button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <ProductVisual product={product} locale={locale} eager />
+    <dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-5 sm:flex sm:flex-wrap sm:gap-x-14">
+      {facts.map((fact) => (
+        <div>
+          <dt class="text-note text-muted-foreground">{fact.label}</dt>
+          <dd class="font-medium" data-numeric>
+            {fact.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+    {product.lifecycleNote && (
+      <p class="mt-6 max-w-[42rem]">
+        <strong class="font-semibold">{t("product.status")}:</strong> {product.lifecycleNote[locale]}
+      </p>
+    )}
+  </div>
+
+  <div class="wrap section-gap grid gap-y-16">
+    {product.sections.map((section) => (
+      <section class="grid gap-x-14 gap-y-5 lg:grid-cols-12">
+        <h2 class="text-section lg:col-span-5">{section.title[locale]}</h2>
+        <div class="min-w-0 lg:col-span-7">
+          <p class="text-lead reading">{section.body[locale]}</p>
+          {section.code && (
+            <div class="mt-6">
+              <Code source={section.code.source} language={section.code.language} locale={locale} />
+            </div>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  {product.demo === "kaiwen-ui" && (
+    <section class="bg-surface" data-pagefind-ignore>
+      <div class="wrap section-gap grid items-center gap-x-14 gap-y-8 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <h2 class="text-section">{t("product.demo")}</h2>
+          <p class="text-muted-foreground mt-4">{t("product.demoBody")}</p>
+        </div>
+        <div class="bg-background blade min-h-60 border p-6 sm:p-10 lg:col-span-7">
+          <UiDemo client:visible locale={locale} title={t("product.demoTitle")} description={t("product.demoDescription")} reset={t("product.demoReset")} />
+        </div>
+      </div>
+    </section>
+  )}
+
+  {product.gallery.length > 1 && (
+    <section class="wrap section-gap grid gap-10">
+      {product.gallery.slice(1).map((shot) => (
+        <figure>
+          <div class="overflow-hidden rounded-lg border">
+            <ThemedImage light={shot.light} dark={shot.dark} alt={shot.alt[locale]} sizes="(min-width: 80rem) 77rem, 94vw" class="w-full" />
+          </div>
+          <figcaption class="text-note text-muted-foreground mt-3">{shot.caption[locale]}</figcaption>
+        </figure>
+      ))}
+    </section>
+  )}
+
+  <div class="wrap grid gap-y-16 pb-(--section)">
+    {application && (
+      <section class="grid gap-x-14 gap-y-5 border-t pt-12 lg:grid-cols-12" id="download">
+        <h2 class="text-section lg:col-span-5">{t("product.download")}</h2>
+        <div class="min-w-0 lg:col-span-7">
+          <DownloadPanel product={product} locale={locale} detailed />
+        </div>
+      </section>
+    )}
+    {packages.length > 0 && (
+      <section class="grid gap-x-14 gap-y-6 border-t pt-12 lg:grid-cols-12" id="packages">
+        <h2 class="text-section lg:col-span-5">{t("product.packages")}</h2>
+        <div class="grid min-w-0 gap-9 lg:col-span-7">
+          {packages.map((item) => (
+            <PackageItem item={item} locale={locale} />
+          ))}
+        </div>
+      </section>
+    )}
+    {product.limits.length > 0 && (
+      <section class="grid gap-x-14 gap-y-6 border-t pt-12 lg:grid-cols-12">
+        <h2 class="text-section lg:col-span-5">{t("product.limits")}</h2>
+        <ul class="reading grid gap-3 lg:col-span-7">
+          {product.limits.map((limit) => (
+            <li class="flex gap-3">
+              <span aria-hidden="true" class="bg-foreground mt-[0.6em] h-1.5 w-2.5 shrink-0 rounded-[1px_4px_1px_4px]" />
+              {limit[locale]}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <section class="grid gap-x-14 gap-y-6 border-t pt-12 lg:grid-cols-12" id="releases">
+      <h2 class="text-section lg:col-span-5">{t("product.releases")}</h2>
+      <div class="min-w-0 lg:col-span-7">
+        {releases.length > 0 ? <ReleaseList items={releases.map((release) => ({ product, release }))} locale={locale} /> : <p>{t("product.noReleases")}</p>}
+        <div class="mt-4">
+          <DataNote locale={locale} />
+        </div>
+      </div>
+    </section>
+    {related.length > 0 && (
+      <section class="grid gap-x-14 gap-y-6 border-t pt-12 lg:grid-cols-12" data-pagefind-ignore>
+        <h2 class="text-section lg:col-span-5">{t(related[0]!.note ? "product.related" : "product.similar")}</h2>
+        <ul class="divide-y lg:col-span-7">
+          {related.map((item) => (
+            <li class="flex gap-4 py-4 first:pt-0">
+              <span data-tone={item.product.tone} aria-hidden="true" class="bg-tone mt-1 h-10 w-8 shrink-0 rounded-[3px_12px_3px_12px]" />
+              <div>
+                <a
+                  href={href(`/products/${item.product.slug}/`, locale)}
+                  class="font-display text-[1.125rem] font-semibold hover:underline hover:underline-offset-4"
+                >
+                  {item.product.name}
+                </a>
+                <p class="text-muted-foreground">{(item.note ?? item.product.tagline)[locale]}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>
