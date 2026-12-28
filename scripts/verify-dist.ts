@@ -1,10 +1,12 @@
 /** Checks the finished build: metadata, internal links, feeds, sitemap, size budgets and leaks. */
 import { XMLParser, XMLValidator } from "fast-xml-parser";
+import { existsSync } from "node:fs";
 import { glob, readFile } from "node:fs/promises";
 import { HtmlValidate } from "html-validate";
 import { join, posix, relative, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import sharp from "sharp";
+import { readAnalyticsToken } from "../src/config/analytics.ts";
 import { site } from "../src/config/site.ts";
 import { snapshotSchema } from "../src/schemas/snapshot.ts";
 import { loadRecords, snapshotPath } from "./records.ts";
@@ -24,6 +26,11 @@ const attribute = (html: string, pattern: RegExp) => {
   const value = html.match(pattern)?.[1];
   return value === undefined ? undefined : decode(value);
 };
+
+// The build reads these files as well. The first value wins, and one that is already set stays.
+for (const file of [".env.production.local", ".env.production", ".env.local", ".env"]) if (existsSync(file)) process.loadEnvFile(file);
+/** Statistics run on the real address only, and only with a token. */
+const analyticsToken = base === "/" ? readAnalyticsToken(process.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN) : null;
 
 /** Built pages carry the security policy. Redirects and the older static files do not. */
 const pages = new Map<string, string>();
@@ -87,6 +94,12 @@ for (const [file, html] of pages) {
       problems.push(`${url}: broken JSON-LD`);
     }
   }
+  // Exactly one beacon with its token, or none at all. The policy must then allow it, or stay closed.
+  const beacons = [...html.matchAll(/<script\b[^>]*cloudflareinsights[^>]*>/g)].map(([tag]) => decode(tag));
+  check(beacons.length === (analyticsToken ? 1 : 0), `${url}: ${beacons.length} analytics scripts`);
+  if (analyticsToken)
+    check(beacons[0]?.includes('type="module"') && beacons[0].includes(`data-cf-beacon="{"token":"${analyticsToken}"}"`), `${url}: analytics script changed`);
+  check(/<meta http-equiv="Content-Security-Policy" content="[^"]*cloudflareinsights/.test(html) === !!analyticsToken, `${url}: wrong policy for analytics`);
   if (file !== "404.html") {
     check(attribute(html, /<link rel="canonical" href="([^"]+)"/) === site.url + url, `${url}: wrong canonical`);
     // An article may exist in one language only. Alternates must then be absent, never point at a missing page.

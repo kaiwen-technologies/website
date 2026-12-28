@@ -10,3 +10,14 @@ export function readAnalyticsToken(value: string | undefined): string | null {
   }
   return token;
 }
+
+interface BuildSettings {
+  PROD: boolean;
+  BASE_URL: string;
+  PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN?: string;
+}
+/** The token for this build. Always null in `pnpm dev` and on the preview address, so only the real site is counted. */
+export function activeAnalyticsToken(env: BuildSettings): string | null {
+  const token = readAnalyticsToken(env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN);
+  return env.PROD && env.BASE_URL === "/" ? token : null;
+}

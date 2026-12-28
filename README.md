@@ -2,7 +2,7 @@
 
 The official website of [Kaiwen Technologies](https://github.com/kaiwen-technologies): products, applications, packages, research and release history, in English and Turkish.
 
-It is a static [Astro](https://astro.build) site on GitHub Pages. Versions, release files and package data come from GitHub, npm, PyPI and Hugging Face at build time. Pages work without JavaScript, and nothing is loaded from other hosts.
+It is a static [Astro](https://astro.build) site on GitHub Pages. Versions, release files and package data come from GitHub, npm, PyPI and Hugging Face at build time. Pages work without JavaScript, and nothing is loaded from other hosts except the visitor statistics of Cloudflare, which set no cookies.
 
 ## Work on it
 
