@@ -1,7 +1,7 @@
 import type { Localized } from "../schemas/common.ts";
 
 /** Everything here comes from the founder's public GitHub profile and repositories. */
-export const products = ["kaiwen-agent", "kaiwen-gateway", "kaiwen-ui", "kaiwen-quantization", "kaiwen-notify", "kaiwen-drop"];
+export const products = ["kaiwen-agent", "kaiwen-gateway", "kaiwen-ui", "kaiwen-quantization", "kaiwen-notify", "kaiwen-drop", "prompt-sidecar"];
 
 export const projects: { name: string; url: string; description: Localized }[] = [
   {

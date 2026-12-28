@@ -92,6 +92,7 @@ export const tr: Record<keyof typeof en, string> = {
   "home.need.quantization": "kaliteyi gözden kaçırmadan modeli küçültmek",
   "home.need.notify": "kodlama ajanının bitirdiğini bilmek",
   "home.need.drop": "ikinci bir pencere açmadan dosya taşımak",
+  "home.need.prompt-sidecar": "geçen ay yazdığınız promptu bulmak",
   "home.releases.title": "Son sürümler",
   "home.releases.all": "Tüm sürüm geçmişi",
   "home.founder.title": "Arkasında kim var",

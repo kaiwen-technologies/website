@@ -89,10 +89,16 @@ for (const [file, html] of pages) {
   }
   if (file !== "404.html") {
     check(attribute(html, /<link rel="canonical" href="([^"]+)"/) === site.url + url, `${url}: wrong canonical`);
-    check(
-      ["en", "tr", "x-default"].every((code) => html.includes(`hreflang="${code}"`)),
-      `${url}: missing hreflang`,
-    );
+    // An article may exist in one language only. Alternates must then be absent, never point at a missing page.
+    const shared = url.replace(/^\/tr\//, "/");
+    const translated = pages.has(fileOf(shared)) && pages.has(fileOf(`/tr${shared}`));
+    const alternates = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(([, code, link]) => [code, link]));
+    const expected = translated ? { en: site.url + shared, tr: `${site.url}/tr${shared}`, "x-default": site.url + shared } : {};
+    check(JSON.stringify(alternates) === JSON.stringify(expected), `${url}: wrong hreflang ${JSON.stringify(alternates)}`);
+    for (const property of ["og:type", "og:site_name", "og:title", "og:description", "og:url", "og:locale", "og:image:alt"])
+      check(attribute(html, new RegExp(`<meta property="${property}" content="([^"]+)"`)), `${url}: no ${property}`);
+    check(attribute(html, /<meta property="og:url" content="([^"]+)"/) === site.url + url, `${url}: wrong og:url`);
+    check(html.includes('<meta name="twitter:card" content="summary_large_image"'), `${url}: no X card`);
     const image = attribute(html, /<meta property="og:image" content="([^"]+)"/)
       ?.replace(site.url, "")
       .slice(1);

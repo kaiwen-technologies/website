@@ -71,3 +71,8 @@
   --tone-ink: oklch(0.22 0.01 270);
   --tone-deep: oklch(0.52 0.18 258);
 }
+[data-tone="yellow"] {
+  --tone: oklch(0.88 0.13 92);
+  --tone-ink: oklch(0.22 0.04 92);
+  --tone-deep: oklch(0.52 0.12 75);
+}

@@ -74,6 +74,12 @@ importers:
       '@fontsource/funnel-display':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/funnel-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/jetbrains-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
@@ -607,6 +613,12 @@ packages:
 
   '@fontsource/funnel-display@5.3.1':
     resolution: {integrity: sha512-3qIR5Bh78tjlgSBt4NTa7AD0W4h1ZnA2Z/ctIOQmqFoaClXCAFigexpJUgXDQMPPGiRQR0B3/xHfcaXfvGNFEA==}
+
+  '@fontsource/funnel-sans@5.3.1':
+    resolution: {integrity: sha512-IMISxPHmgdg6gWgfpYtRrtOMIDmHeJl0BU6DzLasfI1ji6qYUhX+Yim6b6LizTQw79qKV/YGYWspoTnuqsGOXg==}
+
+  '@fontsource/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -5541,6 +5553,10 @@ snapshots:
   '@fontsource-variable/funnel-sans@6.0.0': {}
 
   '@fontsource/funnel-display@5.3.1': {}
+
+  '@fontsource/funnel-sans@5.3.1': {}
+
+  '@fontsource/jetbrains-mono@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 

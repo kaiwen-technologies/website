@@ -9,6 +9,7 @@ test-results/
 playwright-report/
 reports/
 coverage/
+social-output/
 *.log
 .DS_Store
 .claude/

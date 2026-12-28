@@ -12,6 +12,7 @@ import DropVisual from "./DropVisual.astro";
 import GatewayVisual from "./GatewayVisual.astro";
 import NotifyVisual from "./NotifyVisual.astro";
 import QuantizationVisual from "./QuantizationVisual.astro";
+import SidecarVisual from "./SidecarVisual.astro";
 import ThemedImage from "./ThemedImage.astro";
 
 interface Props {
@@ -23,9 +24,15 @@ interface Props {
   class?: string;
 }
 const { product, locale, eager = false, sizes = "(min-width: 80rem) 76rem, 94vw", class: className } = Astro.props;
-const Drawing = { gateway: GatewayVisual, quantization: QuantizationVisual, notify: NotifyVisual, drop: DropVisual, agent: null, ui: null }[
-  product.visual ?? "agent"
-];
+const Drawing = {
+  gateway: GatewayVisual,
+  quantization: QuantizationVisual,
+  notify: NotifyVisual,
+  drop: DropVisual,
+  sidecar: SidecarVisual,
+  agent: null,
+  ui: null,
+}[product.visual ?? "agent"];
 const shot = product.gallery[0];
 ---
 

@@ -2,7 +2,7 @@
   "version": 1,
   "repositories": {
     "ImtheKaiwen/kaiwen-drop": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://github.com/ImtheKaiwen/kaiwen-drop",
       "data": {
         "owner": "ImtheKaiwen",
@@ -78,7 +78,7 @@
       }
     },
     "ImtheKaiwen/kaiwen-notify": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://github.com/ImtheKaiwen/kaiwen-notify",
       "data": {
         "owner": "ImtheKaiwen",
@@ -182,8 +182,648 @@
         ]
       }
     },
+    "ImtheKaiwen/prompt-kit": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://github.com/ImtheKaiwen/prompt-kit",
+      "data": {
+        "owner": "ImtheKaiwen",
+        "name": "prompt-kit",
+        "url": "https://github.com/ImtheKaiwen/prompt-kit",
+        "description": "A lightweight toolkit for creating, organizing, and managing AI prompts.",
+        "license": null,
+        "language": "TypeScript",
+        "pushedAt": "2026-10-02T18:52:31Z",
+        "metrics": {
+          "stars": 0
+        },
+        "releases": [
+          {
+            "id": 402074657,
+            "tag": "v0.1.17",
+            "name": "v0.1.17",
+            "prerelease": false,
+            "publishedAt": "2026-10-02T18:53:25Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.17",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.16...v0.1.17",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/latest.yml",
+                "sha256": "5b8c6766d9b9f8e04446c2a0542f436d089da9b093e99b3e5b63b3454455c926"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.17.exe",
+                "size": 82897092,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt-Sidecar-0.1.17.exe",
+                "sha256": "328fc5688b1b54603d2ab10d1f1ad40541717ba259c1d6821bff1a1aa7858b8e"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.17.exe",
+                "size": 83121543,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt-Sidecar-Setup-0.1.17.exe",
+                "sha256": "1678fa88ef7f835087021bbed22a8d891ec0727997b6cdd6820dbb997272c3fc"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.17.exe.blockmap",
+                "size": 88275,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt-Sidecar-Setup-0.1.17.exe.blockmap",
+                "sha256": "149db292dfadb38db243df43b393466f006e92880cc4974ad91db47d16628418"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.17.exe",
+                "size": 82897092,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt.Sidecar.0.1.17.exe",
+                "sha256": "328fc5688b1b54603d2ab10d1f1ad40541717ba259c1d6821bff1a1aa7858b8e"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.17.exe",
+                "size": 83121543,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt.Sidecar.Setup.0.1.17.exe",
+                "sha256": "1678fa88ef7f835087021bbed22a8d891ec0727997b6cdd6820dbb997272c3fc"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.17.exe.blockmap",
+                "size": 88275,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt.Sidecar.Setup.0.1.17.exe.blockmap",
+                "sha256": "149db292dfadb38db243df43b393466f006e92880cc4974ad91db47d16628418"
+              }
+            ]
+          },
+          {
+            "id": 402054956,
+            "tag": "v0.1.16",
+            "name": "v0.1.16",
+            "prerelease": false,
+            "publishedAt": "2026-10-02T18:22:21Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.16",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.15...v0.1.16",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/latest.yml",
+                "sha256": "58a0822a51a602994d503b75f388b23262ba7b559b163ca01f0f6d4f1bb5cdfd"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.16.exe",
+                "size": 82896362,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt-Sidecar-0.1.16.exe",
+                "sha256": "f53f608c4854fa39388b2930c10c43a52e2d1e3565f3b21d74692b284d79b8ae"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.16.exe",
+                "size": 83120717,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt-Sidecar-Setup-0.1.16.exe",
+                "sha256": "0adc1235c3c5389a407e200ece07cd4cf8d75e58a537c6eb6349cccb15f44eda"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.16.exe.blockmap",
+                "size": 88275,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt-Sidecar-Setup-0.1.16.exe.blockmap",
+                "sha256": "45b3e4479ac9de75861d03385ca891e0d16aaacfa1c4d0943bcf979f4f47c862"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.16.exe",
+                "size": 82896362,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt.Sidecar.0.1.16.exe",
+                "sha256": "f53f608c4854fa39388b2930c10c43a52e2d1e3565f3b21d74692b284d79b8ae"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.16.exe",
+                "size": 83120717,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt.Sidecar.Setup.0.1.16.exe",
+                "sha256": "0adc1235c3c5389a407e200ece07cd4cf8d75e58a537c6eb6349cccb15f44eda"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.16.exe.blockmap",
+                "size": 88275,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt.Sidecar.Setup.0.1.16.exe.blockmap",
+                "sha256": "45b3e4479ac9de75861d03385ca891e0d16aaacfa1c4d0943bcf979f4f47c862"
+              }
+            ]
+          },
+          {
+            "id": 402042340,
+            "tag": "v0.1.15",
+            "name": "v0.1.15",
+            "prerelease": false,
+            "publishedAt": "2026-10-02T18:02:26Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.15",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.14...v0.1.15",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/latest.yml",
+                "sha256": "6f9eefe1100239cd5f91dd4dc5aad04218f59c2ef19d95c125bded3ad0781674"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.15.exe",
+                "size": 82894948,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt-Sidecar-0.1.15.exe",
+                "sha256": "dc9914c90b8a0c18df5fa949e0c5fd676a06036f1220597729df128a54394d97"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.15.exe",
+                "size": 83119292,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt-Sidecar-Setup-0.1.15.exe",
+                "sha256": "74495cf9b93b8cfa5a602f0dd7c0396896a412a112d5cca759cb75733fadcaa7"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.15.exe.blockmap",
+                "size": 88338,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt-Sidecar-Setup-0.1.15.exe.blockmap",
+                "sha256": "7e0d284f6569aea5b501cdc1e9ce75103c8735d2f06a13537918e972fd892f25"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.15.exe",
+                "size": 82894948,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt.Sidecar.0.1.15.exe",
+                "sha256": "dc9914c90b8a0c18df5fa949e0c5fd676a06036f1220597729df128a54394d97"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.15.exe",
+                "size": 83119292,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt.Sidecar.Setup.0.1.15.exe",
+                "sha256": "74495cf9b93b8cfa5a602f0dd7c0396896a412a112d5cca759cb75733fadcaa7"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.15.exe.blockmap",
+                "size": 88338,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt.Sidecar.Setup.0.1.15.exe.blockmap",
+                "sha256": "7e0d284f6569aea5b501cdc1e9ce75103c8735d2f06a13537918e972fd892f25"
+              }
+            ]
+          },
+          {
+            "id": 402029318,
+            "tag": "v0.1.14",
+            "name": "v0.1.14",
+            "prerelease": false,
+            "publishedAt": "2026-10-02T17:42:25Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.14",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.13...v0.1.14",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/latest.yml",
+                "sha256": "91fc26a068700c2d30942083b85f673ac450bea216f70783daec8b6739fa7065"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.14.exe",
+                "size": 82894319,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt-Sidecar-0.1.14.exe",
+                "sha256": "813e002fef07770b43e0c2a3a7ee73b78f7a90f66245a6d2c1f9d54098c3b725"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.14.exe",
+                "size": 83118663,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt-Sidecar-Setup-0.1.14.exe",
+                "sha256": "6f79803e94a7b93d8f4528934f99b34049ce22671e61788f28858a81c9c996f4"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.14.exe.blockmap",
+                "size": 88049,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt-Sidecar-Setup-0.1.14.exe.blockmap",
+                "sha256": "cb0a38fbbb7e79510fc279a078db3620a21778ad5667f5b12d7623f08bbd2010"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.14.exe",
+                "size": 82894319,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt.Sidecar.0.1.14.exe",
+                "sha256": "813e002fef07770b43e0c2a3a7ee73b78f7a90f66245a6d2c1f9d54098c3b725"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.14.exe",
+                "size": 83118663,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt.Sidecar.Setup.0.1.14.exe",
+                "sha256": "6f79803e94a7b93d8f4528934f99b34049ce22671e61788f28858a81c9c996f4"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.14.exe.blockmap",
+                "size": 88049,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt.Sidecar.Setup.0.1.14.exe.blockmap",
+                "sha256": "cb0a38fbbb7e79510fc279a078db3620a21778ad5667f5b12d7623f08bbd2010"
+              }
+            ]
+          },
+          {
+            "id": 401943206,
+            "tag": "v0.1.13",
+            "name": "v0.1.13",
+            "prerelease": false,
+            "publishedAt": "2026-10-02T15:37:35Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.13",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.12...v0.1.13",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/latest.yml",
+                "sha256": "659e9dc11d4477bf5f83d08f4af16a62c732845f6e71f060dff1ef0597a297c9"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.13.exe",
+                "size": 82891761,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt-Sidecar-0.1.13.exe",
+                "sha256": "b260fc2385328de27c5025a1c2bf089c727467405005c9756ced19808c84382f"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.13.exe",
+                "size": 83116116,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt-Sidecar-Setup-0.1.13.exe",
+                "sha256": "3970134ae092ee2dd23e2f99f3ee8e465600488022d541ae34017b4937e36ecd"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.13.exe.blockmap",
+                "size": 88081,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt-Sidecar-Setup-0.1.13.exe.blockmap",
+                "sha256": "16406dc2f32a22fb9e0412f4b1f839353c9a2b633ce60cb0b2692e59f9de47fb"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.13.exe",
+                "size": 82891761,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt.Sidecar.0.1.13.exe",
+                "sha256": "b260fc2385328de27c5025a1c2bf089c727467405005c9756ced19808c84382f"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.13.exe",
+                "size": 83116116,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt.Sidecar.Setup.0.1.13.exe",
+                "sha256": "3970134ae092ee2dd23e2f99f3ee8e465600488022d541ae34017b4937e36ecd"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.13.exe.blockmap",
+                "size": 88081,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt.Sidecar.Setup.0.1.13.exe.blockmap",
+                "sha256": "16406dc2f32a22fb9e0412f4b1f839353c9a2b633ce60cb0b2692e59f9de47fb"
+              }
+            ]
+          },
+          {
+            "id": 391809029,
+            "tag": "v0.1.12",
+            "name": "v0.1.12",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T21:59:07Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.12",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.11...v0.1.12",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/latest.yml",
+                "sha256": "bd24071adaf2a308cca8db8dda9b80b161b8ed4aaa1f98382373c3deed94100b"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.12.exe",
+                "size": 82889252,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt-Sidecar-0.1.12.exe",
+                "sha256": "cd0934bc77a152f51367c0b183b107e58453a9707f3aae4d947271372bf81086"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.12.exe",
+                "size": 83113594,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt-Sidecar-Setup-0.1.12.exe",
+                "sha256": "16d52d785bcf85b9f4237d1d5ab961ed10bc51283e77efe8d7825eebfeb48b05"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.12.exe.blockmap",
+                "size": 88192,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt-Sidecar-Setup-0.1.12.exe.blockmap",
+                "sha256": "e4903e1b5fcd9d69bf8ebd6ad39ff9d42398f5452d12a1b42dfc7a9682d7f089"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.12.exe",
+                "size": 82889252,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt.Sidecar.0.1.12.exe",
+                "sha256": "cd0934bc77a152f51367c0b183b107e58453a9707f3aae4d947271372bf81086"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.12.exe",
+                "size": 83113594,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt.Sidecar.Setup.0.1.12.exe",
+                "sha256": "16d52d785bcf85b9f4237d1d5ab961ed10bc51283e77efe8d7825eebfeb48b05"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.12.exe.blockmap",
+                "size": 88192,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt.Sidecar.Setup.0.1.12.exe.blockmap",
+                "sha256": "e4903e1b5fcd9d69bf8ebd6ad39ff9d42398f5452d12a1b42dfc7a9682d7f089"
+              }
+            ]
+          },
+          {
+            "id": 391804033,
+            "tag": "v0.1.11",
+            "name": "v0.1.11",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T21:49:22Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.11",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.10...v0.1.11",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/latest.yml",
+                "sha256": "ec0ca293ecc1728e5e31783cea1187e0a90e493ff7636c08b76e7763c75542f3"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.11.exe",
+                "size": 82889181,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt-Sidecar-0.1.11.exe",
+                "sha256": "ba07e1e7d865d3416d10b708641ecd2aada7add3ee020f0fc2a56f4dfbd9a21c"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.11.exe",
+                "size": 83113647,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt-Sidecar-Setup-0.1.11.exe",
+                "sha256": "2cb322117dc46a5fb30f55334253ae3234c1450890c19629e9cfeafe717d2b35"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.11.exe.blockmap",
+                "size": 88208,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt-Sidecar-Setup-0.1.11.exe.blockmap",
+                "sha256": "8bc60deaafee08ab0cb5b0568959b0b5882c8baf7b56f288f72109a5ce197711"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.11.exe",
+                "size": 82889181,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt.Sidecar.0.1.11.exe",
+                "sha256": "ba07e1e7d865d3416d10b708641ecd2aada7add3ee020f0fc2a56f4dfbd9a21c"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.11.exe",
+                "size": 83113647,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt.Sidecar.Setup.0.1.11.exe",
+                "sha256": "2cb322117dc46a5fb30f55334253ae3234c1450890c19629e9cfeafe717d2b35"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.11.exe.blockmap",
+                "size": 88208,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt.Sidecar.Setup.0.1.11.exe.blockmap",
+                "sha256": "8bc60deaafee08ab0cb5b0568959b0b5882c8baf7b56f288f72109a5ce197711"
+              }
+            ]
+          },
+          {
+            "id": 391799212,
+            "tag": "v0.1.10",
+            "name": "v0.1.10",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T21:37:03Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.10",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.9...v0.1.10",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/latest.yml",
+                "sha256": "f948f3fd0bcba2f8c75cf238b59c817387cbcf6251525c4b7d3bf40e07e93974"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.10.exe",
+                "size": 82889056,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt-Sidecar-0.1.10.exe",
+                "sha256": "141b5b628259def9e0fca0b367a85049a75ead6116c05f801fd567fdd965eff7"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.10.exe",
+                "size": 83113410,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt-Sidecar-Setup-0.1.10.exe",
+                "sha256": "eda95e67b94a13c336556517a42cda2a0403911f46b4caecadbd5290c2d00417"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.10.exe.blockmap",
+                "size": 88229,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt-Sidecar-Setup-0.1.10.exe.blockmap",
+                "sha256": "e003413eda0e24f23afacb8d518d208704ae689a5647877236dc9e6eb0d7c797"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.10.exe",
+                "size": 82889056,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt.Sidecar.0.1.10.exe",
+                "sha256": "141b5b628259def9e0fca0b367a85049a75ead6116c05f801fd567fdd965eff7"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.10.exe",
+                "size": 83113410,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt.Sidecar.Setup.0.1.10.exe",
+                "sha256": "eda95e67b94a13c336556517a42cda2a0403911f46b4caecadbd5290c2d00417"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.10.exe.blockmap",
+                "size": 88229,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt.Sidecar.Setup.0.1.10.exe.blockmap",
+                "sha256": "e003413eda0e24f23afacb8d518d208704ae689a5647877236dc9e6eb0d7c797"
+              }
+            ]
+          },
+          {
+            "id": 391789874,
+            "tag": "v0.1.9",
+            "name": "v0.1.9",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T21:15:11Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.9",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.8...v0.1.9",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/latest.yml",
+                "sha256": "dd62a9fac4c8c0c38a93d49364bb701d293b2ee53a35e7ec5077cbf8a6ef1c26"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.9.exe",
+                "size": 82771688,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt-Sidecar-0.1.9.exe",
+                "sha256": "92e63dd77eab203eff8f149a2a7165f3b4c14718b329be989e98a7c4e098802e"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.9.exe",
+                "size": 82995362,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt-Sidecar-Setup-0.1.9.exe",
+                "sha256": "da0ac935f419f4d426f2dae7b8fa4e11bc76c7c5d8a5ecb9d8358bd927ea2d8b"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.9.exe.blockmap",
+                "size": 87867,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt-Sidecar-Setup-0.1.9.exe.blockmap",
+                "sha256": "76a542e7940825fcff1b54185f4581a65e61ea073fee3272ff0f6a447f9b1828"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.9.exe",
+                "size": 82771688,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt.Sidecar.0.1.9.exe",
+                "sha256": "92e63dd77eab203eff8f149a2a7165f3b4c14718b329be989e98a7c4e098802e"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.9.exe",
+                "size": 82995362,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt.Sidecar.Setup.0.1.9.exe",
+                "sha256": "da0ac935f419f4d426f2dae7b8fa4e11bc76c7c5d8a5ecb9d8358bd927ea2d8b"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.9.exe.blockmap",
+                "size": 87867,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt.Sidecar.Setup.0.1.9.exe.blockmap",
+                "sha256": "76a542e7940825fcff1b54185f4581a65e61ea073fee3272ff0f6a447f9b1828"
+              }
+            ]
+          },
+          {
+            "id": 391784067,
+            "tag": "v0.1.8",
+            "name": "0.1.8",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T21:04:03Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.8",
+            "notes": "",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.8/latest.yml",
+                "sha256": "6859dd586cb65abe8beb5cd8bd650e4108a6aee41b3f85bbae4fe48ee29ea23e"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.8.exe",
+                "size": 82771567,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.8/Prompt-Sidecar-0.1.8.exe",
+                "sha256": "92ebc2054c0fab1d465169c526a57e1a7878a2ffa2201322e6162cc3848db2f4"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.8.exe",
+                "size": 82995242,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.8/Prompt-Sidecar-Setup-0.1.8.exe",
+                "sha256": "3c7d643ff5f30756bd9af77c9bfea44ae1f2d54c323fe418fe26ba79a4456b28"
+              }
+            ]
+          },
+          {
+            "id": 391669696,
+            "tag": "v0.1.7",
+            "name": "0.1.7",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T17:47:57Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.7",
+            "notes": "",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.7/latest.yml",
+                "sha256": "2afd3bc13e4cd1ba01fcadb60a9a9e975dad111c7bb8c4044a0d572cad3343cd"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.7.exe",
+                "size": 82771142,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.7/Prompt-Sidecar-0.1.7.exe",
+                "sha256": "cf8d72542dcf65a09a35849d8496a0814e18f70e6e1767117ad90a09dbeeabeb"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.7.exe",
+                "size": 82994813,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.7/Prompt-Sidecar-Setup-0.1.7.exe",
+                "sha256": "73cd409a1f0c3c3b224ff74b547514e07957ac9146c3ded8d09ee46b83546fe2"
+              }
+            ]
+          },
+          {
+            "id": 391660321,
+            "tag": "v0.1.6",
+            "name": "0.1.6",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T17:32:25Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.6",
+            "notes": "",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.6/latest.yml",
+                "sha256": "87ccf21a0a710cf0cafbe447b736285700fde08b7b9730e3cfcdd5402e7b2c5f"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.6.exe",
+                "size": 82771048,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.6/Prompt-Sidecar-0.1.6.exe",
+                "sha256": "e6676192f40f8b138acb4cd7159425750cddd36e709a2224cec633db7bc201d2"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.6.exe",
+                "size": 82994714,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.6/Prompt-Sidecar-Setup-0.1.6.exe",
+                "sha256": "790b1fffad3965e0dd73467085e607ad30cc9bfe5e0eb0eadbe26d95a359e0c9"
+              }
+            ]
+          },
+          {
+            "id": 391651640,
+            "tag": "v0.1.5",
+            "name": "0.1.5",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T17:18:06Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.5",
+            "notes": "",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.5/latest.yml",
+                "sha256": "2783938dc8522ce2b25593787a42c08068a0b32301f6e90c03e59c23188ab0e2"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.5.exe",
+                "size": 82770330,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.5/Prompt-Sidecar-0.1.5.exe",
+                "sha256": "ad1b7bdc6725af65c4238dbce455052d07ebdd018cb57604975ba9a7973ff05e"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.5.exe",
+                "size": 82994001,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.5/Prompt-Sidecar-Setup-0.1.5.exe",
+                "sha256": "693137a0f870bf057fb22bc407b44ec716215222084560820e39980a834ce9d9"
+              }
+            ]
+          },
+          {
+            "id": 391646093,
+            "tag": "v0.1.4",
+            "name": "0.1.4",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T17:08:21Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.4",
+            "notes": "",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.4/latest.yml",
+                "sha256": "2afec9954f0dbc42d8a001ede6aba4dcc4306a2354b859b1e415e4117710f9a7"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.4.exe",
+                "size": 82770106,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.4/Prompt-Sidecar-0.1.4.exe",
+                "sha256": "dbac9311501572783281d589e1ba41eab117d06fc18e5b2a381549f10eb26515"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.4.exe",
+                "size": 82993775,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.4/Prompt-Sidecar-Setup-0.1.4.exe",
+                "sha256": "f167bbf0309f4bab50225932c689ce60a7c2c36784a113f90ff0fa81c9de0ec6"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "kaiwen-technologies/kaiwen-agent": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://github.com/kaiwen-technologies/kaiwen-agent",
       "data": {
         "owner": "kaiwen-technologies",
@@ -260,7 +900,7 @@
       }
     },
     "kaiwen-technologies/kaiwen-gateway": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://github.com/kaiwen-technologies/kaiwen-gateway",
       "data": {
         "owner": "kaiwen-technologies",
@@ -269,7 +909,7 @@
         "description": "A modular, provider-agnostic communication gateway for real-time AI applications.",
         "license": "MIT",
         "language": "Python",
-        "pushedAt": "2026-12-28T16:47:20Z",
+        "pushedAt": "2026-12-28T20:24:32Z",
         "metrics": {
           "stars": 0
         },
@@ -318,7 +958,7 @@
       }
     },
     "kaiwen-technologies/kaiwen-quantization": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://github.com/kaiwen-technologies/kaiwen-quantization",
       "data": {
         "owner": "kaiwen-technologies",
@@ -365,7 +1005,7 @@
       }
     },
     "kaiwen-technologies/kaiwen-ui": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://github.com/kaiwen-technologies/kaiwen-ui",
       "data": {
         "owner": "kaiwen-technologies",
@@ -395,7 +1035,7 @@
   },
   "packages": {
     "npm:@imthekaiwen/agent-protocol": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://www.npmjs.com/package/@imthekaiwen/agent-protocol",
       "data": {
         "registry": "npm",
@@ -413,7 +1053,7 @@
       }
     },
     "npm:@imthekaiwen/agent-ui": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://www.npmjs.com/package/@imthekaiwen/agent-ui",
       "data": {
         "registry": "npm",
@@ -431,7 +1071,7 @@
       }
     },
     "npm:@kaiwen-ui/desktop": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://www.npmjs.com/package/@kaiwen-ui/desktop",
       "data": {
         "registry": "npm",
@@ -446,7 +1086,7 @@
       }
     },
     "npm:@kaiwen-ui/mcp": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://www.npmjs.com/package/@kaiwen-ui/mcp",
       "data": {
         "registry": "npm",
@@ -461,7 +1101,7 @@
       }
     },
     "npm:@kaiwen-ui/native": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://www.npmjs.com/package/@kaiwen-ui/native",
       "data": {
         "registry": "npm",
@@ -476,7 +1116,7 @@
       }
     },
     "npm:@kaiwen-ui/web": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://www.npmjs.com/package/@kaiwen-ui/web",
       "data": {
         "registry": "npm",
@@ -491,7 +1131,7 @@
       }
     },
     "npm:kaiwen-ui": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://www.npmjs.com/package/kaiwen-ui",
       "data": {
         "registry": "npm",
@@ -506,7 +1146,7 @@
       }
     },
     "pypi:kaiwen-agent": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://pypi.org/project/kaiwen-agent",
       "data": {
         "registry": "pypi",
@@ -521,7 +1161,7 @@
       }
     },
     "pypi:kaiwen-gateway": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://pypi.org/project/kaiwen-gateway",
       "data": {
         "registry": "pypi",
@@ -536,7 +1176,7 @@
       }
     },
     "pypi:kaiwen-quantization": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://pypi.org/project/kaiwen-quantization",
       "data": {
         "registry": "pypi",
@@ -553,7 +1193,7 @@
   },
   "hub": {
     "kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF": {
-      "fetchedAt": "2026-12-28T19:13:36.126Z",
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
       "source": "https://huggingface.co/kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF",
       "data": {
         "id": "kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF",

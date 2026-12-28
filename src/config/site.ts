@@ -4,6 +4,7 @@ export const site = {
   shortName: "Kaiwen",
   url: "https://kaiwen.com.tr",
   founder: "Kerem Keskinoğlu",
+  xHandle: "@KaiwenTech",
   repository: "https://github.com/kaiwen-technologies/website",
 } as const;
 

@@ -5,6 +5,8 @@ public/
 pnpm-lock.yaml
 src/data/generated/
 reports/
+social-output/
 test-results/
 playwright-report/
 
+tools/social/card.schema.json

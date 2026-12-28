@@ -30,17 +30,10 @@ The zone is on Cloudflare. On 28 December 2026 `kaiwen.com.tr` and `www` pointed
 
 | Type  | Name  | Value                           | Proxy    |
 | ----- | ----- | ------------------------------- | -------- |
-| A     | `@`   | `185.199.108.153`               | DNS only |
-| A     | `@`   | `185.199.109.153`               | DNS only |
-| A     | `@`   | `185.199.110.153`               | DNS only |
-| A     | `@`   | `185.199.111.153`               | DNS only |
-| AAAA  | `@`   | `2606:50c0:8000::153`           | DNS only |
-| AAAA  | `@`   | `2606:50c0:8001::153`           | DNS only |
-| AAAA  | `@`   | `2606:50c0:8002::153`           | DNS only |
-| AAAA  | `@`   | `2606:50c0:8003::153`           | DNS only |
+| CNAME | `@`   | `kaiwen-technologies.github.io` | DNS only |
 | CNAME | `www` | `kaiwen-technologies.github.io` | DNS only |
 
-Remove the old A records of `@` and `www`. Compare the addresses with [GitHub's documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) before you save them. Keep the proxy off, at least until the certificate is issued.
+Remove the old A record of `@` first, and edit the existing `www` record. Cloudflare answers a CNAME at the root with the addresses behind it, so mail keeps working. A provider that cannot do this needs four A records instead: `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`. Compare them with [GitHub's documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) before you save them. Keep the proxy off, at least until the certificate is issued.
 
 **Do not touch** the MX records, the SPF, DKIM, DMARC and `brevo-code` TXT records, or the `ui` and `quantization` names. Mail and the documentation sites depend on them. Export the zone first (DNS, Records, Export).
 

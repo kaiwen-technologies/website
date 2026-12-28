@@ -89,6 +89,7 @@ export const en = {
   "home.need.quantization": "shrink a model without losing track of quality",
   "home.need.notify": "know when a coding agent has finished",
   "home.need.drop": "move files without a second window",
+  "home.need.prompt-sidecar": "find a prompt you wrote last month",
   "home.releases.title": "Latest releases",
   "home.releases.all": "Full changelog",
   "home.founder.title": "Who is behind it",

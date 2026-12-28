@@ -1,0 +1,46 @@
+[
+  { "name": "agent-launch", "template": "product-launch", "product": "kaiwen-agent" },
+  { "name": "gateway-release", "template": "release", "product": "kaiwen-gateway" },
+  {
+    "name": "gateway-interrupt",
+    "template": "feature",
+    "product": "kaiwen-gateway",
+    "title": { "en": "Callers can interrupt the model", "tr": "Arayan, modelin sözünü kesebilir" },
+    "description": {
+      "en": "When the caller starts to speak, the audio that has not been played yet is dropped.",
+      "tr": "Arayan konuşmaya başlayınca henüz çalınmamış ses atılır."
+    }
+  },
+  { "name": "bilge-benchmark", "template": "benchmark", "research": "bilge-9b-gguf", "tone": "green" },
+  { "name": "bilge-research", "template": "research", "research": "bilge-9b-gguf" },
+  {
+    "name": "bilge-downloads",
+    "template": "milestone",
+    "research": "bilge-9b-gguf",
+    "metric": "huggingface-downloads",
+    "tone": "orange"
+  },
+  { "name": "quantization-open-source", "template": "open-source", "product": "kaiwen-quantization" },
+  {
+    "name": "website-announcement",
+    "template": "announcement",
+    "title": { "en": "Kaiwen has a new website", "tr": "Kaiwen'in yeni web sitesi" },
+    "description": {
+      "en": "Every product, its current version and its known limits, in English and Turkish.",
+      "tr": "Tüm ürünler, güncel sürümleri ve bilinen sınırları, Türkçe ve İngilizce."
+    }
+  },
+  {
+    "name": "example-coming-soon",
+    "template": "coming-soon",
+    "tone": "purple",
+    "title": { "en": "Example: something new is on its way", "tr": "Örnek: yeni bir şey yolda" },
+    "description": { "en": "Sample text for this template. It announces nothing.", "tr": "Bu şablonun örnek metni. Bir duyuru değildir." }
+  },
+  {
+    "name": "ui-showcase",
+    "template": "showcase",
+    "product": "kaiwen-ui",
+    "title": { "en": "The agent dashboard, ready to use", "tr": "Ajan paneli, kullanıma hazır" }
+  }
+]

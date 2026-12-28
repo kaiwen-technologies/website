@@ -4,7 +4,7 @@ import { httpsUrl, localized, regexSource, slug } from "./common.ts";
 export const categories = ["infrastructure", "interface", "models", "desktop"] as const;
 export const lifecycles = ["stable", "beta", "alpha", "experimental", "in-development", "archived"] as const;
 export const platforms = ["python", "web", "windows", "macos", "linux", "ios", "android"] as const;
-export const tones = ["blue", "green", "purple", "orange", "graphite", "silver"] as const;
+export const tones = ["blue", "green", "purple", "orange", "graphite", "silver", "yellow"] as const;
 export const registries = ["npm", "pypi", "crates"] as const;
 
 export const releaseAssetRule = z
@@ -77,7 +77,7 @@ export const productSchema = <Image extends z.ZodType>(image: () => Image) =>
         .strict()
         .default({ allowPrereleaseDownloads: false, assets: [], notesLanguage: "en" }),
       related: z.array(z.object({ id: slug, note: localized }).strict()).default([]),
-      visual: z.enum(["agent", "gateway", "ui", "quantization", "notify", "drop"]).optional(),
+      visual: z.enum(["agent", "gateway", "ui", "quantization", "notify", "drop", "sidecar"]).optional(),
       gallery: z.array(z.object({ light: image(), dark: image().optional(), alt: localized, caption: localized }).strict()).default([]),
       demo: z.enum(["kaiwen-ui"]).optional(),
       tagline: localized,
