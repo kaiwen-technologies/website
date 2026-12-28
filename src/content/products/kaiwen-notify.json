@@ -1,0 +1,63 @@
+{
+  "id": "kaiwen-notify",
+  "slug": "notify",
+  "name": "Kaiwen Notify",
+  "visibility": "published",
+  "featured": true,
+  "order": 50,
+  "category": "desktop",
+  "tone": "graphite",
+  "platforms": ["windows"],
+  "tags": ["ai-agents", "windows-app", "notifications"],
+  "logo": "../../assets/products/notify.png",
+  "repository": { "owner": "ImtheKaiwen", "name": "kaiwen-notify" },
+  "documentation": "https://github.com/ImtheKaiwen/kaiwen-notify#readme",
+  "releases": {
+    "assets": [{ "platform": "windows", "arch": "x64", "kind": "exe", "pattern": "^Kaiwen\\.Notify_.+_x64-setup\\.exe$" }],
+    "installNote": {
+      "en": "The installer is not code-signed, so Windows SmartScreen may show a warning. No administrator rights are needed.",
+      "tr": "Kurulum dosyası kod imzalı değildir; bu yüzden Windows SmartScreen uyarı gösterebilir. Yönetici yetkisi gerekmez."
+    }
+  },
+  "related": [{ "id": "kaiwen-drop", "note": { "en": "Another small tool that stays in the tray.", "tr": "Sistem tepsisinde duran bir başka küçük araç." } }],
+  "visual": "notify",
+  "tagline": { "en": "Hear when your coding agent is done", "tr": "Kodlama ajanınız bitirince duyun" },
+  "summary": {
+    "en": "A small Windows app that plays a sound when Claude Code, Codex or Antigravity finishes its turn, so you can stop watching the terminal.",
+    "tr": "Claude Code, Codex ya da Antigravity sırasını bitirdiğinde ses çalan küçük bir Windows uygulaması. Terminali izlemeyi bırakabilirsiniz."
+  },
+  "sections": [
+    {
+      "title": { "en": "A different sound for each tool", "tr": "Her araca ayrı ses" },
+      "body": {
+        "en": "Give each agent its own sound and volume, or use your own WAV, MP3 or OGG file. Sub-agents can have a softer sound of their own.",
+        "tr": "Her ajana kendi sesini ve ses düzeyini verin ya da kendi WAV, MP3 veya OGG dosyanızı kullanın. Alt ajanların daha yumuşak, ayrı bir sesi olabilir."
+      }
+    },
+    {
+      "title": { "en": "Set up with one button, removed with one button", "tr": "Tek düğmeyle kurulur, tek düğmeyle kaldırılır" },
+      "body": {
+        "en": "The app adds its own hooks next to the ones you already have and backs up each file it edits. Removing the integrations takes out only what it added.",
+        "tr": "Uygulama kendi hook'larını sizinkilerin yanına ekler ve düzenlediği her dosyayı yedekler. Entegrasyonları kaldırmak yalnızca eklediklerini siler."
+      }
+    },
+    {
+      "title": { "en": "Quiet in the tray", "tr": "Tepside sessizce bekler" },
+      "body": {
+        "en": "Closing the window also closes its web view. In the developer's own measurement the app then used about 30 MB of memory and no processor time over 30 seconds.",
+        "tr": "Pencere kapanınca web görünümü de kapanır. Geliştiricinin kendi ölçümünde uygulama bu durumda yaklaşık 30 MB bellek kullandı ve 30 saniye boyunca işlemci zamanı harcamadı."
+      }
+    }
+  ],
+  "limits": [
+    { "en": "Windows 10 and 11 on x64 only.", "tr": "Yalnızca Windows 10 ve 11, x64." },
+    {
+      "en": "A sound means the agent's turn ended. It does not mean the task succeeded.",
+      "tr": "Ses, ajanın sırasının bittiğini söyler. Görevin başarılı olduğu anlamına gelmez."
+    },
+    {
+      "en": "The Antigravity IDE and CLI have only been tested with simulated events.",
+      "tr": "Antigravity IDE ve CLI yalnızca simüle edilmiş olaylarla test edildi."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "kaiwen-ui",
+  "slug": "ui",
+  "name": "Kaiwen UI",
+  "visibility": "published",
+  "lifecycle": "beta",
+  "lifecycleNote": { "en": "Beta. API details may change between minor versions.", "tr": "Beta. API ayrıntıları küçük sürümler arasında değişebilir." },
+  "featured": true,
+  "order": 30,
+  "category": "interface",
+  "tone": "purple",
+  "platforms": ["web", "windows", "macos", "linux", "ios", "android"],
+  "tags": ["design-system", "react", "react-native", "mcp"],
+  "logo": "../../assets/brand/kaiwen-mark.svg",
+  "repository": { "owner": "kaiwen-technologies", "name": "kaiwen-ui" },
+  "website": "https://ui.kaiwen.com.tr",
+  "documentation": "https://ui.kaiwen.com.tr/docs/getting-started",
+  "packages": [
+    {
+      "registry": "npm",
+      "name": "@kaiwen-ui/web",
+      "install": "npm install @kaiwen-ui/web @kaiwen-ui/core lucide-react",
+      "role": { "en": "React components for web and desktop", "tr": "Web ve masaüstü için React bileşenleri" }
+    },
+    {
+      "registry": "npm",
+      "name": "kaiwen-ui",
+      "install": "npx kaiwen-ui create my-app --platform web --starter workspace",
+      "role": { "en": "Command line: start a project, find components", "tr": "Komut satırı: proje başlatın, bileşen bulun" }
+    },
+    {
+      "registry": "npm",
+      "name": "@kaiwen-ui/native",
+      "install": "npm install @kaiwen-ui/native",
+      "role": { "en": "Components for React Native and Expo", "tr": "React Native ve Expo bileşenleri" }
+    },
+    {
+      "registry": "npm",
+      "name": "@kaiwen-ui/desktop",
+      "install": "npm install @kaiwen-ui/desktop",
+      "role": { "en": "Windows, panels and shortcuts for desktop apps", "tr": "Masaüstü uygulamaları için pencere, panel ve kısayollar" }
+    },
+    {
+      "registry": "npm",
+      "name": "@kaiwen-ui/mcp",
+      "install": "npx @kaiwen-ui/mcp",
+      "role": { "en": "MCP server that lets coding assistants read the library", "tr": "Kodlama asistanlarının kütüphaneyi okumasını sağlayan MCP sunucusu" }
+    }
+  ],
+  "related": [
+    {
+      "id": "kaiwen-agent",
+      "note": {
+        "en": "Runs the agents whose approvals and progress these components show.",
+        "tr": "Bu bileşenlerin onaylarını ve ilerlemesini gösterdiği ajanları çalıştırır."
+      }
+    }
+  ],
+  "visual": "ui",
+  "gallery": [
+    {
+      "light": "../../assets/products/ui-agents-light.png",
+      "dark": "../../assets/products/ui-agents-dark.png",
+      "alt": {
+        "en": "An agent dashboard with running agents, a plan and three requests waiting for approval",
+        "tr": "Çalışan ajanları, bir planı ve onay bekleyen üç isteği gösteren ajan paneli"
+      },
+      "caption": { "en": "The agent dashboard template, shown with sample data", "tr": "Ajan paneli şablonu, örnek verilerle" }
+    },
+    {
+      "light": "../../assets/products/ui-chat-light.png",
+      "dark": "../../assets/products/ui-chat-dark.png",
+      "alt": { "en": "A chat page with a conversation list and a message composer", "tr": "Konuşma listesi ve mesaj yazma alanı olan bir sohbet sayfası" },
+      "caption": { "en": "The AI chat template, shown with sample data", "tr": "Yapay zekâ sohbet şablonu, örnek verilerle" }
+    }
+  ],
+  "demo": "kaiwen-ui",
+  "tagline": { "en": "One design system for web, desktop and mobile", "tr": "Web, masaüstü ve mobil için tek tasarım sistemi" },
+  "summary": {
+    "en": "Compact React components for tools people keep open all day. One set of tokens covers the browser, Tauri, Electron and React Native, with English and Turkish built in.",
+    "tr": "İnsanların bütün gün açık tuttuğu araçlar için sade React bileşenleri. Tek bir token seti tarayıcıyı, Tauri'yi, Electron'u ve React Native'i kapsar; Türkçe ve İngilizce hazır gelir."
+  },
+  "sections": [
+    {
+      "title": { "en": "Content first, controls second", "tr": "Önce içerik, sonra kontroller" },
+      "body": {
+        "en": "Surfaces are neutral and color is kept for state. Three densities change the size of controls without changing what they do: compact for desktop tools, comfortable for the web, touch for phones.",
+        "tr": "Yüzeyler nötrdür, renk durum bildirmek için saklanır. Üç yoğunluk, kontrollerin işlevini değil boyutunu değiştirir: masaüstü araçları için sıkışık, web için rahat, telefonlar için dokunmatik."
+      }
+    },
+    {
+      "title": { "en": "Made for agents and voice", "tr": "Ajanlar ve ses için hazır" },
+      "body": {
+        "en": "Approval requests, timelines, prompt composers, recorders and waveforms work with any provider, because the components receive data and never call a service themselves.",
+        "tr": "Onay istekleri, zaman çizelgeleri, istem alanları, kayıt araçları ve dalga formları her sağlayıcıyla çalışır; çünkü bileşenler veriyi alır, kendileri hiçbir servisi çağırmaz."
+      },
+      "code": {
+        "language": "tsx",
+        "source": "import { PromptComposer } from \"@kaiwen-ui/web/ai\"\n\nexport const Ask = () => (\n  <PromptComposer onSubmit={(text) => console.log(text)} />\n)"
+      }
+    },
+    {
+      "title": { "en": "Readable by coding assistants", "tr": "Kodlama asistanları da okuyabilir" },
+      "body": {
+        "en": "The MCP server and the command line read the same catalog as the documentation, so an assistant can look up a component before writing its own.",
+        "tr": "MCP sunucusu ve komut satırı, dokümantasyonla aynı kataloğu okur. Asistan kendi bileşenini yazmadan önce hazır olanı bulabilir."
+      }
+    }
+  ],
+  "limits": [
+    { "en": "Needs React 19 and Tailwind CSS 4.", "tr": "React 19 ve Tailwind CSS 4 gerektirir." },
+    {
+      "en": "Automated tests run in Chromium. Firefox and Safari are supported but not tested automatically.",
+      "tr": "Otomatik testler Chromium'da çalışır. Firefox ve Safari desteklenir, ancak otomatik olarak test edilmez."
+    }
+  ]
+}

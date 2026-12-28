@@ -1,0 +1,74 @@
+{
+  "id": "kaiwen-gateway",
+  "slug": "gateway",
+  "name": "Kaiwen Gateway",
+  "visibility": "published",
+  "lifecycle": "experimental",
+  "lifecycleNote": { "en": "Experimental beta. Production use is not supported yet.", "tr": "Deneysel beta. Üretim ortamında kullanım henüz desteklenmiyor." },
+  "featured": true,
+  "order": 20,
+  "category": "infrastructure",
+  "tone": "green",
+  "platforms": ["python"],
+  "tags": ["voice", "realtime", "websocket", "telephony"],
+  "repository": { "owner": "kaiwen-technologies", "name": "kaiwen-gateway" },
+  "documentation": "https://github.com/kaiwen-technologies/kaiwen-gateway/tree/main/docs",
+  "packages": [
+    {
+      "registry": "pypi",
+      "name": "kaiwen-gateway",
+      "install": "pip install \"kaiwen-gateway[server]=={version}\"",
+      "role": { "en": "Python library and ASGI service", "tr": "Python kütüphanesi ve ASGI servisi" }
+    }
+  ],
+  "related": [
+    {
+      "id": "kaiwen-agent",
+      "note": {
+        "en": "A separate runtime for agents and tools. The two are not integrated yet.",
+        "tr": "Ajanlar ve araçlar için ayrı bir çalışma zamanı. İkisi henüz entegre değil."
+      }
+    }
+  ],
+  "visual": "gateway",
+  "tagline": { "en": "Live audio between calls and AI models", "tr": "Aramalarla yapay zekâ modelleri arasında canlı ses" },
+  "summary": {
+    "en": "A Python library and service that carries two-way audio over secure WebSockets. It authenticates each connection, keeps tenants apart and lets a caller interrupt the model mid-sentence.",
+    "tr": "Güvenli WebSocket üzerinden iki yönlü ses taşıyan bir Python kütüphanesi ve servisi. Her bağlantının kimliğini doğrular, kiracıları birbirinden ayırır ve arayanın modelin sözünü kesmesine izin verir."
+  },
+  "sections": [
+    {
+      "title": { "en": "Interruptions work the way people talk", "tr": "Söz kesme, insanların konuştuğu gibi işler" },
+      "body": {
+        "en": "When the caller starts speaking, the gateway cancels the model's turn, drops audio that has not been played and moves both sides to the next turn together.",
+        "tr": "Arayan konuşmaya başladığında gateway modelin sırasını iptal eder, henüz çalınmamış sesi atar ve iki tarafı birlikte sonraki sıraya geçirir."
+      }
+    },
+    {
+      "title": { "en": "Try a whole call on your own machine", "tr": "Tam bir aramayı kendi makinenizde deneyin" },
+      "body": {
+        "en": "The demo opens a local port, checks a token, streams 25 audio frames, interrupts itself and confirms that nothing is left open. No account or API key is needed.",
+        "tr": "Demo yerel bir port açar, bir token doğrular, 25 ses çerçevesi aktarır, kendi sözünü keser ve açık hiçbir şey kalmadığını doğrular. Hesap ya da API anahtarı gerekmez."
+      },
+      "code": { "language": "bash", "source": "kaiwen-gateway check-config\nkaiwen-gateway demo --media" }
+    },
+    {
+      "title": { "en": "No recordings by default", "tr": "Varsayılan olarak kayıt yok" },
+      "body": {
+        "en": "Raw audio and transcripts are not stored unless your application adds that itself. Provider keys stay on the server and are removed from logs.",
+        "tr": "Uygulamanız bunu kendisi eklemedikçe ham ses ve dökümler saklanmaz. Sağlayıcı anahtarları sunucuda kalır ve günlüklerden çıkarılır."
+      }
+    }
+  ],
+  "limits": [
+    {
+      "en": "Telephone audio is simulated. A live connection to a phone network has not been verified.",
+      "tr": "Telefon sesi simüle edilir. Gerçek bir telefon şebekesine bağlantı doğrulanmadı."
+    },
+    {
+      "en": "OpenAI Realtime and GPT-Live are the two voice adapters tested against the live service.",
+      "tr": "Canlı serviste denenmiş iki ses bağdaştırıcısı OpenAI Realtime ve GPT-Live'dır."
+    },
+    { "en": "Integration with Kaiwen Agent is planned but not available.", "tr": "Kaiwen Agent entegrasyonu planlanıyor, ancak henüz yok." }
+  ]
+}

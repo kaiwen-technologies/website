@@ -1,0 +1,96 @@
+{
+  "id": "kaiwen-agent",
+  "slug": "agent",
+  "name": "Kaiwen Agent",
+  "visibility": "published",
+  "lifecycle": "beta",
+  "lifecycleNote": {
+    "en": "Limited beta preview, not production-ready. New feature work is paused; fixes and upkeep continue.",
+    "tr": "Sınırlı beta önizlemesi, üretim ortamına hazır değil. Yeni özellik geliştirme duraklatıldı; düzeltme ve bakım sürüyor."
+  },
+  "featured": true,
+  "order": 10,
+  "category": "infrastructure",
+  "tone": "blue",
+  "platforms": ["python", "web"],
+  "tags": ["ai-agents", "runtime", "tools", "react"],
+  "repository": { "owner": "kaiwen-technologies", "name": "kaiwen-agent" },
+  "documentation": "https://github.com/kaiwen-technologies/kaiwen-agent/tree/main/docs",
+  "packages": [
+    {
+      "registry": "pypi",
+      "name": "kaiwen-agent",
+      "install": "python -m pip install \"kaiwen-agent=={version}\"",
+      "role": { "en": "The agent runtime for trusted servers", "tr": "Güvenilen sunucular için ajan çalışma zamanı" }
+    },
+    {
+      "registry": "npm",
+      "name": "@imthekaiwen/agent-protocol",
+      "install": "npm install @imthekaiwen/agent-protocol",
+      "role": { "en": "Versioned JSON Schema and TypeScript contracts", "tr": "Sürümlü JSON Schema ve TypeScript sözleşmeleri" }
+    },
+    {
+      "registry": "npm",
+      "name": "@imthekaiwen/agent-ui",
+      "install": "npm install @imthekaiwen/agent-ui",
+      "role": { "en": "Headless browser runtime with optional React bindings", "tr": "Arayüzsüz tarayıcı çalışma zamanı, isteğe bağlı React bağları" }
+    }
+  ],
+  "related": [
+    {
+      "id": "kaiwen-ui",
+      "note": {
+        "en": "Has the approval, timeline and chat components an agent needs on screen.",
+        "tr": "Bir ajanın ekranda ihtiyaç duyduğu onay, zaman çizelgesi ve sohbet bileşenlerini içerir."
+      }
+    },
+    { "id": "kaiwen-notify", "note": { "en": "Plays a sound when a coding agent finishes.", "tr": "Kodlama ajanı işini bitirince ses çalar." } }
+  ],
+  "visual": "agent",
+  "tagline": { "en": "An agent runtime that asks before it acts", "tr": "Harekete geçmeden önce soran ajan çalışma zamanı" },
+  "summary": {
+    "en": "A Python runtime for AI agents that works with several model providers. Every tool call passes through the same checks: schema, policy, approval, timeout and audit.",
+    "tr": "Birden fazla model sağlayıcısıyla çalışan, yapay zekâ ajanları için Python çalışma zamanı. Her araç çağrısı aynı denetimlerden geçer: şema, politika, onay, zaman aşımı ve denetim kaydı."
+  },
+  "sections": [
+    {
+      "title": { "en": "One path for every tool call", "tr": "Her araç çağrısı için tek yol" },
+      "body": {
+        "en": "A tool declares its input, its permissions and whether it can be undone. The runtime validates the input, checks the policy, asks for approval where you require it, and records what happened. A model can propose an action, but it cannot grant itself access.",
+        "tr": "Araç; girdisini, izinlerini ve geri alınıp alınamayacağını bildirir. Çalışma zamanı girdiyi doğrular, politikayı denetler, istediğiniz yerde onay ister ve olanı kaydeder. Model bir eylem önerebilir, ama kendine yetki veremez."
+      },
+      "code": {
+        "language": "python",
+        "source": "@tool(\n    name=\"projects.read\",\n    description=\"List projects visible to the current user\",\n    input_model=ProjectQuery,\n    permissions={\"projects.read\"},\n)\nasync def read_projects(context: AgentContext, query: ProjectQuery):\n    repository = context.services[\"projects\"]\n    return await repository.list(category=query.category)"
+      }
+    },
+    {
+      "title": { "en": "Keep your provider choice open", "tr": "Sağlayıcı seçiminiz açık kalsın" },
+      "body": {
+        "en": "OpenAI Responses and OpenAI Live are supported, with optional Gemini and Ollama adapters. Requests marked local-only are never sent to a cloud model as a fallback.",
+        "tr": "OpenAI Responses ve OpenAI Live desteklenir; Gemini ve Ollama bağdaştırıcıları isteğe bağlıdır. Yalnızca yerel olarak işaretlenen istekler, yedek olarak bile bulut modeline gönderilmez."
+      }
+    },
+    {
+      "title": { "en": "Work that survives a restart", "tr": "Yeniden başlatmaya dayanan işler" },
+      "body": {
+        "en": "Action intents and one-time approvals are stored, so a workflow can continue after the process restarts. Tasks, background jobs, triggers and small agent teams build on the same state.",
+        "tr": "Eylem niyetleri ve tek kullanımlık onaylar saklanır; böylece iş akışı, süreç yeniden başladıktan sonra devam edebilir. Görevler, arka plan işleri, tetikleyiciler ve küçük ajan ekipleri aynı durumun üzerine kurulur."
+      }
+    }
+  ],
+  "limits": [
+    {
+      "en": "There is no built-in isolated command runner. Tools that run commands need a sandbox you supply.",
+      "tr": "Yerleşik, yalıtılmış bir komut çalıştırıcı yoktur. Komut çalıştıran araçlar sizin sağlayacağınız bir sandbox ister."
+    },
+    {
+      "en": "The SQLite and in-memory stores are references for local use, not a production choice.",
+      "tr": "SQLite ve bellek içi depolar yerel kullanım için referanstır, üretim tercihi değildir."
+    },
+    {
+      "en": "The Gemini, Ollama, PostgreSQL and Redis integrations are not covered by continuous integration.",
+      "tr": "Gemini, Ollama, PostgreSQL ve Redis entegrasyonları sürekli entegrasyon testlerinin kapsamında değildir."
+    }
+  ]
+}
