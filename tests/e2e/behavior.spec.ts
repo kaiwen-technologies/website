@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { loadRecords } from "../../scripts/records.ts";
+
+/** The first search loads and compiles the index. Firefox needs up to two seconds alone, and more beside other browsers. */
+const firstSearch = { timeout: 15_000 };
 
 test("search finds a product with the keyboard alone", async ({ page }) => {
   await page.goto("/");
@@ -6,7 +10,7 @@ test("search finds a product with the keyboard alone", async ({ page }) => {
   const input = page.getByRole("combobox");
   await expect(input).toBeFocused();
   await input.fill("quantization");
-  await expect(page.getByRole("option").first()).toBeVisible();
+  await expect(page.getByRole("option").first()).toBeVisible(firstSearch);
   await expect(page.getByRole("option", { selected: true })).toHaveCount(1);
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowUp");
@@ -20,7 +24,7 @@ test("search in Turkish returns Turkish pages, reports no result and gives focus
   const button = page.locator("[data-search-open]:visible").first();
   await button.click();
   await page.getByRole("combobox").fill("gizlilik");
-  await expect(page.getByRole("option").first()).toHaveAttribute("href", /\/tr\//);
+  await expect(page.getByRole("option").first()).toHaveAttribute("href", /\/tr\//, firstSearch);
   await page.getByRole("combobox").fill("zzqqxxyy");
   await expect(page.getByRole("dialog").getByRole("status")).toContainText("zzqqxxyy");
   await page.keyboard.press("Escape");
@@ -129,8 +133,17 @@ test("downloads point at files of the project's own GitHub release", async ({ pa
   await page.goto("/downloads/");
   const links = page.locator('main a[href$=".exe"]');
   expect(await links.count()).toBeGreaterThanOrEqual(2);
-  for (const link of await links.all())
-    await expect(link).toHaveAttribute("href", /^https:\/\/github\.com\/ImtheKaiwen\/kaiwen-(notify|drop)\/releases\/download\//);
+  const { products } = await loadRecords();
+  const sources = products
+    .filter(({ visibility }) => visibility === "published")
+    .map(({ repository }) => `https://github.com/${repository.owner}/${repository.name}/releases/download/`);
+  for (const link of await links.all()) {
+    const target = await link.getAttribute("href");
+    expect(
+      sources.some((source) => target?.startsWith(source)),
+      target ?? "",
+    ).toBe(true);
+  }
 });
 
 test("a missing page answers 404 in both languages", async ({ page }) => {
