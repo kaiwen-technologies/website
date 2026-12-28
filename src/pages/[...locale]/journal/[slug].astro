@@ -1,0 +1,71 @@
+---
+import { render } from "astro:content";
+import PageHeader from "../../../components/shared/PageHeader.astro";
+import { locales, type Locale } from "../../../config/site.ts";
+import { formatDate, localizePath, useTranslations } from "../../../i18n/index.ts";
+import Base from "../../../layouts/Base.astro";
+import { articleSlug, getArticles, type Article } from "../../../lib/data.ts";
+import { absolute, localePaths } from "../../../lib/paths.ts";
+
+export async function getStaticPaths() {
+  const lists = Object.fromEntries(await Promise.all(locales.map(async (locale) => [locale, await getArticles(locale)] as const))) as Record<Locale, Article[]>;
+  return localePaths().flatMap(({ params, props }) =>
+    lists[props.locale].map((article) => {
+      const slug = articleSlug(article);
+      const available = locales.filter((locale) => lists[locale].some((item) => articleSlug(item) === slug));
+      return { params: { ...params, slug }, props: { ...props, article, available } };
+    }),
+  );
+}
+interface Props {
+  locale: Locale;
+  article: Article;
+  available: Locale[];
+}
+const { locale, article, available } = Astro.props;
+const t = useTranslations(locale);
+const { Content } = await render(article);
+const { title, description, published, updated } = article.data;
+const path = `/journal/${articleSlug(article)}/`;
+const posting = {
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: published.toISOString(),
+  ...(updated && { dateModified: updated.toISOString() }),
+  inLanguage: locale,
+  url: absolute(localizePath(path, locale)),
+  author: { "@id": absolute("/me/#person") },
+  publisher: { "@id": absolute("/#organization") },
+};
+---
+
+<Base
+  locale={locale}
+  path={path}
+  title={title}
+  description={description}
+  image={`journal-${articleSlug(article)}`}
+  type="article"
+  searchGroup="journal"
+  available={available}
+  crumbs={[
+    { label: t("nav.journal"), path: "/journal/" },
+    { label: title, path },
+  ]}
+  jsonLd={[posting]}
+>
+  <article>
+    <PageHeader title={title} lead={description}>
+      <p class="text-note text-muted-foreground mt-6">
+        {t("journal.published", { date: formatDate(published, locale) })}
+        {updated && `. ${t("journal.updated", { date: formatDate(updated, locale) })}`}
+      </p>
+    </PageHeader>
+    <div class="wrap pb-(--section)">
+      <div class="prose reading">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>

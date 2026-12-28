@@ -1,0 +1,78 @@
+/*
+ * Site tokens. The base palette, control sizes and motion come from Kaiwen UI
+ * (tokens.generated.css, imported in global.css). Change a value here to change it everywhere.
+ */
+:root {
+  /* The logo is pure black on white or white on black, and the page follows it. */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.17 0 0);
+  --surface: oklch(0.968 0 0);
+  --border: oklch(0.9 0 0);
+  --ring: oklch(0.525 0.158 261.98);
+  --scrollbar: color-mix(in oklab, var(--foreground) 48%, transparent);
+
+  --page-width: 77.5rem;
+  --reading-width: 44rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --section: clamp(4rem, 9vw, 7.5rem);
+  --header-height: 4rem;
+
+  /*
+   * The blade: the shape of one part of the Kaiwen mark. Two opposite corners are tight and two
+   * are wide. Large visuals and primary buttons use it. Everything else keeps ordinary corners.
+   */
+  --blade-tight: 0.625rem;
+  --blade-wide: clamp(2.5rem, 6vw, 5rem);
+  --blade: var(--blade-tight) var(--blade-wide) var(--blade-tight) var(--blade-wide);
+  --blade-small: 0.25rem 0.875rem 0.25rem 0.875rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.96 0 0);
+  --surface: oklch(0.19 0 0);
+  --border: oklch(0.3 0 0);
+  --ring: oklch(0.7251 0.1143 261.67);
+}
+
+/*
+ * Product tones, sampled from the Kaiwen Agent mascots. `tone` fills a panel, `tone-ink` is text
+ * on that panel, and `tone-deep` is a second shade for drawings.
+ */
+[data-tone="blue"] {
+  --tone: oklch(0.55 0.21 258);
+  --tone-ink: oklch(1 0 0);
+  --tone-deep: oklch(0.36 0.16 260);
+}
+[data-tone="green"] {
+  --tone: oklch(0.8 0.17 152);
+  --tone-ink: oklch(0.2 0.05 155);
+  --tone-deep: oklch(0.5 0.13 152);
+}
+[data-tone="purple"] {
+  --tone: oklch(0.86 0.07 312);
+  --tone-ink: oklch(0.24 0.09 312);
+  --tone-deep: oklch(0.56 0.2 312);
+}
+[data-tone="orange"] {
+  --tone: oklch(0.8 0.13 55);
+  --tone-ink: oklch(0.23 0.06 45);
+  --tone-deep: oklch(0.56 0.16 45);
+}
+[data-tone="graphite"] {
+  --tone: oklch(0.29 0.006 270);
+  --tone-ink: oklch(0.97 0 0);
+  --tone-deep: oklch(0.8 0.13 70);
+}
+[data-tone="silver"] {
+  --tone: oklch(0.9 0.012 270);
+  --tone-ink: oklch(0.22 0.01 270);
+  --tone-deep: oklch(0.52 0.18 258);
+}
+[data-tone="yellow"] {
+  --tone: oklch(0.88 0.13 92);
+  --tone-ink: oklch(0.22 0.04 92);
+  --tone-deep: oklch(0.52 0.12 75);
+}

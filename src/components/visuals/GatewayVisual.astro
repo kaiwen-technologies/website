@@ -1,0 +1,58 @@
+---
+/** Two voices on one timeline: the caller starts to speak and the rest of the model's turn is dropped. */
+import type { Locale } from "../../config/site.ts";
+interface Props {
+  locale: Locale;
+}
+const text = {
+  en: {
+    label: "Timeline of a call. The model is speaking, the caller interrupts, the unplayed audio is dropped and the model answers again.",
+    caller: "Caller",
+    model: "Model",
+    cut: "Caller interrupts",
+    dropped: "not played",
+  },
+  tr: {
+    label: "Bir aramanın zaman çizelgesi. Model konuşurken arayan söze girer, çalınmamış ses atılır ve model yeniden yanıtlar.",
+    caller: "Arayan",
+    model: "Model",
+    cut: "Arayan söze girer",
+    dropped: "çalınmadı",
+  },
+}[Astro.props.locale];
+const height = (index: number) => 18 + 34 * Math.abs(Math.sin(index * 1.7) * Math.cos(index * 0.6 + 0.4));
+const range = (from: number, to: number) => Array.from({ length: to - from }, (_, index) => from + index);
+const x = (index: number) => 32 + index * 16;
+---
+
+<svg viewBox="0 0 640 360" role="img" aria-label={text.label} class="h-auto w-full font-medium">
+  <g class="fill-tone-ink">
+    <text x="32" y="48" font-size="21">
+      {text.caller}
+    </text>
+    <text x="32" y="222" font-size="21">
+      {text.model}
+    </text>
+    {range(15, 25).map((i) => (
+      <rect x={x(i)} y={104 - height(i)} width="8" height={height(i) * 2} rx="4" />
+    ))}
+    {range(0, 16).map((i) => (
+      <rect x={x(i)} y={286 - height(i + 5)} width="8" height={height(i + 5) * 2} rx="4" />
+    ))}
+    {range(27, 36).map((i) => (
+      <rect x={x(i)} y={286 - height(i + 9)} width="8" height={height(i + 9) * 2} rx="4" />
+    ))}
+  </g>
+  <g class="stroke-tone-deep" fill="none" stroke-width="2">
+    {range(16, 23).map((i) => (
+      <rect x={x(i) + 1} y={287 - height(i + 5)} width="6" height={height(i + 5) * 2 - 2} rx="3" />
+    ))}
+  </g>
+  <path d={`M${x(16) - 4} 34V340`} class="stroke-tone-ink" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"></path>
+  <text x={x(16) + 8} y="48" font-size="21" class="fill-tone-ink">
+    {text.cut}
+  </text>
+  <text x={x(16) + 8} y="350" font-size="18" class="fill-tone-ink">
+    {text.dropped}
+  </text>
+</svg>

@@ -1,0 +1,29 @@
+---
+import { Copy } from "@lucide/astro";
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+
+interface Props {
+  value: string;
+  label: string;
+  locale: Locale;
+  class?: string;
+}
+const { value, label, locale, class: className } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<button
+  data-pagefind-ignore
+  type="button"
+  data-copy={value}
+  data-copied={t("copy.copied")}
+  data-failed={t("copy.failed")}
+  aria-label={label}
+  class:list={["text-note inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-3 font-medium hover:bg-foreground/8", className]}
+>
+  <Copy size={16} aria-hidden="true" />
+  <span data-copy-label aria-live="polite">
+    {t("copy.copy")}
+  </span>
+</button>

@@ -1,0 +1,66 @@
+{
+  "id": "kaiwen-quantization",
+  "slug": "quantization",
+  "name": "Kaiwen Quantization",
+  "visibility": "published",
+  "lifecycle": "alpha",
+  "lifecycleNote": { "en": "Alpha. The API may change before 1.0.", "tr": "Alfa. API, 1.0 sürümünden önce değişebilir." },
+  "featured": true,
+  "order": 40,
+  "category": "models",
+  "tone": "orange",
+  "platforms": ["python", "windows", "linux"],
+  "tags": ["quantization", "onnx", "pytorch", "int8"],
+  "repository": { "owner": "kaiwen-technologies", "name": "kaiwen-quantization" },
+  "website": "https://quantization.kaiwen.com.tr",
+  "documentation": "https://quantization.kaiwen.com.tr",
+  "packages": [
+    {
+      "registry": "pypi",
+      "name": "kaiwen-quantization",
+      "install": "pip install \"kaiwen-quantization[onnx]\"",
+      "role": { "en": "Python library and the kquant command", "tr": "Python kütüphanesi ve kquant komutu" }
+    }
+  ],
+  "visual": "quantization",
+  "tagline": { "en": "Smaller models that still pass your test", "tr": "Testinizi hâlâ geçen, daha küçük modeller" },
+  "summary": {
+    "en": "Shrinks ONNX and PyTorch models, compares each result with the original on the same inputs, and rejects it when quality drops past the limit you set.",
+    "tr": "ONNX ve PyTorch modellerini küçültür, her sonucu aynı girdilerle orijinaliyle karşılaştırır ve kalite koyduğunuz sınırın altına düşerse sonucu reddeder."
+  },
+  "sections": [
+    {
+      "title": { "en": "You set the limit", "tr": "Sınırı siz koyarsınız" },
+      "body": {
+        "en": "Add labelled data and say how much accuracy you can afford to lose. The run passes or fails against that number. Without a task metric the result is called unverified, never passed.",
+        "tr": "Etiketli veri ekleyin ve ne kadar doğruluk kaybını göze aldığınızı yazın. Çalıştırma bu sayıya göre geçer ya da kalır. Görev metriği yoksa sonuç \"doğrulanmadı\" olarak işaretlenir, asla \"geçti\" denmez."
+      },
+      "code": {
+        "language": "toml",
+        "source": "[quantization]\nmethod = \"onnx-static-int8\"\n\n[evaluation]\ndata = \"evaluation.npz\"\n\n[gates.metrics.accuracy]\nmax_decrease = 0.01"
+      }
+    },
+    {
+      "title": { "en": "Three commands from model to verdict", "tr": "Modelden karara üç komut" },
+      "body": {
+        "en": "Every run saves the quantized model, loads it again from disk, measures it and records how it was made, so somebody else can check the result.",
+        "tr": "Her çalıştırma nicemlenmiş modeli kaydeder, diskten yeniden yükler, ölçer ve nasıl üretildiğini yazar. Böylece sonucu bir başkası da denetleyebilir."
+      },
+      "code": {
+        "language": "bash",
+        "source": "kquant inspect model.onnx\nkquant quantize model.onnx --method onnx-dynamic-int8 --output outputs/int8\nkquant verify outputs/int8"
+      }
+    }
+  ],
+  "limits": [
+    {
+      "en": "INT4, GPTQ, AWQ, GGUF, FP8 and quantization-aware training are not implemented.",
+      "tr": "INT4, GPTQ, AWQ, GGUF, FP8 ve nicemleme farkındalıklı eğitim desteklenmiyor."
+    },
+    {
+      "en": "A smaller model is not always faster. Some methods run slower on a CPU, and the toolkit reports that.",
+      "tr": "Daha küçük model her zaman daha hızlı değildir. Bazı yöntemler CPU'da daha yavaş çalışır ve araç bunu raporlar."
+    },
+    { "en": "CUDA support is experimental and covers the PyTorch methods only.", "tr": "CUDA desteği deneyseldir ve yalnızca PyTorch yöntemlerini kapsar." }
+  ]
+}

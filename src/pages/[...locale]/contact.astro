@@ -1,0 +1,108 @@
+---
+import PageHeader from "../../components/shared/PageHeader.astro";
+import Select from "../../components/ui/Select.astro";
+import Button from "../../components/ui/Button.astro";
+import CopyButton from "../../components/ui/CopyButton.astro";
+import { businessPhone, channels } from "../../config/contact.ts";
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import Base from "../../layouts/Base.astro";
+import { getProducts } from "../../lib/data.ts";
+import { href, localePaths } from "../../lib/paths.ts";
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const products = await getProducts();
+const field = "border-input bg-background mt-1.5 block w-full rounded-md border px-3 text-base";
+---
+
+<Base
+  locale={locale}
+  path="/contact/"
+  title={t("contact.title")}
+  description={t("contact.description")}
+  image="contact"
+  crumbs={[{ label: t("nav.contact"), path: "/contact/" }]}
+>
+  <PageHeader title={t("contact.title")} lead={t("contact.lead")} />
+  <div class="wrap grid gap-x-16 gap-y-14 pb-(--section) lg:grid-cols-12">
+    <ul class="divide-y border-y lg:col-span-6">
+      {channels.map((channel) => (
+        <li class="py-7">
+          <h2 class="text-title">{channel.title[locale]}</h2>
+          <p class="text-muted-foreground mt-1">{channel.description[locale]}</p>
+          <div class="mt-2 flex flex-wrap items-center gap-x-2">
+            <a href={`mailto:${channel.email}`} class="text-link inline-flex min-h-11 items-center font-medium">
+              {channel.email}
+            </a>
+            <CopyButton value={channel.email} label={t("copy.address", { value: channel.email })} locale={locale} />
+          </div>
+        </li>
+      ))}
+      {businessPhone && (
+        <li class="py-7">
+          <a href={`tel:${businessPhone.replace(/\s/g, "")}`} class="text-link">
+            {businessPhone}
+          </a>
+        </li>
+      )}
+      <li class="py-7">
+        <h2 class="text-title">{t("contact.issues.title")}</h2>
+        <p class="text-muted-foreground mt-1">{t("contact.issues.body")}</p>
+        <a href={href("/open-source/", locale)} class="text-link mt-1 inline-flex min-h-11 items-center">
+          {t("nav.openSource")}
+        </a>
+      </li>
+    </ul>
+
+    <form
+      data-compose
+      data-missing={t("contact.compose.missing")}
+      data-opened={t("contact.compose.opened")}
+      novalidate
+      data-needs-script
+      class="bg-surface blade self-start p-7 sm:p-10 lg:col-span-6"
+      data-pagefind-ignore
+    >
+      <h2 class="text-title">{t("contact.compose.title")}</h2>
+      <p class="text-muted-foreground mt-1">{t("contact.compose.body")}</p>
+      <div class="mt-6 grid gap-5">
+        <label class="font-medium">
+          {t("contact.compose.topic")}
+          <Select name="channel" class="mt-1.5">
+            {channels.map((channel) => (
+              <option value={channel.email}>{channel.title[locale]}</option>
+            ))}
+          </Select>
+        </label>
+        <label class="font-medium">
+          {t("contact.compose.product")}
+          <Select name="product" class="mt-1.5">
+            <option value="">{t("contact.compose.none")}</option>
+            {products.map((product) => (
+              <option>{product.name}</option>
+            ))}
+          </Select>
+        </label>
+        <div>
+          <label for="message" class="font-medium">
+            {t("contact.compose.message")}
+          </label>
+          <textarea id="message" name="message" rows="6" maxlength="1500" required aria-describedby="message-status" class:list={[field, "py-2.5"]}></textarea>
+          <p id="message-status" role="status" class="text-note mt-1.5 min-h-5"></p>
+        </div>
+      </div>
+      <Button type="submit" class="mt-3">
+        {t("contact.compose.submit")}
+      </Button>
+    </form>
+  </div>
+</Base>
+
+<script>
+  import "../../client/compose.ts";
+</script>

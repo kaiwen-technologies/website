@@ -1,0 +1,159 @@
+---
+import DataNote from "../../../components/shared/DataNote.astro";
+import PageHeader from "../../../components/shared/PageHeader.astro";
+import Button from "../../../components/ui/Button.astro";
+import Code from "../../../components/ui/Code.astro";
+import ResearchChart from "../../../components/visuals/ResearchChart.astro";
+import type { Locale } from "../../../config/site.ts";
+import { formatDate, formatNumber, localizePath, useTranslations } from "../../../i18n/index.ts";
+import Base from "../../../layouts/Base.astro";
+import { getResearch, hubOf, type Research } from "../../../lib/data.ts";
+import { absolute, localePaths } from "../../../lib/paths.ts";
+
+export async function getStaticPaths() {
+  const items = await getResearch();
+  return localePaths().flatMap(({ params, props }) => items.map((item) => ({ params: { ...params, slug: item.slug }, props: { ...props, item } })));
+}
+interface Props {
+  locale: Locale;
+  item: Research;
+}
+const { locale, item } = Astro.props;
+const t = useTranslations(locale);
+const path = `/research/${item.slug}/`;
+const hub = hubOf(item);
+const number = (value: number, digits: number) => formatNumber(value, locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const percent = (value: number) => (locale === "tr" ? `%${number(value, 2)}` : `${number(value, 2)}%`);
+const work = {
+  "@type": "CreativeWork",
+  name: item.title[locale],
+  alternateName: item.name,
+  description: item.summary[locale],
+  url: absolute(localizePath(path, locale)),
+  datePublished: item.released,
+  license: item.license.url,
+  creator: { "@id": absolute("/#organization") },
+  ...(hub && { sameAs: hub.url }),
+};
+---
+
+<Base
+  locale={locale}
+  path={path}
+  title={item.title[locale]}
+  description={item.summary[locale]}
+  image={`research-${item.slug}`}
+  searchGroup="research"
+  crumbs={[
+    { label: t("nav.research"), path: "/research/" },
+    { label: item.title[locale], path },
+  ]}
+  jsonLd={[work]}
+>
+  <PageHeader title={item.title[locale]} lead={item.summary[locale]}>
+    <p class="text-note text-muted-foreground mt-6">
+      <span translate="no" class="[overflow-wrap:anywhere]">
+        {item.name}
+      </span>
+      {item.version && ` ${item.version}`}, <time datetime={item.released}>{formatDate(item.released, locale)}</time>
+      {hub && hub.metrics.downloads > 0 && `, ${t("metric.month", { count: formatNumber(hub.metrics.downloads, locale) })}`}
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      {item.links.slice(0, 2).map((link, index) => (
+        <Button href={link.url} variant={index === 0 ? "default" : "outline"}>
+          {link.label[locale]}
+        </Button>
+      ))}
+    </div>
+  </PageHeader>
+
+  <div class="wrap grid gap-y-16 pb-(--section)">
+    <p class="bg-surface reading rounded-lg p-5">
+      {item.attribution[locale]}{" "}
+      <a href={item.license.url} class="text-link">
+        {item.license.name}
+      </a>
+    </p>
+    {item.measurements && (
+      <section class="max-w-4xl">
+        <ResearchChart measurements={item.measurements} locale={locale} />
+        <details class="mt-6">
+          <summary class="min-h-11 py-2.5 font-medium">{t("research.table", { count: item.measurements.rows.length })}</summary>
+          <div class="overflow-x-auto" tabindex="0" role="group" aria-label={t("research.table", { count: item.measurements.rows.length })}>
+            <table class="text-note w-full min-w-[34rem] text-start" data-numeric>
+              <thead class="text-muted-foreground border-b">
+                <tr>
+                  <th scope="col" class="py-2 pe-4 text-start font-medium">
+                    {t("research.table.name")}
+                  </th>
+                  <th scope="col" class="py-2 pe-4 text-end font-medium">
+                    {t("research.table.size")}
+                  </th>
+                  <th scope="col" class="py-2 pe-4 text-end font-medium">
+                    {t("research.table.loss")}
+                  </th>
+                  <th scope="col" class="py-2 text-end font-medium">
+                    {t("research.table.speed")}
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y" translate="no">
+                {item.measurements.rows.map((row) => (
+                  <tr>
+                    <th scope="row" class:list={["py-2 pe-4 text-start", row.name === item.measurements!.highlight ? "font-semibold" : "font-normal"]}>
+                      {row.name}
+                    </th>
+                    <td class="py-2 pe-4 text-end">{number(row.sizeGiB, 3)}</td>
+                    <td class="py-2 pe-4 text-end">{percent(row.perplexityIncrease)}</td>
+                    <td class="py-2 text-end">{number(row.tokensPerSecond, 2)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    )}
+    {item.sections.map((section) => (
+      <section class="grid gap-x-14 gap-y-5 lg:grid-cols-12">
+        <h2 class="text-section lg:col-span-5">{section.title[locale]}</h2>
+        <div class="min-w-0 lg:col-span-7">
+          <p class="text-lead reading">{section.body[locale]}</p>
+          {section.code && (
+            <div class="mt-6">
+              <Code source={section.code} language="bash" locale={locale} />
+            </div>
+          )}
+        </div>
+      </section>
+    ))}
+    <section class="grid gap-x-14 gap-y-6 border-t pt-12 lg:grid-cols-12">
+      <h2 class="text-section lg:col-span-5">{t("research.limits")}</h2>
+      <ul class="reading grid gap-3 lg:col-span-7">
+        {item.limits.map((limit) => (
+          <li class="flex gap-3">
+            <span aria-hidden="true" class="bg-foreground mt-[0.6em] h-1.5 w-2.5 shrink-0 rounded-[1px_4px_1px_4px]" />
+            {limit[locale]}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="grid gap-x-14 gap-y-6 border-t pt-12 lg:grid-cols-12">
+      <h2 class="text-section lg:col-span-5">{t("research.links")}</h2>
+      <div class="lg:col-span-7">
+        <ul>
+          {item.links.map((link) => (
+            <li>
+              <a href={link.url} class="text-link inline-flex min-h-11 items-center">
+                {link.label[locale]}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-4">
+          <DataNote locale={locale} />
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

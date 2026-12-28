@@ -1,0 +1,31 @@
+---
+/** Three agents, each with a sound of its own. */
+import type { Locale } from "../../config/site.ts";
+interface Props {
+  locale: Locale;
+}
+const label = {
+  en: "Claude Code, Codex and Antigravity, each with a different sound shape",
+  tr: "Claude Code, Codex ve Antigravity; her birinin ses biçimi farklı",
+}[Astro.props.locale];
+const tools = [
+  { name: "Claude Code", shape: [10, 26, 44, 60, 52, 40, 30, 22, 15, 10, 7, 5] },
+  { name: "Codex", shape: [58, 20, 8, 50, 18, 8, 42, 16, 8, 30, 10, 5] },
+  { name: "Antigravity", shape: [6, 10, 16, 24, 34, 46, 60, 46, 34, 24, 16, 8] },
+];
+---
+
+<svg viewBox="0 0 640 360" role="img" aria-label={label} class="h-auto w-full font-medium">
+  {tools.map(({ name, shape }, row) => (
+    <g transform={`translate(0 ${76 + row * 104})`}>
+      <text x="32" y="8" font-size="24" class="fill-tone-ink">
+        {name}
+      </text>
+      <g class="fill-tone-deep">
+        {shape.map((height, index) => (
+          <rect x={330 + index * 23} y={-height / 2} width="9" height={height} rx="4.5" />
+        ))}
+      </g>
+    </g>
+  ))}
+</svg>

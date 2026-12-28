@@ -1,0 +1,50 @@
+---
+import DownloadPanel from "../../components/product/DownloadPanel.astro";
+import ProductHeading from "../../components/product/ProductHeading.astro";
+import PageHeader from "../../components/shared/PageHeader.astro";
+import Button from "../../components/ui/Button.astro";
+import ProductVisual from "../../components/visuals/ProductVisual.astro";
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import Base from "../../layouts/Base.astro";
+import { getProducts, isApplication } from "../../lib/data.ts";
+import { href, localePaths } from "../../lib/paths.ts";
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const applications = (await getProducts()).filter(isApplication);
+---
+
+<Base
+  locale={locale}
+  path="/applications/"
+  title={t("applications.title")}
+  description={t("applications.description")}
+  image="applications"
+  crumbs={[{ label: t("nav.applications"), path: "/applications/" }]}
+>
+  <PageHeader title={t("applications.title")} lead={t("applications.lead")} />
+  <div class="wrap grid gap-y-20 pb-(--section)">
+    {applications.map((product, index) => (
+      <article class="grid items-center gap-x-14 gap-y-8 lg:grid-cols-12">
+        <ProductVisual product={product} locale={locale} eager={index === 0} class:list={["lg:col-span-7", index % 2 === 1 && "lg:order-last"].join(" ")} />
+        <div class="lg:col-span-5">
+          <ProductHeading product={product} locale={locale} as="h2" class="mb-6" />
+          <DownloadPanel product={product} locale={locale} />
+        </div>
+      </article>
+    ))}
+    {applications.length === 0 && (
+      <div>
+        <p class="text-lead">{t("applications.empty")}</p>
+        <Button href={href("/packages/", locale)} class="mt-5">
+          {t("nav.packages")}
+        </Button>
+      </div>
+    )}
+  </div>
+</Base>

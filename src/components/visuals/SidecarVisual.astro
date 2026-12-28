@@ -1,0 +1,65 @@
+---
+/** A saved prompt with a blank, and the same prompt after the blank is filled. */
+import type { Locale } from "../../config/site.ts";
+interface Props {
+  locale: Locale;
+}
+const text = {
+  en: {
+    label: "A search for release finds a saved prompt. Its version blank is filled with 0.6 before the text is copied.",
+    query: "release",
+    prompts: ["Release notes", "Release checklist"],
+    line: "Write release notes for",
+    blank: "{{version}}",
+    copied: "Copied",
+  },
+  tr: {
+    label: "Sürüm araması kayıtlı bir promptu bulur. Metin kopyalanmadan önce sürüm boşluğu 0.6 ile doldurulur.",
+    query: "sürüm",
+    prompts: ["Sürüm notları", "Sürüm denetimi"],
+    line: "Sürüm notlarını yaz:",
+    blank: "{{surum}}",
+    copied: "Kopyalandı",
+  },
+}[Astro.props.locale];
+---
+
+<svg viewBox="0 0 640 360" role="img" aria-label={text.label} class="h-auto w-full font-medium" font-size="22">
+  <g fill="#fff" stroke="#0002">
+    <rect x="40" y="52" width="250" height="196" rx="12"></rect>
+    <rect x="262" y="150" width="338" height="158" rx="12"></rect>
+  </g>
+  <g fill="none" stroke="#1a1a1e" stroke-width="2.5" stroke-linecap="round">
+    <circle cx="70" cy="86" r="8"></circle>
+    <path d="M76 92l7 7M172 74v24"></path>
+  </g>
+  <path d="M40 116h250" stroke="#0002" stroke-width="2"></path>
+  <rect x="48" y="126" width="206" height="48" rx="7" class="fill-tone"></rect>
+  <g fill="#1a1a1e">
+    <text x="94" y="94">
+      {text.query}
+    </text>
+    <text x="62" y="158">
+      {text.prompts[0]}
+    </text>
+    <text x="62" y="212">
+      {text.prompts[1]}
+    </text>
+    <text x="286" y="192">
+      {text.line}
+    </text>
+    <text x="298" y="243">
+      {text.blank}
+    </text>
+  </g>
+  <rect x="286" y="216" width="124" height="40" rx="8" fill="none" class="stroke-tone-deep" stroke-width="2" stroke-dasharray="5 5"></rect>
+  <path d="M424 236h30m-9-8l9 8-9 8" fill="none" stroke="#1a1a1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+  <rect x="468" y="216" width="62" height="40" rx="8" class="fill-tone-deep"></rect>
+  <text x="499" y="243" fill="#fff" text-anchor="middle">
+    0.6
+  </text>
+  <path d="M288 284l6 6 11-12" fill="none" class="stroke-tone-deep" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+  <text x="316" y="291" font-size="19" class="fill-tone-deep">
+    {text.copied}
+  </text>
+</svg>

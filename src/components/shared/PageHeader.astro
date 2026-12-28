@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+}
+const { title, lead } = Astro.props;
+---
+
+<header class="wrap pt-8 pb-10 sm:pt-12 sm:pb-14">
+  <h1 class="text-hero" data-pagefind-meta="title">
+    {title}
+  </h1>
+  {lead && <p class="text-lead text-muted-foreground reading mt-5">{lead}</p>}
+  <slot />
+</header>

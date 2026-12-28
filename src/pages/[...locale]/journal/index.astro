@@ -1,0 +1,53 @@
+---
+import PageHeader from "../../../components/shared/PageHeader.astro";
+import { locales, type Locale } from "../../../config/site.ts";
+import { formatDate, useTranslations } from "../../../i18n/index.ts";
+import Base from "../../../layouts/Base.astro";
+import { articleSlug, getArticles } from "../../../lib/data.ts";
+import { href, localePaths } from "../../../lib/paths.ts";
+
+/** Without a published article in a language there is no journal page in that language. */
+export async function getStaticPaths() {
+  const available: Locale[] = [];
+  for (const locale of locales) if ((await getArticles(locale)).length > 0) available.push(locale);
+  return localePaths()
+    .filter(({ props }) => available.includes(props.locale))
+    .map((entry) => ({ ...entry, props: { ...entry.props, available } }));
+}
+interface Props {
+  locale: Locale;
+  available: Locale[];
+}
+const { locale, available } = Astro.props;
+const t = useTranslations(locale);
+const articles = await getArticles(locale);
+---
+
+<Base
+  locale={locale}
+  path="/journal/"
+  title={t("journal.title")}
+  description={t("journal.description")}
+  image="journal"
+  available={available}
+  crumbs={[{ label: t("nav.journal"), path: "/journal/" }]}
+>
+  <PageHeader title={t("journal.title")} lead={t("journal.lead")} />
+  <ul class="wrap pb-(--section)">
+    {articles.map((article) => (
+      <li class="grid gap-x-10 gap-y-2 border-t py-8 md:grid-cols-[11rem_1fr]">
+        <time datetime={article.data.published.toISOString()} class="text-note text-muted-foreground md:pt-1.5">
+          {formatDate(article.data.published, locale)}
+        </time>
+        <div>
+          <h2 class="text-title">
+            <a href={href(`/journal/${articleSlug(article)}/`, locale)} class="hover:underline hover:underline-offset-4">
+              {article.data.title}
+            </a>
+          </h2>
+          <p class="text-muted-foreground mt-1">{article.data.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>

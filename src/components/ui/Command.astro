@@ -1,0 +1,20 @@
+---
+/** One shell command with a copy button. The command scrolls inside its own box. */
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  command: string;
+  locale: Locale;
+}
+const { command, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<div data-pagefind-ignore class="bg-surface flex items-center rounded-lg ps-4 pe-1" translate="no">
+  <code class="text-note min-w-0 flex-1 overflow-x-auto py-3 font-mono whitespace-nowrap" tabindex="0" role="group" aria-label={command}>
+    {command}
+  </code>
+  <CopyButton value={command} label={t("copy.command", { value: command })} locale={locale} />
+</div>

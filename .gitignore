@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-preview/
+.astro/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+reports/
+coverage/
+social-output/
+*.log
+.DS_Store
+.claude/
+.lighthouseci/

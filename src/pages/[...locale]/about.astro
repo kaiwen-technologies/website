@@ -1,0 +1,62 @@
+---
+import PageHeader from "../../components/shared/PageHeader.astro";
+import Button from "../../components/ui/Button.astro";
+import Mark from "../../components/ui/Mark.astro";
+import { principles } from "../../config/principles.ts";
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import Base from "../../layouts/Base.astro";
+import { href, localePaths } from "../../lib/paths.ts";
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<Base
+  locale={locale}
+  path="/about/"
+  title={t("about.title")}
+  description={t("about.description")}
+  image="about"
+  crumbs={[{ label: t("nav.about"), path: "/about/" }]}
+>
+  <PageHeader title={t("about.title")} lead={t("about.lead")} />
+  <section class="wrap">
+    <div class="blade bg-foreground text-background grid items-end gap-x-14 gap-y-12 p-8 sm:p-14 lg:grid-cols-[1fr_auto]">
+      <div class="max-w-[42rem]">
+        <h2 class="text-section">{t("about.mission.title")}</h2>
+        <p class="text-lead mt-5">{t("about.mission.body")}</p>
+      </div>
+      <Mark class="h-40 w-auto sm:h-56" />
+    </div>
+  </section>
+  <section class="wrap section-gap grid gap-x-14 gap-y-8 lg:grid-cols-12">
+    <h2 class="text-section lg:col-span-4">{t("about.principles.title")}</h2>
+    <dl class="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-8">
+      {principles.map((principle) => (
+        <div>
+          <dt class="font-display text-[1.125rem] font-semibold">{principle.title[locale]}</dt>
+          <dd class="text-muted-foreground mt-1.5">{principle.body[locale]}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+  <section class="wrap pb-(--section)">
+    <div class="grid gap-x-14 gap-y-6 border-t pt-12 lg:grid-cols-12">
+      <h2 class="text-section lg:col-span-4">{t("about.now.title")}</h2>
+      <div class="lg:col-span-8">
+        <p class="text-lead reading">{t("about.now.body")}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <Button href={href("/me/", locale)}>{t("home.founder.link")}</Button>
+          <Button href={href("/products/", locale)} variant="outline">
+            {t("home.browse")}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

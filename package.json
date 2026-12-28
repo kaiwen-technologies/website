@@ -1,0 +1,81 @@
+{
+  "name": "@kaiwen-technologies/website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The official website of Kaiwen Technologies.",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.24.0",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "node scripts/serve.ts",
+    "sync": "node scripts/sync.ts",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "verify:dist": "node scripts/verify-dist.ts",
+    "verify:links": "node scripts/verify-links.ts",
+    "lighthouse": "node scripts/lighthouse.ts",
+    "social:generate": "node tools/social/cli.ts",
+    "social:gallery": "node tools/social/cli.ts --gallery"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@fontsource/funnel-display": "^5.3.1",
+    "@fontsource/funnel-sans": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/sanitize-html": "^2.16.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "fast-xml-parser": "^5.12.2",
+    "html-validate": "^11.30.0",
+    "lighthouse": "^13.9.1",
+    "pagefind": "^1.6.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource-variable/funnel-display": "^6.0.0",
+    "@fontsource-variable/funnel-sans": "^6.0.0",
+    "@kaiwen-ui/core": "^0.1.1",
+    "@kaiwen-ui/web": "^0.1.1",
+    "@lucide/astro": "^1.96.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "lucide-react": "^1.96.0",
+    "marked": "^18.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanitize-html": "^2.19.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

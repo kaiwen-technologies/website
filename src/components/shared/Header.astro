@@ -1,0 +1,142 @@
+---
+import { Languages, Menu, Monitor, Moon, Search, Sun, X } from "@lucide/astro";
+import { primaryNavigation, footerNavigation } from "../../config/navigation.ts";
+import { site, type Locale } from "../../config/site.ts";
+import { localizePath, useTranslations } from "../../i18n/index.ts";
+import { getArticles } from "../../lib/data.ts";
+import { href, withBase } from "../../lib/paths.ts";
+import Mark from "../ui/Mark.astro";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  /** Address of this page in the other language. */
+  alternate: string;
+}
+const { locale, path, alternate } = Astro.props;
+const t = useTranslations(locale);
+const other: Locale = locale === "en" ? "tr" : "en";
+const hasJournal = (await getArticles(locale)).length > 0;
+const navigation = hasJournal ? [...primaryNavigation, { href: "/journal/", label: "nav.journal" as const }] : primaryNavigation;
+const secondary = footerNavigation
+  .flatMap(({ links }) => links)
+  .filter((link) => link.href.endsWith("/") && !navigation.some((item) => item.href === link.href));
+const current = (target: string) => (path === target ? "page" : path.startsWith(target) ? "true" : undefined);
+const iconButton = "hover:bg-surface inline-flex size-11 items-center justify-center rounded-md";
+---
+
+<header class="bg-background/92 supports-[backdrop-filter]:bg-background/85 sticky top-0 z-40 border-b backdrop-blur-md">
+  <div class="wrap flex h-(--header-height) items-center gap-2">
+    <a href={href("/", locale)} class="font-display me-auto flex min-h-11 items-center gap-2.5 text-[1.125rem] font-semibold tracking-tight">
+      <Mark class="h-6 w-auto" />
+      <span>
+        {site.shortName}
+        <span class="sr-only"> Technologies</span>
+      </span>
+    </a>
+
+    <nav aria-label={t("nav.main")} class="hidden lg:block">
+      <ul class="flex items-center">
+        {navigation.map((item) => (
+          <li>
+            <a
+              href={href(item.href, locale)}
+              aria-current={current(item.href)}
+              class="text-note text-muted-foreground hover:text-foreground aria-[current]:text-foreground inline-flex min-h-11 items-center px-3.5 font-medium"
+            >
+              {t(item.label)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      data-search-open
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Control+K Meta+K"
+      class="text-note text-muted-foreground hover:text-foreground hover:bg-surface lg:border-input inline-flex size-11 items-center justify-center gap-2 rounded-md lg:ms-2 lg:h-9 lg:w-auto lg:border lg:ps-3 lg:pe-2"
+    >
+      <Search size={18} aria-hidden="true" />
+      <span class="sr-only lg:not-sr-only">{t("search.open")}</span>
+      <kbd class="bg-surface hidden rounded px-1.5 font-sans text-xs lg:inline" aria-hidden="true">
+        Ctrl K
+      </kbd>
+    </button>
+
+    <a
+      href={withBase(localizePath(alternate, other))}
+      hreflang={other}
+      lang={other}
+      data-language
+      class:list={[iconButton, "hidden sm:inline-flex"]}
+      title={t("language.switch")}
+    >
+      <Languages size={18} aria-hidden="true" />
+      <span class="sr-only">{t("language.switch")}</span>
+    </a>
+
+    <button
+      type="button"
+      data-theme-toggle
+      data-label-system={t("theme.system")}
+      data-label-light={t("theme.light")}
+      data-label-dark={t("theme.dark")}
+      aria-label={t("theme.system")}
+      title={t("theme.system")}
+      class={iconButton}
+    >
+      <Monitor size={18} aria-hidden="true" data-theme-icon="system" />
+      <Sun size={18} aria-hidden="true" data-theme-icon="light" class="hidden" />
+      <Moon size={18} aria-hidden="true" data-theme-icon="dark" class="hidden" />
+    </button>
+
+    <button type="button" data-menu-open aria-haspopup="dialog" class:list={[iconButton, "-me-2.5 lg:hidden"]}>
+      <Menu size={20} aria-hidden="true" />
+      <span class="sr-only">{t("nav.menu")}</span>
+    </button>
+  </div>
+</header>
+
+<dialog data-menu aria-label={t("nav.menu")} class="bg-background fixed inset-0 h-dvh w-full overflow-y-auto overscroll-contain">
+  <div class="wrap flex min-h-full flex-col pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <div class="flex h-(--header-height) shrink-0 items-center justify-between">
+      <Mark class="h-6 w-auto" />
+      <button type="button" data-menu-close class:list={[iconButton, "-me-2.5"]}>
+        <X size={20} aria-hidden="true" />
+        <span class="sr-only">{t("nav.closeMenu")}</span>
+      </button>
+    </div>
+    <nav aria-label={t("nav.menu")} class="flex flex-1 flex-col justify-between gap-8 pt-4">
+      <ul>
+        {navigation.map((item) => (
+          <li>
+            <a
+              href={href(item.href, locale)}
+              aria-current={current(item.href)}
+              class="font-display flex min-h-14 items-center text-[1.75rem] font-semibold tracking-tight"
+            >
+              {t(item.label)}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ul class="grid grid-cols-2 border-t pt-4">
+        {secondary.map((item) => (
+          <li>
+            <a href={href(item.href, locale)} aria-current={current(item.href)} class="text-muted-foreground flex min-h-11 items-center">
+              {t(item.label)}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href={withBase(localizePath(alternate, other))} hreflang={other} lang={other} data-language class="flex min-h-11 items-center gap-2 font-medium">
+            <Languages size={18} aria-hidden="true" />
+            {t("language.switch")}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</dialog>

@@ -1,0 +1,28 @@
+---
+/** Name, status, tagline and summary of a product, as one linked block. */
+import type { Locale } from "../../config/site.ts";
+import type { Product } from "../../lib/data.ts";
+import { href } from "../../lib/paths.ts";
+import Status from "./Status.astro";
+interface Props {
+  product: Product;
+  locale: Locale;
+  as?: "h2" | "h3";
+  class?: string;
+}
+const { product, locale, as: Heading = "h3", class: className } = Astro.props;
+---
+
+<div class={className}>
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <Heading class="text-title">
+      <a href={href(`/products/${product.slug}/`, locale)} class="hover:underline hover:underline-offset-4">
+        {product.name}
+      </a>
+    </Heading>
+    <Status product={product} locale={locale} />
+  </div>
+  <p class="font-display mt-2 text-[1.0625rem] font-medium">{product.tagline[locale]}</p>
+  <p class="text-muted-foreground mt-2">{product.summary[locale]}</p>
+  <slot />
+</div>

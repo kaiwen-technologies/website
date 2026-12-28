@@ -1,0 +1,1212 @@
+{
+  "version": 1,
+  "repositories": {
+    "ImtheKaiwen/kaiwen-drop": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://github.com/ImtheKaiwen/kaiwen-drop",
+      "data": {
+        "owner": "ImtheKaiwen",
+        "name": "kaiwen-drop",
+        "url": "https://github.com/ImtheKaiwen/kaiwen-drop",
+        "description": "Windows icin imlec yaninda kaskad menu ile guvenli dosya tasima (Tauri 2)",
+        "license": null,
+        "language": "Rust",
+        "pushedAt": "2026-11-10T11:23:34Z",
+        "metrics": {
+          "stars": 0
+        },
+        "releases": [
+          {
+            "id": 440277755,
+            "tag": "v0.1.2",
+            "name": "Kaiwen Drop v0.1.2",
+            "prerelease": false,
+            "publishedAt": "2026-11-10T11:30:43Z",
+            "url": "https://github.com/ImtheKaiwen/kaiwen-drop/releases/tag/v0.1.2",
+            "notes": "Windows 11 (x64) kurulumu: `Kaiwen Drop_*_x64-setup.exe`. Kurulu uygulama yeni surumleri kendiliginden alir. Degisiklikler: CHANGELOG.md",
+            "assets": [
+              {
+                "name": "Kaiwen.Drop_0.1.2_x64-setup.exe",
+                "size": 2038734,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-drop/releases/download/v0.1.2/Kaiwen.Drop_0.1.2_x64-setup.exe",
+                "sha256": "2803bd812a5c96b3a2168942c6e8d5f08732b428a4aa93184aeb78eddff1c9c8"
+              },
+              {
+                "name": "Kaiwen.Drop_0.1.2_x64-setup.exe.sig",
+                "size": 440,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-drop/releases/download/v0.1.2/Kaiwen.Drop_0.1.2_x64-setup.exe.sig",
+                "sha256": "bdcaab0d549305dce0d0b8744f953e9783d30106b21cfba0e49ef2b1c9588c0f"
+              },
+              {
+                "name": "latest.json",
+                "size": 1461,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-drop/releases/download/v0.1.2/latest.json",
+                "sha256": "35f12649696d37c504cba95e8ae16d50304c406285dcf1bceeb519eaa0d302e2"
+              }
+            ]
+          },
+          {
+            "id": 440241005,
+            "tag": "v0.1.1",
+            "name": "Kaiwen Drop v0.1.1",
+            "prerelease": false,
+            "publishedAt": "2026-11-10T10:51:40Z",
+            "url": "https://github.com/ImtheKaiwen/kaiwen-drop/releases/tag/v0.1.1",
+            "notes": "Windows 11 (x64) kurulumu: `Kaiwen Drop_*_x64-setup.exe`. Kurulu uygulama yeni surumleri kendiliginden alir. Degisiklikler: CHANGELOG.md",
+            "assets": [
+              {
+                "name": "Kaiwen.Drop_0.1.1_x64-setup.exe",
+                "size": 2038472,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-drop/releases/download/v0.1.1/Kaiwen.Drop_0.1.1_x64-setup.exe",
+                "sha256": "02b1bd2398ef0fda12007d39ed5627097d5a16ac3e7cf346685a4d1b42c1eecb"
+              },
+              {
+                "name": "Kaiwen.Drop_0.1.1_x64-setup.exe.sig",
+                "size": 440,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-drop/releases/download/v0.1.1/Kaiwen.Drop_0.1.1_x64-setup.exe.sig",
+                "sha256": "2d36a54f3264386bce30667ba22c70c75c7c67fe2815565a301b78c0fa2ab6bb"
+              },
+              {
+                "name": "latest.json",
+                "size": 1461,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-drop/releases/download/v0.1.1/latest.json",
+                "sha256": "44f0661261dd6e9fedf54149482dfb8b07ae2d7a374412068a2bfbe88a88668f"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ImtheKaiwen/kaiwen-notify": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://github.com/ImtheKaiwen/kaiwen-notify",
+      "data": {
+        "owner": "ImtheKaiwen",
+        "name": "kaiwen-notify",
+        "url": "https://github.com/ImtheKaiwen/kaiwen-notify",
+        "description": "Lightweight Windows desktop utility that plays sound notifications when Claude Code, Codex and Antigravity agents finish their tasks.",
+        "license": "MIT",
+        "language": "Rust",
+        "pushedAt": "2026-11-18T16:16:41Z",
+        "metrics": {
+          "stars": 0
+        },
+        "releases": [
+          {
+            "id": 450248519,
+            "tag": "v0.6.0",
+            "name": "Kaiwen Notify v0.6.0",
+            "prerelease": false,
+            "publishedAt": "2026-11-18T16:24:25Z",
+            "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/tag/v0.6.0",
+            "notes": "## Kaiwen Notify 0.6.0\n\nLightweight Windows utility that plays a sound when Claude Code, Codex and Antigravity finish a task.\n\n### Install\n\n1. Download the **`*_x64-setup.exe`** installer below and run it (Windows 10/11 x64, per-user install, no administrator rights).\n   Windows SmartScreen may warn because the installer is not Authenticode-signed; choose \"More info\", then \"Run anyway\".\n2. Open Kaiwen Notify and press **Install integrations**. Existing hooks and your Codex `notify` setting are preserved.\n3. Pick your own notification sound under Settings if you like.\n\nUpdates are checked every 10 minutes while the app runs and are never installed without your confirmation; they are\nverified against a signing key built into the app. Versions earlier than this one have no updater and need a manual install.\n\n### What's new\n\n### Added\n- **Per-provider sounds**: Claude Code, Codex and Antigravity each have their own notification settings: enable switch, volume, task sound and sub-agent sound, with preview, change and reset-to-default. Custom sounds can be WAV, MP3 or Ogg Vorbis (up to 10 MB / 30 s) and are copied into the app's private data folder, so moving or deleting the original never breaks anything. A bundled softer sub-agent chime is the default for sub-agent sounds.\n- **Sub-agent notifications** (off by default, one global switch): Claude Code `SubagentStop` and Codex `SubagentStop` play the sub-agent sound. The hook is registered only while the switch is on (it costs a process per finished sub-agent), by Install/Repair or by the switch itself, and only our own handler is ever added or removed. Claude's internal helper agents (empty `agent_type`) and any `Stop` that carries an agent id are never announced. Antigravity documents no sub-agent finished event, so it only has the main sound and the UI says why.\n- **Central event classification** (`events.rs`): provider-independent `main_complete` / `subagent_complete` / `unknown`; the UI and playback never read raw provider fields. Ambiguous events are `unknown` and silent.\n- **Notification gate** (`gate.rs`): identity-based duplicate filtering, merging of simultaneous sub-agent completions, main-task priority and a 150 ms grace so a main completion replaces a just-queued sub-agent sound.\n- Capability reporting per provider (`unsupported` / `hook_missing` / `ready`) and \"verified\" evidence once a real sub-agent event has arrived.\n- `docs/NOTIFICATIONS.md`, new tests for sounds, classification, gate, hook install/uninstall and privacy.\n\n### Changed\n- The hook bridge now forwards a short whitelist of event metadata (hook name, session/turn/agent ids, agent type) instead of a bare \"completed\" ping. It still never sends prompts, replies or paths, and older app/bridge combinations keep working.\n- Audio: decode on demand (Symphonia, MP3/Ogg/WAV only) and play through WinMM from memory with volume applied; no resident audio thread or cached samples.\n- Existing users: the single shared sound becomes the task sound of every provider on first start; the old field stays in `settings.json` (downgrade safe).\n- Antigravity hook command, Claude Code and Codex `Stop` commands, and Codex's `notify` setting are unchanged.\n\n### Fixed\n- Duplicate and overlapping notifications: the same event delivered twice is one sound, parallel sub-agents of one provider are merged into one sound, and a provider's main completion takes priority over its own sub-agent sounds. Priority, merging and long sounds are tracked per provider, so one provider never silences another.\n- Turning sub-agent notifications on or off is all-or-nothing across providers: if one provider's config cannot be updated, the providers already changed are restored exactly (third-party hooks included); if the restore fails too, the error names the providers and the setting follows the hooks actually on disk.\n\n### Verification status and limitations\n- **Claude Code**: hooks, bridge, classification and playback are covered by automated tests and a real release-build end-to-end run with synthetic events. A real Claude Code sub-agent run through the installed hooks was **not verified**.\n- **Codex**: `SubagentStop` is implemented from the Codex hooks documentation and tested synthetically. It was **not verified with a real Codex sub-agent run**; Codex asks you to trust the new hook first. Codex's `notify` setting is never touched.\n- **Antigravity**: main-task sound only. It documents no sub-agent finished event, so the sub-agent row is disabled with an explanation. Desktop hook command unchanged from 0.5.1; IDE and CLI real tasks are **not verified**.\n- **Performance** (single run, same laptop, vs 0.5.1): tray-only about +1.6 MB, window open about +1 MB, about 20 ms CPU per played sound, executable +1.5 MB, idle CPU still 0, no WebView2 in tray-only mode. Details in `docs/PERFORMANCE.md`.\n- New dependency Symphonia (MPL-2.0, MP3/Ogg Vorbis/WAV decoding only) is listed in `THIRD_PARTY_NOTICES.md`.\n\n### Assets\n\n- `*_x64-setup.exe`: NSIS installer\n- `.sig`: updater signature for the installer\n- `latest.json`: update manifest read by the app\n\nSource code is MIT licensed. Provider logos belong to their owners (see THIRD_PARTY_NOTICES.md).",
+            "assets": [
+              {
+                "name": "Kaiwen.Notify_0.6.0_x64-setup.exe",
+                "size": 3820704,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/download/v0.6.0/Kaiwen.Notify_0.6.0_x64-setup.exe",
+                "sha256": "8d887fb9a48dc8066102caaec0073422088b077142f53fe553dfdffa45645bb3"
+              },
+              {
+                "name": "Kaiwen.Notify_0.6.0_x64-setup.exe.sig",
+                "size": 444,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/download/v0.6.0/Kaiwen.Notify_0.6.0_x64-setup.exe.sig",
+                "sha256": "5131cf1a4eff2673393736088b9b6aee2a863ef616a4db46fb29f264862fa884"
+              },
+              {
+                "name": "latest.json",
+                "size": 6621,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/download/v0.6.0/latest.json",
+                "sha256": "cd6e60d52d9aff29a31c81929c562e862fe332c358e2c3aa7a459ef4de97ca44"
+              }
+            ]
+          },
+          {
+            "id": 442426151,
+            "tag": "v0.5.1",
+            "name": "Kaiwen Notify v0.5.1",
+            "prerelease": false,
+            "publishedAt": "2026-11-12T02:34:02Z",
+            "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/tag/v0.5.1",
+            "notes": "## Kaiwen Notify 0.5.1\n\nLightweight Windows utility that plays a sound when Claude Code, Codex and Antigravity finish a task.\n\n### Install\n\n1. Download the **`*_x64-setup.exe`** installer below and run it (Windows 10/11 x64, per-user install, no administrator rights).\n   Windows SmartScreen may warn because the installer is not Authenticode-signed; choose \"More info\", then \"Run anyway\".\n2. Open Kaiwen Notify and press **Install integrations**. Existing hooks and your Codex `notify` setting are preserved.\n3. Pick your own notification sound under Settings if you like.\n\nUpdates are checked every 10 minutes while the app runs and are never installed without your confirmation; they are\nverified against a signing key built into the app. v0.5.0 updates to this version automatically; versions before v0.5.0 have no updater and need a manual install.\n\n### What's new\n\n### Fixed\n- Fixed Antigravity Desktop hook execution on Windows. Antigravity passes the quotes around a `-File \"path\"` argument through to PowerShell, which then failed with \"invalid characters in path\" (confirmed in the Antigravity language server log). The hook is now a single `-EncodedCommand` that contains no quotes or spaces and resolves the bridge script from `%LOCALAPPDATA%` at run time, so it works for every Windows user name and profile path, including paths with spaces and non-ASCII characters.\n- Improved detection and migration of previously installed notification hooks. The three earlier forms (v0.4 quoted backslashes, v0.5.0 quoted forward slashes, a hand-fixed unquoted command) are recognised: broken ones show **Repair required** and are upgraded in place by Install/Repair; a working unquoted command on a plain path is left alone; duplicates collapse to one handler; uninstall removes every known form and nothing else. Other hooks in the shared file are never touched and a backup is made before each edit.\n- The hook bridge script is refreshed automatically after an app update, so bridge fixes reach existing installs without pressing Repair.\n- Preserved Antigravity IDE, CLI, Claude Code and Codex compatibility (their commands are unchanged; Codex's `notify` setting is still never touched).\n\n### Notes\n- The opt-in diagnostic log (`diag.enabled`) now rolls over at 256 KB. It is still off by default.\n- Verification status: the Antigravity **Desktop App** was verified on a real Windows task with the unquoted command (maintainer log: payload `product=app fullyIdle=True reason=NO_TOOL_CALL`). The final encoded command is covered by automated tests under several launchers and unusual profile paths; its real-Desktop confirmation is recorded in the release notes. **IDE and CLI real tasks are not verified.**\n\n### Assets\n\n- `*_x64-setup.exe`: NSIS installer\n- `.sig`: updater signature for the installer\n- `latest.json`: update manifest read by the app\n\nSource code is MIT licensed. Provider logos belong to their owners (see THIRD_PARTY_NOTICES.md).\n",
+            "assets": [
+              {
+                "name": "Kaiwen.Notify_0.5.1_x64-setup.exe",
+                "size": 3470093,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/download/v0.5.1/Kaiwen.Notify_0.5.1_x64-setup.exe",
+                "sha256": "2d4cc1427d3e82ece0c5c2da05b611c7e4aa15eef5f374d4f017a89606e54dd0"
+              },
+              {
+                "name": "Kaiwen.Notify_0.5.1_x64-setup.exe.sig",
+                "size": 444,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/download/v0.5.1/Kaiwen.Notify_0.5.1_x64-setup.exe.sig",
+                "sha256": "4221dde7382efe4a0b3cde72cc45b2b1b77a980fb3d9269383e8f7efbb539478"
+              },
+              {
+                "name": "latest.json",
+                "size": 4311,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/download/v0.5.1/latest.json",
+                "sha256": "329d4747b42f4dcc486038c5b3351a48b270d760581810a34391be0c81be4feb"
+              }
+            ]
+          },
+          {
+            "id": 442359046,
+            "tag": "v0.5.0",
+            "name": "Kaiwen Notify v0.5.0",
+            "prerelease": false,
+            "publishedAt": "2026-11-12T00:55:22Z",
+            "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/tag/v0.5.0",
+            "notes": "## Kaiwen Notify 0.5.0\n\nLightweight Windows utility that plays a sound when Claude Code, Codex and Antigravity finish a task.\n\n### Install\n\n1. Download the **`*_x64-setup.exe`** installer below and run it (Windows 10/11 x64, per-user install, no administrator rights).\n   Windows SmartScreen may warn because the installer is not Authenticode-signed; choose \"More info\", then \"Run anyway\".\n2. Open Kaiwen Notify and press **Install integrations**. Existing hooks and your Codex `notify` setting are preserved.\n3. Pick your own notification sound under Settings if you like.\n\nUpdates are checked every 10 minutes while the app runs and are never installed without your confirmation; they are\nverified against a signing key built into the app. Versions earlier than this one have no updater and need a manual install.\n\n### What's new\n\n### Added\n- **English / Turkish i18n**: dictionaries in `src/locales`, language follows the Windows display language, manual override in Settings, applied instantly and persisted. Backend errors are now stable codes translated in the UI; tray menu is localized too. Parity and placeholder tests.\n- **Launch at startup** (official `tauri-plugin-autostart`, off by default, tray-only with no window or splash, state read from the OS, registry entry removed by the uninstaller).\n- **Transparent animated splash** (Antigravity, Codex/OpenAI, Claude logos, then the app icon and wordmark; opacity/transform only; reduced-motion aware; hard 5 s cap). Skipped for startup launches, tray reopen, second launches and the restart after an update. The main window is created hidden and revealed once rendered.\n- **Background update checks every 10 minutes** from a Rust thread (condvar sleep, 20 s timeout, exponential backoff while offline, no repeated error spam, no requests when the updater is unconfigured, one check at a time). New versions show in the tray menu/tooltip and the Updates card; nothing downloads or installs automatically.\n- Provider state `repair_required`; Antigravity also detected through its per-user program folder.\n- MIT `LICENSE`, `THIRD_PARTY_NOTICES.md`, `docs/PERFORMANCE.md`.\n- Sandbox tests with Turkish-letter/space profile paths and single-provider machines.\n\n### Antigravity\n- The bridge now tells the Desktop App, IDE and CLI apart (they share `~/.gemini/config/hooks.json` but keep separate data folders) and also reports silent runs. The app shows per-runtime evidence in the Integrations card; a hook file alone is no longer presented as a working connection.\n- Known gap: a real end-to-end notification from the Antigravity Desktop App is **not verified yet** (the CLI quota was exhausted during testing and the Desktop UI could not be driven). Antigravity probably has to be fully restarted after hooks change; the docs do not say whether it hot-reloads them.\n\n### Changed\n- Default notification sound replaced by an original synthesized chime (`scripts/make-default-sound.py`); the previous sound's origin was undocumented.\n- The notification listener binds before any window is created, so the UI never shows a false \"listener down\".\n- CI actions updated to current majors (Node 24 runtime).\n\n### Assets\n\n- `*_x64-setup.exe`: NSIS installer\n- `.sig`: updater signature for the installer\n- `latest.json`: update manifest read by the app\n\nSource code is MIT licensed. Provider logos belong to their owners (see THIRD_PARTY_NOTICES.md).",
+            "assets": [
+              {
+                "name": "Kaiwen.Notify_0.5.0_x64-setup.exe",
+                "size": 3482240,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/download/v0.5.0/Kaiwen.Notify_0.5.0_x64-setup.exe",
+                "sha256": "0faa7ffa529bec6f718d6cdbc911bc2680739e7b2ac9b915edecbfb05b9c2c7b"
+              },
+              {
+                "name": "Kaiwen.Notify_0.5.0_x64-setup.exe.sig",
+                "size": 444,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/download/v0.5.0/Kaiwen.Notify_0.5.0_x64-setup.exe.sig",
+                "sha256": "779b12a603859454180e6de1aa957a72fc840888725b13b9f8dc16c6817e55ab"
+              },
+              {
+                "name": "latest.json",
+                "size": 4801,
+                "url": "https://github.com/ImtheKaiwen/kaiwen-notify/releases/download/v0.5.0/latest.json",
+                "sha256": "75072f7de023213f9b0c1a4f5da87296cf4411b9d83eaa47a7bb167d03085f07"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ImtheKaiwen/prompt-kit": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://github.com/ImtheKaiwen/prompt-kit",
+      "data": {
+        "owner": "ImtheKaiwen",
+        "name": "prompt-kit",
+        "url": "https://github.com/ImtheKaiwen/prompt-kit",
+        "description": "A lightweight toolkit for creating, organizing, and managing AI prompts.",
+        "license": null,
+        "language": "TypeScript",
+        "pushedAt": "2026-10-02T18:52:31Z",
+        "metrics": {
+          "stars": 0
+        },
+        "releases": [
+          {
+            "id": 402074657,
+            "tag": "v0.1.17",
+            "name": "v0.1.17",
+            "prerelease": false,
+            "publishedAt": "2026-10-02T18:53:25Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.17",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.16...v0.1.17",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/latest.yml",
+                "sha256": "5b8c6766d9b9f8e04446c2a0542f436d089da9b093e99b3e5b63b3454455c926"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.17.exe",
+                "size": 82897092,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt-Sidecar-0.1.17.exe",
+                "sha256": "328fc5688b1b54603d2ab10d1f1ad40541717ba259c1d6821bff1a1aa7858b8e"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.17.exe",
+                "size": 83121543,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt-Sidecar-Setup-0.1.17.exe",
+                "sha256": "1678fa88ef7f835087021bbed22a8d891ec0727997b6cdd6820dbb997272c3fc"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.17.exe.blockmap",
+                "size": 88275,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt-Sidecar-Setup-0.1.17.exe.blockmap",
+                "sha256": "149db292dfadb38db243df43b393466f006e92880cc4974ad91db47d16628418"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.17.exe",
+                "size": 82897092,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt.Sidecar.0.1.17.exe",
+                "sha256": "328fc5688b1b54603d2ab10d1f1ad40541717ba259c1d6821bff1a1aa7858b8e"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.17.exe",
+                "size": 83121543,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt.Sidecar.Setup.0.1.17.exe",
+                "sha256": "1678fa88ef7f835087021bbed22a8d891ec0727997b6cdd6820dbb997272c3fc"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.17.exe.blockmap",
+                "size": 88275,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.17/Prompt.Sidecar.Setup.0.1.17.exe.blockmap",
+                "sha256": "149db292dfadb38db243df43b393466f006e92880cc4974ad91db47d16628418"
+              }
+            ]
+          },
+          {
+            "id": 402054956,
+            "tag": "v0.1.16",
+            "name": "v0.1.16",
+            "prerelease": false,
+            "publishedAt": "2026-10-02T18:22:21Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.16",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.15...v0.1.16",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/latest.yml",
+                "sha256": "58a0822a51a602994d503b75f388b23262ba7b559b163ca01f0f6d4f1bb5cdfd"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.16.exe",
+                "size": 82896362,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt-Sidecar-0.1.16.exe",
+                "sha256": "f53f608c4854fa39388b2930c10c43a52e2d1e3565f3b21d74692b284d79b8ae"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.16.exe",
+                "size": 83120717,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt-Sidecar-Setup-0.1.16.exe",
+                "sha256": "0adc1235c3c5389a407e200ece07cd4cf8d75e58a537c6eb6349cccb15f44eda"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.16.exe.blockmap",
+                "size": 88275,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt-Sidecar-Setup-0.1.16.exe.blockmap",
+                "sha256": "45b3e4479ac9de75861d03385ca891e0d16aaacfa1c4d0943bcf979f4f47c862"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.16.exe",
+                "size": 82896362,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt.Sidecar.0.1.16.exe",
+                "sha256": "f53f608c4854fa39388b2930c10c43a52e2d1e3565f3b21d74692b284d79b8ae"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.16.exe",
+                "size": 83120717,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt.Sidecar.Setup.0.1.16.exe",
+                "sha256": "0adc1235c3c5389a407e200ece07cd4cf8d75e58a537c6eb6349cccb15f44eda"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.16.exe.blockmap",
+                "size": 88275,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.16/Prompt.Sidecar.Setup.0.1.16.exe.blockmap",
+                "sha256": "45b3e4479ac9de75861d03385ca891e0d16aaacfa1c4d0943bcf979f4f47c862"
+              }
+            ]
+          },
+          {
+            "id": 402042340,
+            "tag": "v0.1.15",
+            "name": "v0.1.15",
+            "prerelease": false,
+            "publishedAt": "2026-10-02T18:02:26Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.15",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.14...v0.1.15",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/latest.yml",
+                "sha256": "6f9eefe1100239cd5f91dd4dc5aad04218f59c2ef19d95c125bded3ad0781674"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.15.exe",
+                "size": 82894948,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt-Sidecar-0.1.15.exe",
+                "sha256": "dc9914c90b8a0c18df5fa949e0c5fd676a06036f1220597729df128a54394d97"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.15.exe",
+                "size": 83119292,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt-Sidecar-Setup-0.1.15.exe",
+                "sha256": "74495cf9b93b8cfa5a602f0dd7c0396896a412a112d5cca759cb75733fadcaa7"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.15.exe.blockmap",
+                "size": 88338,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt-Sidecar-Setup-0.1.15.exe.blockmap",
+                "sha256": "7e0d284f6569aea5b501cdc1e9ce75103c8735d2f06a13537918e972fd892f25"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.15.exe",
+                "size": 82894948,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt.Sidecar.0.1.15.exe",
+                "sha256": "dc9914c90b8a0c18df5fa949e0c5fd676a06036f1220597729df128a54394d97"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.15.exe",
+                "size": 83119292,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt.Sidecar.Setup.0.1.15.exe",
+                "sha256": "74495cf9b93b8cfa5a602f0dd7c0396896a412a112d5cca759cb75733fadcaa7"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.15.exe.blockmap",
+                "size": 88338,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.15/Prompt.Sidecar.Setup.0.1.15.exe.blockmap",
+                "sha256": "7e0d284f6569aea5b501cdc1e9ce75103c8735d2f06a13537918e972fd892f25"
+              }
+            ]
+          },
+          {
+            "id": 402029318,
+            "tag": "v0.1.14",
+            "name": "v0.1.14",
+            "prerelease": false,
+            "publishedAt": "2026-10-02T17:42:25Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.14",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.13...v0.1.14",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/latest.yml",
+                "sha256": "91fc26a068700c2d30942083b85f673ac450bea216f70783daec8b6739fa7065"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.14.exe",
+                "size": 82894319,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt-Sidecar-0.1.14.exe",
+                "sha256": "813e002fef07770b43e0c2a3a7ee73b78f7a90f66245a6d2c1f9d54098c3b725"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.14.exe",
+                "size": 83118663,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt-Sidecar-Setup-0.1.14.exe",
+                "sha256": "6f79803e94a7b93d8f4528934f99b34049ce22671e61788f28858a81c9c996f4"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.14.exe.blockmap",
+                "size": 88049,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt-Sidecar-Setup-0.1.14.exe.blockmap",
+                "sha256": "cb0a38fbbb7e79510fc279a078db3620a21778ad5667f5b12d7623f08bbd2010"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.14.exe",
+                "size": 82894319,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt.Sidecar.0.1.14.exe",
+                "sha256": "813e002fef07770b43e0c2a3a7ee73b78f7a90f66245a6d2c1f9d54098c3b725"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.14.exe",
+                "size": 83118663,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt.Sidecar.Setup.0.1.14.exe",
+                "sha256": "6f79803e94a7b93d8f4528934f99b34049ce22671e61788f28858a81c9c996f4"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.14.exe.blockmap",
+                "size": 88049,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.14/Prompt.Sidecar.Setup.0.1.14.exe.blockmap",
+                "sha256": "cb0a38fbbb7e79510fc279a078db3620a21778ad5667f5b12d7623f08bbd2010"
+              }
+            ]
+          },
+          {
+            "id": 401943206,
+            "tag": "v0.1.13",
+            "name": "v0.1.13",
+            "prerelease": false,
+            "publishedAt": "2026-10-02T15:37:35Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.13",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.12...v0.1.13",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/latest.yml",
+                "sha256": "659e9dc11d4477bf5f83d08f4af16a62c732845f6e71f060dff1ef0597a297c9"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.13.exe",
+                "size": 82891761,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt-Sidecar-0.1.13.exe",
+                "sha256": "b260fc2385328de27c5025a1c2bf089c727467405005c9756ced19808c84382f"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.13.exe",
+                "size": 83116116,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt-Sidecar-Setup-0.1.13.exe",
+                "sha256": "3970134ae092ee2dd23e2f99f3ee8e465600488022d541ae34017b4937e36ecd"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.13.exe.blockmap",
+                "size": 88081,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt-Sidecar-Setup-0.1.13.exe.blockmap",
+                "sha256": "16406dc2f32a22fb9e0412f4b1f839353c9a2b633ce60cb0b2692e59f9de47fb"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.13.exe",
+                "size": 82891761,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt.Sidecar.0.1.13.exe",
+                "sha256": "b260fc2385328de27c5025a1c2bf089c727467405005c9756ced19808c84382f"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.13.exe",
+                "size": 83116116,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt.Sidecar.Setup.0.1.13.exe",
+                "sha256": "3970134ae092ee2dd23e2f99f3ee8e465600488022d541ae34017b4937e36ecd"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.13.exe.blockmap",
+                "size": 88081,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.13/Prompt.Sidecar.Setup.0.1.13.exe.blockmap",
+                "sha256": "16406dc2f32a22fb9e0412f4b1f839353c9a2b633ce60cb0b2692e59f9de47fb"
+              }
+            ]
+          },
+          {
+            "id": 391809029,
+            "tag": "v0.1.12",
+            "name": "v0.1.12",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T21:59:07Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.12",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.11...v0.1.12",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/latest.yml",
+                "sha256": "bd24071adaf2a308cca8db8dda9b80b161b8ed4aaa1f98382373c3deed94100b"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.12.exe",
+                "size": 82889252,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt-Sidecar-0.1.12.exe",
+                "sha256": "cd0934bc77a152f51367c0b183b107e58453a9707f3aae4d947271372bf81086"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.12.exe",
+                "size": 83113594,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt-Sidecar-Setup-0.1.12.exe",
+                "sha256": "16d52d785bcf85b9f4237d1d5ab961ed10bc51283e77efe8d7825eebfeb48b05"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.12.exe.blockmap",
+                "size": 88192,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt-Sidecar-Setup-0.1.12.exe.blockmap",
+                "sha256": "e4903e1b5fcd9d69bf8ebd6ad39ff9d42398f5452d12a1b42dfc7a9682d7f089"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.12.exe",
+                "size": 82889252,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt.Sidecar.0.1.12.exe",
+                "sha256": "cd0934bc77a152f51367c0b183b107e58453a9707f3aae4d947271372bf81086"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.12.exe",
+                "size": 83113594,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt.Sidecar.Setup.0.1.12.exe",
+                "sha256": "16d52d785bcf85b9f4237d1d5ab961ed10bc51283e77efe8d7825eebfeb48b05"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.12.exe.blockmap",
+                "size": 88192,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.12/Prompt.Sidecar.Setup.0.1.12.exe.blockmap",
+                "sha256": "e4903e1b5fcd9d69bf8ebd6ad39ff9d42398f5452d12a1b42dfc7a9682d7f089"
+              }
+            ]
+          },
+          {
+            "id": 391804033,
+            "tag": "v0.1.11",
+            "name": "v0.1.11",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T21:49:22Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.11",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.10...v0.1.11",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/latest.yml",
+                "sha256": "ec0ca293ecc1728e5e31783cea1187e0a90e493ff7636c08b76e7763c75542f3"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.11.exe",
+                "size": 82889181,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt-Sidecar-0.1.11.exe",
+                "sha256": "ba07e1e7d865d3416d10b708641ecd2aada7add3ee020f0fc2a56f4dfbd9a21c"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.11.exe",
+                "size": 83113647,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt-Sidecar-Setup-0.1.11.exe",
+                "sha256": "2cb322117dc46a5fb30f55334253ae3234c1450890c19629e9cfeafe717d2b35"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.11.exe.blockmap",
+                "size": 88208,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt-Sidecar-Setup-0.1.11.exe.blockmap",
+                "sha256": "8bc60deaafee08ab0cb5b0568959b0b5882c8baf7b56f288f72109a5ce197711"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.11.exe",
+                "size": 82889181,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt.Sidecar.0.1.11.exe",
+                "sha256": "ba07e1e7d865d3416d10b708641ecd2aada7add3ee020f0fc2a56f4dfbd9a21c"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.11.exe",
+                "size": 83113647,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt.Sidecar.Setup.0.1.11.exe",
+                "sha256": "2cb322117dc46a5fb30f55334253ae3234c1450890c19629e9cfeafe717d2b35"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.11.exe.blockmap",
+                "size": 88208,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.11/Prompt.Sidecar.Setup.0.1.11.exe.blockmap",
+                "sha256": "8bc60deaafee08ab0cb5b0568959b0b5882c8baf7b56f288f72109a5ce197711"
+              }
+            ]
+          },
+          {
+            "id": 391799212,
+            "tag": "v0.1.10",
+            "name": "v0.1.10",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T21:37:03Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.10",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.9...v0.1.10",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 359,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/latest.yml",
+                "sha256": "f948f3fd0bcba2f8c75cf238b59c817387cbcf6251525c4b7d3bf40e07e93974"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.10.exe",
+                "size": 82889056,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt-Sidecar-0.1.10.exe",
+                "sha256": "141b5b628259def9e0fca0b367a85049a75ead6116c05f801fd567fdd965eff7"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.10.exe",
+                "size": 83113410,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt-Sidecar-Setup-0.1.10.exe",
+                "sha256": "eda95e67b94a13c336556517a42cda2a0403911f46b4caecadbd5290c2d00417"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.10.exe.blockmap",
+                "size": 88229,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt-Sidecar-Setup-0.1.10.exe.blockmap",
+                "sha256": "e003413eda0e24f23afacb8d518d208704ae689a5647877236dc9e6eb0d7c797"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.10.exe",
+                "size": 82889056,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt.Sidecar.0.1.10.exe",
+                "sha256": "141b5b628259def9e0fca0b367a85049a75ead6116c05f801fd567fdd965eff7"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.10.exe",
+                "size": 83113410,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt.Sidecar.Setup.0.1.10.exe",
+                "sha256": "eda95e67b94a13c336556517a42cda2a0403911f46b4caecadbd5290c2d00417"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.10.exe.blockmap",
+                "size": 88229,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.10/Prompt.Sidecar.Setup.0.1.10.exe.blockmap",
+                "sha256": "e003413eda0e24f23afacb8d518d208704ae689a5647877236dc9e6eb0d7c797"
+              }
+            ]
+          },
+          {
+            "id": 391789874,
+            "tag": "v0.1.9",
+            "name": "v0.1.9",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T21:15:11Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.9",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/promt-sidecar/compare/v0.1.8...v0.1.9",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/latest.yml",
+                "sha256": "dd62a9fac4c8c0c38a93d49364bb701d293b2ee53a35e7ec5077cbf8a6ef1c26"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.9.exe",
+                "size": 82771688,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt-Sidecar-0.1.9.exe",
+                "sha256": "92e63dd77eab203eff8f149a2a7165f3b4c14718b329be989e98a7c4e098802e"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.9.exe",
+                "size": 82995362,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt-Sidecar-Setup-0.1.9.exe",
+                "sha256": "da0ac935f419f4d426f2dae7b8fa4e11bc76c7c5d8a5ecb9d8358bd927ea2d8b"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.9.exe.blockmap",
+                "size": 87867,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt-Sidecar-Setup-0.1.9.exe.blockmap",
+                "sha256": "76a542e7940825fcff1b54185f4581a65e61ea073fee3272ff0f6a447f9b1828"
+              },
+              {
+                "name": "Prompt.Sidecar.0.1.9.exe",
+                "size": 82771688,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt.Sidecar.0.1.9.exe",
+                "sha256": "92e63dd77eab203eff8f149a2a7165f3b4c14718b329be989e98a7c4e098802e"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.9.exe",
+                "size": 82995362,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt.Sidecar.Setup.0.1.9.exe",
+                "sha256": "da0ac935f419f4d426f2dae7b8fa4e11bc76c7c5d8a5ecb9d8358bd927ea2d8b"
+              },
+              {
+                "name": "Prompt.Sidecar.Setup.0.1.9.exe.blockmap",
+                "size": 87867,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.9/Prompt.Sidecar.Setup.0.1.9.exe.blockmap",
+                "sha256": "76a542e7940825fcff1b54185f4581a65e61ea073fee3272ff0f6a447f9b1828"
+              }
+            ]
+          },
+          {
+            "id": 391784067,
+            "tag": "v0.1.8",
+            "name": "0.1.8",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T21:04:03Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.8",
+            "notes": "",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.8/latest.yml",
+                "sha256": "6859dd586cb65abe8beb5cd8bd650e4108a6aee41b3f85bbae4fe48ee29ea23e"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.8.exe",
+                "size": 82771567,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.8/Prompt-Sidecar-0.1.8.exe",
+                "sha256": "92ebc2054c0fab1d465169c526a57e1a7878a2ffa2201322e6162cc3848db2f4"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.8.exe",
+                "size": 82995242,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.8/Prompt-Sidecar-Setup-0.1.8.exe",
+                "sha256": "3c7d643ff5f30756bd9af77c9bfea44ae1f2d54c323fe418fe26ba79a4456b28"
+              }
+            ]
+          },
+          {
+            "id": 391669696,
+            "tag": "v0.1.7",
+            "name": "0.1.7",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T17:47:57Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.7",
+            "notes": "",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.7/latest.yml",
+                "sha256": "2afd3bc13e4cd1ba01fcadb60a9a9e975dad111c7bb8c4044a0d572cad3343cd"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.7.exe",
+                "size": 82771142,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.7/Prompt-Sidecar-0.1.7.exe",
+                "sha256": "cf8d72542dcf65a09a35849d8496a0814e18f70e6e1767117ad90a09dbeeabeb"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.7.exe",
+                "size": 82994813,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.7/Prompt-Sidecar-Setup-0.1.7.exe",
+                "sha256": "73cd409a1f0c3c3b224ff74b547514e07957ac9146c3ded8d09ee46b83546fe2"
+              }
+            ]
+          },
+          {
+            "id": 391660321,
+            "tag": "v0.1.6",
+            "name": "0.1.6",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T17:32:25Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.6",
+            "notes": "",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.6/latest.yml",
+                "sha256": "87ccf21a0a710cf0cafbe447b736285700fde08b7b9730e3cfcdd5402e7b2c5f"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.6.exe",
+                "size": 82771048,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.6/Prompt-Sidecar-0.1.6.exe",
+                "sha256": "e6676192f40f8b138acb4cd7159425750cddd36e709a2224cec633db7bc201d2"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.6.exe",
+                "size": 82994714,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.6/Prompt-Sidecar-Setup-0.1.6.exe",
+                "sha256": "790b1fffad3965e0dd73467085e607ad30cc9bfe5e0eb0eadbe26d95a359e0c9"
+              }
+            ]
+          },
+          {
+            "id": 391651640,
+            "tag": "v0.1.5",
+            "name": "0.1.5",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T17:18:06Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.5",
+            "notes": "",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.5/latest.yml",
+                "sha256": "2783938dc8522ce2b25593787a42c08068a0b32301f6e90c03e59c23188ab0e2"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.5.exe",
+                "size": 82770330,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.5/Prompt-Sidecar-0.1.5.exe",
+                "sha256": "ad1b7bdc6725af65c4238dbce455052d07ebdd018cb57604975ba9a7973ff05e"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.5.exe",
+                "size": 82994001,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.5/Prompt-Sidecar-Setup-0.1.5.exe",
+                "sha256": "693137a0f870bf057fb22bc407b44ec716215222084560820e39980a834ce9d9"
+              }
+            ]
+          },
+          {
+            "id": 391646093,
+            "tag": "v0.1.4",
+            "name": "0.1.4",
+            "prerelease": false,
+            "publishedAt": "2026-09-18T17:08:21Z",
+            "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/tag/v0.1.4",
+            "notes": "",
+            "assets": [
+              {
+                "name": "latest.yml",
+                "size": 356,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.4/latest.yml",
+                "sha256": "2afec9954f0dbc42d8a001ede6aba4dcc4306a2354b859b1e415e4117710f9a7"
+              },
+              {
+                "name": "Prompt-Sidecar-0.1.4.exe",
+                "size": 82770106,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.4/Prompt-Sidecar-0.1.4.exe",
+                "sha256": "dbac9311501572783281d589e1ba41eab117d06fc18e5b2a381549f10eb26515"
+              },
+              {
+                "name": "Prompt-Sidecar-Setup-0.1.4.exe",
+                "size": 82993775,
+                "url": "https://github.com/ImtheKaiwen/prompt-kit/releases/download/v0.1.4/Prompt-Sidecar-Setup-0.1.4.exe",
+                "sha256": "f167bbf0309f4bab50225932c689ce60a7c2c36784a113f90ff0fa81c9de0ec6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "kaiwen-technologies/kaiwen-agent": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://github.com/kaiwen-technologies/kaiwen-agent",
+      "data": {
+        "owner": "kaiwen-technologies",
+        "name": "kaiwen-agent",
+        "url": "https://github.com/kaiwen-technologies/kaiwen-agent",
+        "description": "Provider-neutral reusable agent runtime, protocol, and headless React UI",
+        "license": "MIT",
+        "language": "Python",
+        "pushedAt": "2026-12-07T01:06:34Z",
+        "metrics": {
+          "stars": 0
+        },
+        "releases": [
+          {
+            "id": 450364418,
+            "tag": "v0.8.0b1",
+            "name": "Kaiwen Agent v0.8.0b1 — current public beta",
+            "prerelease": true,
+            "publishedAt": "2026-11-18T18:04:01Z",
+            "url": "https://github.com/kaiwen-technologies/kaiwen-agent/releases/tag/v0.8.0b1",
+            "notes": "# Kaiwen Agent v0.8.0b1 — current public beta\n\nThis is the project's newest public version. It is a **Beta** preview for evaluation and **not production ready**. GitHub marks Pre-releases as such and does not show them under its stable \"Latest\" label; this release is intentionally kept a Pre-release. It is also published to [PyPI](https://pypi.org/project/kaiwen-agent/0.8.0b1/); nothing is published to npm.\n\n## What it is\n- A runnable, credential-free coding team (Lead, Coder, Tester, Reviewer) over fenced SQLite execution, with a real completion gate and host-controlled team acceptance. Ten offline scenarios and five Docker scenarios whose outcomes come from platform records, not from model text.\n- A Tester that runs a registered command only inside a digest-pinned, network-less, non-root, read-only container, with signed, run-scoped evidence and no fallback to local execution.\n- Deny-by-default tool permissions per role, cancellation and fenced ownership.\n- The general package surface (provider-neutral runtime, tools, policy, persistence). The maintainer-only live-validation harness (`scripts/live_team_validation.py`) is not part of the installed package and is not for beta users.\n\n## Install and try it\nNeeds Python 3.11 or newer. Install from PyPI, pinned exactly because it is a pre-release:\n\n```\npython -m pip install --no-cache-dir \"kaiwen-agent==0.8.0b1\"\n```\n\nThe PyPI wheel and sdist are byte-identical to the files attached here (compare with `SHA256SUMS`). The coding-team example is not in the wheel: follow `docs/quickstart-coding-team.md` from a source checkout of tag `v0.8.0b1`.\n\n## Known limitations\n- **Narrow live evidence:** one passing real-provider run of the accepted scenario (one model, one small project, maintainer-run, at an earlier commit). Later corrections were verified offline and by CI only. This does not show reliability or model quality.\n- **No author-independent review** has taken place; every review so far was by the same model family as the author.\n- The default example is scripted; a model-driven team needs host code and, for the Tester, Docker.\n- Not implemented: approval-required delegation, a first-party approval store, general resume, model-driven file edits with approvals inside a team, multi-process execution, a unified operator view across roles.\n- Commit pinning of the paid validation harness is guaranteed for its command line only.\n- Verified on Windows 11 (Python 3.13 and 3.11, including installs from PyPI) plus CI on Linux and Windows. Not verified: macOS, Podman, Windows containers, a Linux workstation install by the quick-start commands.\n- Full list: `docs/beta-release.md`.\n\n## Files\n`kaiwen_agent-0.8.0b1-py3-none-any.whl` (sha256 `3bd59e28a653416dc4bc55b5892cf41e56bf809bebc9112abe43b896883d063a`), `kaiwen_agent-0.8.0b1.tar.gz` (sha256 `1d83404090f9aa5897732a145b65c3ac793a03b33423f8ce563542724d426679`) and `SHA256SUMS`, taken unmodified from the `python-dist` artifact of the CI run for the release commit `d8e10f8`. The PyPI upload used these exact files, with Trusted Publishing provenance from `ImtheKaiwen/kaiwen-agent` (`publish-pypi-beta.yml`).\n",
+            "assets": [
+              {
+                "name": "kaiwen_agent-0.8.0b1-py3-none-any.whl",
+                "size": 423103,
+                "url": "https://github.com/kaiwen-technologies/kaiwen-agent/releases/download/v0.8.0b1/kaiwen_agent-0.8.0b1-py3-none-any.whl",
+                "sha256": "3bd59e28a653416dc4bc55b5892cf41e56bf809bebc9112abe43b896883d063a"
+              },
+              {
+                "name": "kaiwen_agent-0.8.0b1.tar.gz",
+                "size": 602908,
+                "url": "https://github.com/kaiwen-technologies/kaiwen-agent/releases/download/v0.8.0b1/kaiwen_agent-0.8.0b1.tar.gz",
+                "sha256": "1d83404090f9aa5897732a145b65c3ac793a03b33423f8ce563542724d426679"
+              },
+              {
+                "name": "SHA256SUMS",
+                "size": 198,
+                "url": "https://github.com/kaiwen-technologies/kaiwen-agent/releases/download/v0.8.0b1/SHA256SUMS",
+                "sha256": "6a911342fa4f2bab9752e006e090ed02286363911cc6b2eec403bce654751f5d"
+              }
+            ]
+          },
+          {
+            "id": 415548997,
+            "tag": "v0.5.0a1",
+            "name": "Kaiwen Agent 0.5.0a1",
+            "prerelease": true,
+            "publishedAt": "2026-10-17T03:02:40Z",
+            "url": "https://github.com/kaiwen-technologies/kaiwen-agent/releases/tag/v0.5.0a1",
+            "notes": "**Full Changelog**: https://github.com/ImtheKaiwen/kaiwen-agent-platform/compare/v0.3.0a1...v0.5.0a1",
+            "assets": []
+          },
+          {
+            "id": 391693680,
+            "tag": "v0.3.0a1",
+            "name": "kaiwen-agent 0.3.0a1",
+            "prerelease": true,
+            "publishedAt": "2026-09-18T18:30:27Z",
+            "url": "https://github.com/kaiwen-technologies/kaiwen-agent/releases/tag/v0.3.0a1",
+            "notes": "First alpha release of the reusable realtime sideband tool-execution layer. Adds authenticated OpenAI Live sideband attachment, safe ToolExecutor integration, strict OpenAI tool schema serialization, session identity binding, and approval/idempotency/audit-compatible execution.\\n\\nPython: kaiwen-agent[openai-live]==0.3.0a1\\n\\nNote: browser WebRTC media remains separate from backend tool execution; consuming applications must provide their own authenticated session bootstrap and approval policy.",
+            "assets": []
+          },
+          {
+            "id": 391034868,
+            "tag": "kaiwen-agent-v0.1.0a2",
+            "name": "kaiwen-agent 0.1.0a2",
+            "prerelease": true,
+            "publishedAt": "2026-09-17T20:22:15Z",
+            "url": "https://github.com/kaiwen-technologies/kaiwen-agent/releases/tag/kaiwen-agent-v0.1.0a2",
+            "notes": "Fixes stateless multi-step OpenAI Responses API tool continuations when store=false. Provider-owned continuation state now remains isolated to each run, including encrypted reasoning items. Verified with Ruff, mypy, 28 Python tests, package build/Twine checks, npm workspace checks, and a live gpt-5.6-luna tool-call smoke test.",
+            "assets": []
+          }
+        ]
+      }
+    },
+    "kaiwen-technologies/kaiwen-gateway": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://github.com/kaiwen-technologies/kaiwen-gateway",
+      "data": {
+        "owner": "kaiwen-technologies",
+        "name": "kaiwen-gateway",
+        "url": "https://github.com/kaiwen-technologies/kaiwen-gateway",
+        "description": "A modular, provider-agnostic communication gateway for real-time AI applications.",
+        "license": "MIT",
+        "language": "Python",
+        "pushedAt": "2026-12-28T20:24:32Z",
+        "metrics": {
+          "stars": 0
+        },
+        "releases": [
+          {
+            "id": 451041459,
+            "tag": "v0.1.0b2",
+            "name": "Kaiwen Gateway v0.1.0b2 — Core + Voice + Events + Notifications Beta",
+            "prerelease": true,
+            "publishedAt": "2026-11-19T08:09:13Z",
+            "url": "https://github.com/kaiwen-technologies/kaiwen-gateway/releases/tag/v0.1.0b2",
+            "notes": "> **Experimental Beta — Production use is not supported.**\n> This pre-release expands the `v0.1.0b1` Gateway Core + Voice Beta with the completed Events (`E1`–`E4`) and Notifications (`N0`–`N4`) modules and combined multi-process acceptance evidence (PR #74). No production SLA, multi-host WAN/TLS qualification, or live external telephony/agent interoperability is claimed.\n\n## Added Since `v0.1.0b1`\n\n- **Events Foundation & Authenticated WebSocket Transport (`E1`–`E2`):** Additive Core principal identity (`PrincipalId`, `VerifiedPrincipalContext`, `AdmissionController.admit_principal`), `EventsModule`, `InMemoryEventBroker`, `EventEnvelope`, `TokenBucketRateLimiter`, `BoundedTicketReplayCache`, and authenticated `/ws/events/v1` transport.\n- **Optional Redis Pub/Sub Backend (`E3`, `kaiwen-gateway[redis]`):** Cross-instance `RedisPubSubEventBroker`, `RedisDistributedRateLimiter`, and `RedisTicketReplayCache` with fail-closed `EventsBackendUnavailableError` outage semantics and zero mandatory dependencies added to base `kaiwen-gateway`.\n- **Redis Streams Durable Storage & Recovery (`E4`):** `RedisStreamsDurableStore`, `StreamRecoveryWorker`, explicit downstream `XACK`, `XPENDING`/`XAUTOCLAIM` crash recovery, and dead-letter quarantine.\n- **Notifications Domain & Recipient Authorization (`N1`–`N2`):** Immutable `NotificationEnvelope`, deterministic `derive_recipient_topic()`, fail-closed `NotificationProducerAuthorizerPort` / `DenyAllProducerAuthorizer`, `NotificationsDispatcher`, and mandatory recipient isolation (`NotificationsTopicAuthorizer`, `ChainedNotificationsTopicAuthorizer`) protecting `notifications.r.*`.\n- **Durable Notifications Workers & Crash Recovery (`N3`–`N4`):** `NotificationsDurablePublisher`, `NotificationsDurableWorker`, bounded deduplication, post-dispatch `XACK`, DLQ quarantine, and reproducible load qualification (`tools/benchmark_notifications.py`).\n- **Combined Multi-Process Integration & Failure-Isolation Acceptance (`PR #74`):** Combined Core + Voice + Events + Notifications lifecycle tests, independent multi-process Uvicorn + live Redis 7 + real `websockets` verification, competing durable workers (`XINFO CONSUMERS`), 20 ms paced Voice + in-flight turn-fencing interruption, and live Redis outage isolation/recovery ([`docs/GATEWAY_COMBINED_BETA_ACCEPTANCE_REPORT.md`](https://github.com/ImtheKaiwen/kaiwen-gateway/blob/v0.1.0b2/docs/GATEWAY_COMBINED_BETA_ACCEPTANCE_REPORT.md)).\n\n## Existing Capabilities\n\n- **Gateway Core & ASGI Hosting:** Framework-independent Core (`dependencies = []`), typed module registry & lifecycle orchestration, admission control, graceful draining, `/health`, `/ready`, and `kaiwen-gateway` CLI.\n- **Synthetic Voice Transports & `VoiceBridgeSession`:** Authenticated `/ws/synthetic/v1` and `/ws/synthetic-media/v1` bidirectional 16 kHz PCM16LE transports, barge-in turn cancellation, and `RealtimeAdapterConformanceSuite`.\n- **OpenAI Voice Adapters (`kaiwen-gateway[openai]`):** `kaiwen_gateway.adapters.openai_realtime` (`wss://api.openai.com/v1/realtime`) and `kaiwen_gateway.adapters.openai_gpt_live` (`wss://api.openai.com/v1/live/sessions`).\n\n## Limitations & Known Issues\n\n- **Experimental beta:** Production use is **not supported**.\n- **No production SLA or multi-host WAN/TLS qualification:** Acceptance measurements are bounded to local loopback, synthetic AI adapters, and disposable Redis.\n- **Deferred external integrations:** Kaiwen Agent integration, Kaiwen Speech integration, and live Verimor PSTN/WSS interoperability (`FR-INT-007`) remain deferred.\n- **Issue [#75](https://github.com/ImtheKaiwen/kaiwen-gateway/issues/75):** Linux OS-process `SIGTERM` shutdown verification with active mixed workloads remains outstanding (loopback ASGI lifespan graceful shutdown is verified; Windows `Popen.terminate()` is a hard process kill).\n- **Issue [#76](https://github.com/ImtheKaiwen/kaiwen-gateway/issues/76):** Passive idle Redis Pub/Sub readiness detection remains an accepted experimental-beta limitation (Option A retained).\n- **Issue [#68](https://github.com/ImtheKaiwen/kaiwen-gateway/issues/68):** Existing Windows timer tick granularity flake in `test_delay_simulation` remains separately tracked.\n",
+            "assets": []
+          },
+          {
+            "id": 447424477,
+            "tag": "v0.1.0b1",
+            "name": "Kaiwen Gateway v0.1.0b1 — First Beta",
+            "prerelease": true,
+            "publishedAt": "2026-11-16T18:26:08Z",
+            "url": "https://github.com/kaiwen-technologies/kaiwen-gateway/releases/tag/v0.1.0b1",
+            "notes": "﻿> [!IMPORTANT]\n> **Experimental Beta Release (\u000b0.1.0b1 — Gateway Core + OpenAI Voice Adapters Beta).**\n> This release is an **experimental beta** and is **not production-certified**. Kaiwen Agent, Kaiwen Speech, and live Verimor PSTN/WSS telephony integrations (FR-INT-007) remain deferred.\n\n---\n\n## 1. Gateway Core Capabilities\n- **Framework-Independent Modular Core (kaiwen_gateway.core):** Zero mandatory runtime dependencies (dependencies = []), immutable CoreConfig, GatewayCore, ModuleRegistry, and host-owned ModuleLifecycleManager with bounded startup/shutdown hooks and fail-closed DrainReport inspection in gateway_lifespan.\n- **Identity, Scoped Authorization & Admission Control:** Cryptographic HMAC-SHA256 bearer token verification (SyntheticTokenVerifier), scoped permissions (\u000boice.stream, \u000boice.admin), atomic global and per-tenant capacity leases (AdmissionController), and supervised connection lifecycles (ConnectionSupervisor, InstanceDrainCoordinator).\n\n## 2. OpenAI Realtime Adapter (kaiwen_gateway.adapters.openai_realtime)\n- Implements AIRealtimeMediaPort and InterruptibleAIPort against wss://api.openai.com/v1/realtime (gpt-realtime).\n- Sends GA session.update (\u0007udio/pcm @ 24,000 Hz), streams input_audio_buffer.append, decodes \response.output_audio.delta, and supports upstream generation cancellation via \response.cancel (can_cancel_future_generation=True, can_discard_local_output=True).\n\n## 3. OpenAI GPT-Live Adapter (kaiwen_gateway.adapters.openai_gpt_live)\n- Implements AIRealtimeMediaPort and InterruptibleAIPort against wss://api.openai.com/v1/live/sessions (gpt-live-1).\n- Enforces strict session.start (delegation: {\"type\": \"client\"}) -> session.started ordering before sending any session.input_audio.append events, decodes session.output_audio.delta, and implements local output purge, turn fencing, and trailing-delta suppression (can_cancel_future_generation=False, can_discard_local_output=True).\n\n## 4. Real API Verification (LIVE_VERIFIED)\n- **OpenAI Realtime (gpt-realtime, M4-R3):** Live-verified against wss://api.openai.com/v1/realtime?model=gpt-realtime across authentication, session.update, bidirectional 16 kHz <-> 24 kHz PCM16LE audio streaming, completed response delivery, mid-response \response.cancel interruption (status=\"cancelled\"), and clean teardown.\n- **OpenAI GPT-Live (gpt-live-1, M4-R3 & M4-R4):** Live-verified end-to-end through /ws/synthetic-media/v1 -> VoiceBridgeSession -> OpenAIGPTLiveMediaAdapter -> wss://api.openai.com/v1/live/sessions (call.start -> bidirectional 16 kHz <-> 24 kHz audio -> call.interrupt -> call.interrupted -> call.end -> call.ended, close code 1000).\n\n## 5. WebSocket Voice Streaming & Audio Conversion\n- Canonical Gateway voice framing uses 16,000 Hz, mono, 16-bit little-endian linear PCM (640 bytes per 20 ms AudioFrame).\n- Shared stateful resamplers (PCM16Resampler16kTo24k and PCM16Resampler24kTo16k) and OutboundFramePacker convert between 16 kHz Gateway frames and 24 kHz OpenAI PCM streams while preserving fractional phase and contiguous monotonic frame sequence numbers.\n\n## 6. Interruption Behavior\n- VoiceBridgeSession.interrupt() and /ws/synthetic-media/v1 (call.interrupt -> call.interrupted) support both upstream-cancelling AI adapters (OpenAIRealtimeMediaAdapter, \future_generation_cancelled=True) and local-output-discarding full-duplex AI adapters (OpenAIGPTLiveMediaAdapter, \future_generation_cancelled=False), while failing closed (1011) on non-interruptible AI ports.\n- Both OpenAI adapters stamp contiguous outbound sequence numbers across mid-burst local turn purges.\n\n## 7. Concurrency, Backpressure & Security Protections\n- Bounded inbound and outbound queues on VoiceBridgeSession and both OpenAI adapters fail closed with MediaBackpressureOverflowError when saturated beyond \backpressure_timeout_seconds.\n- Plaintext ws:// is rejected for non-loopback endpoints; server-owned API keys (OPENAI_API_KEY) are scrubbed from all exception messages and \repr() outputs; zero raw audio or transcript persistence is enforced by default (SEC-006).\n\n## 8. Testing & Verification Results\n- **Test Suite:** 1,062 passed, 2 skipped (91% total coverage across 7,289 statements; 100% coverage across kaiwen_gateway.core).\n- **Adapter Conformance:** Both OpenAIRealtimeMediaAdapter and OpenAIGPTLiveMediaAdapter pass all 8/8 dimensions of RealtimeAdapterConformanceSuite with zero skips.\n- **Static & Security Checks:** \ruff check, \ruff format --check, mypy src tests tools examples (94 source files, \u0000 issues), and uv audit --locked (\u0000 vulnerabilities).\n\n## 9. Installation Instructions\n\n`\bash\n# Install core library + ASGI runtime + OpenAI voice adapters:\npip install \"kaiwen-gateway[server,openai]==0.1.0b1\"\n\n# Install core library + OpenAI voice adapters only:\npip install \"kaiwen-gateway[openai]==0.1.0b1\"\n\n# Install core library + ASGI server runtime:\npip install \"kaiwen-gateway[server]==0.1.0b1\"\n\n# Install zero-dependency core library only:\npip install \"kaiwen-gateway==0.1.0b1\"\n`\n\n## 10. Known Limitations & Deferred Integrations\n- **Experimental Beta (Not Production-Certified):** Single-instance in-memory admission and token replay state only; horizontal multi-instance state (Gate C/D, M8) is not implemented.\n- **Single-Event-Loop High Concurrency:** At 100 concurrent synthetic calls on a single asyncio event loop, media integrity remains 100% (0% frame loss), but median p95 synthetic echo RTT reaches ~2,045 ms due to single-loop queuing backlog.\n- **Deferred External Integrations:** Kaiwen Agent, Kaiwen Speech, and live Verimor PSTN/WSS telephony (FR-INT-007) are not included in \u000b0.1.0b1.\n\n## 11. Breaking Changes\n- None relative to \u000b0.1.0a2.\n",
+            "assets": []
+          },
+          {
+            "id": 446253558,
+            "tag": "v0.1.0a2",
+            "name": "Kaiwen Gateway v0.1.0a2 — Synthetic Alpha",
+            "prerelease": true,
+            "publishedAt": "2026-11-15T18:01:15Z",
+            "url": "https://github.com/kaiwen-technologies/kaiwen-gateway/releases/tag/v0.1.0a2",
+            "notes": "## Kaiwen Gateway `v0.1.0a2` — Synthetic Alpha (Prerelease)\n\n> **Status:** `MAINTENANCE — INTEGRATION PENDING` (Synthetic-Environment Alpha).\n> **Production use is not supported.** Live OpenAI Realtime API verification (`LIVE_VERIFIED`), Kaiwen Agent integration, Kaiwen Speech integration, and live Verimor PSTN/WSS interoperability (`FR-INT-007`) remain pending.\n\n### What's New Since `v0.1.0a1`\n- **OpenAI Realtime Media Adapter (`MOCK_VERIFIED`, PR #49):** Added isolated `kaiwen_gateway.adapters.openai_realtime` package and optional `[openai]` extra (`OpenAIRealtimeConfig`, `OpenAIRealtimeMediaAdapter`, `OpenAIRealtimeTransport`, `create_openai_realtime_adapter_factory`) with GA `session.update` (`audio/pcm`, `rate: 24000`), stateful 16 kHz <-> 24 kHz PCM16LE resampling, bounded queues, turn-transition fencing, loopback-only `ws://` / `wss://` transport validation, and sanitized incomplete-response error propagation. Verified against all 8 dimensions of `RealtimeAdapterConformanceSuite` (zero skips) and 30 mocked WebSocket integration tests (38 total). **Live OpenAI API verification (`LIVE_VERIFIED`) remains pending.**\n- **Host-Owned Module Lifecycle Orchestration (S1, PR #47):** Added `ModuleLifecycleManager`, `ModuleLifecyclePolicy`, `ModuleLifecyclePhase`, `ModuleFailure`, `ModuleStartupError`, and `ModuleShutdownError` in `kaiwen_gateway.core`, wired into `gateway_lifespan`.\n- **Fail-Closed Lifespan Drain Verification & Module Resource Safety (S1-R2, PR #48):** `gateway_lifespan` inspects `InstanceDrainCoordinator.report` (`unresolved_connections` and `active_leases_remaining`) and skips `ModuleLifecycleManager.shutdown()` if unresolved resources remain, raising `ServerLifecycleError`.\n- **AI Realtime Adapter Conformance Suite & Guide (M4-R1, PR #42/#43 & S1-B):** Added `RealtimeAdapterConformanceSuite` and `SyntheticUpstreamFailingAIAdapter` in `kaiwen_gateway.testing`, plus `docs/guides/AI_ADAPTER_INTEGRATION_GUIDE.md` and `docs/PUBLIC_API_AND_COMPATIBILITY.md`.\n- **Release Workflow Dynamic Version Inspection (PR #50):** Updated `.github/workflows/release.yml` to verify wheel metadata dynamically against `pyproject.toml`.\n\n### Installation\n```bash\npip install \"kaiwen-gateway[server]==0.1.0a2\"\n# With OpenAI Realtime adapter (MOCK_VERIFIED):\npip install \"kaiwen-gateway[server,openai]==0.1.0a2\"\n# Minimal core library only:\npip install \"kaiwen-gateway==0.1.0a2\"\n```\n",
+            "assets": []
+          },
+          {
+            "id": 442346652,
+            "tag": "v0.1.0a1",
+            "name": "Kaiwen Gateway v0.1.0a1 — Synthetic Alpha",
+            "prerelease": true,
+            "publishedAt": "2026-11-12T00:34:05Z",
+            "url": "https://github.com/kaiwen-technologies/kaiwen-gateway/releases/tag/v0.1.0a1",
+            "notes": "# Kaiwen Gateway v0.1.0a1 — Synthetic Alpha\n\nThis is the first public alpha release of **Kaiwen Gateway**, a modular, provider-agnostic Python library and ASGI service for building real-time communication gateways.\n\nThis release establishes the foundational architecture for bidirectional voice streaming, connection management, security boundaries, and asynchronous media processing.\n\n**Release status:** Experimental / Pre-release  \n**Python:** 3.11+  \n**Environment:** Synthetic and local development only\n\n## Highlights\n\n### Gateway Core\n- Modular, framework-independent architecture with typed interfaces.\n- Explicit module registration and lifecycle management.\n- Immutable connection identity and tenant isolation.\n- Configurable global and per-tenant admission limits.\n- Graceful shutdown, cancellation handling, and resource cleanup.\n\n### Real-Time Voice Infrastructure\n- Asynchronous bidirectional audio bridging.\n- WebSocket-based synthetic telephony and media endpoints.\n- PCM16LE audio streaming at 16 kHz, mono, with 20 ms frames.\n- Bounded audio queues and backpressure handling.\n- Barge-in interruption and turn management.\n- Per-call session isolation and deterministic cleanup.\n\n### Security and Reliability\n- HMAC-SHA256 authentication for synthetic connections.\n- Server-side authorization and connection admission.\n- Fail-closed validation and resource limits.\n- No raw audio or transcript persistence by default.\n- Sensitive information redaction and structured telemetry.\n- Automated regression testing across Python 3.11, 3.12, and 3.13.\n\n### Developer Experience\n- Installable Python package with optional server dependencies.\n- Command-line interface for configuration validation and local execution.\n- End-to-end synthetic telephony and audio demonstrations.\n- Reproducible benchmarks and fault-injection tests.\n- Automated build verification and dependency auditing.\n\n## Installation\n\nAfter publication to PyPI:\n\n```bash\npip install \"kaiwen-gateway[server]==0.1.0a1\"\n```\n\nVerify the installation:\n\n```bash\nkaiwen-gateway --version\nkaiwen-gateway check-config\n```\n\nRun the synthetic demonstrations:\n\n```bash\n# Synthetic telephony lifecycle\nkaiwen-gateway demo\n\n# Bidirectional synthetic audio and interruption\nkaiwen-gateway demo --media\n```\n\nNo external AI credentials or telephony provider accounts are required for these demonstrations.\n\n## Performance Qualification\n\nThe synthetic benchmark suite evaluates concurrent sessions at 1, 5, 25, 50, and 100 calls.\n\nThe evaluation demonstrated successful media integrity and client pacing under the documented test configurations.\n\nKnown limitations:\n\n- At 50 concurrent sessions, the newer validation experiments observed a median trial p95 synthetic echo RTT of approximately **127 ms**.\n- At 100 concurrent sessions, the median trial p95 synthetic echo RTT reached approximately **2,045 ms**.\n- These figures describe synthetic loopback experiments, not live conversational latency or production service-level guarantees.\n- High-concurrency interactive latency optimization remains future work.\n\n## Important Limitations\n\n**This release is not production-ready.**\n\nThe following capabilities are not included or have not been verified:\n\n- Real Verimor/PSTN telephony integration.\n- OpenAI Realtime / Live provider interoperability.\n- Kaiwen Agent realtime integration and trusted tool delegation.\n- Production deployment and operational readiness.\n- Distributed multi-instance coordination.\n- Guaranteed low-latency interactive voice performance under high concurrency.\n\nThe release uses synthetic transports and a Fake AI echo adapter for testing and development.\n\n## What's Next\n\nFuture milestones will focus on:\n\n- Real external AI provider integration.\n- Kaiwen Agent interoperability.\n- Additional latency and scalability improvements.\n- Verimor integration after official protocol specifications and necessary authorizations become available.\n- Production-readiness evaluation as a separate milestone.\n\n## Documentation\n\n- [[GitHub Repository](https://github.com/ImtheKaiwen/kaiwen-gateway)](https://github.com/ImtheKaiwen/kaiwen-gateway)\n- [[README & Quickstart](https://github.com/ImtheKaiwen/kaiwen-gateway#readme)](https://github.com/ImtheKaiwen/kaiwen-gateway#readme)\n- [[Development Roadmap](https://github.com/ImtheKaiwen/kaiwen-gateway/blob/main/ROADMAP.md)](https://github.com/ImtheKaiwen/kaiwen-gateway/blob/main/ROADMAP.md)\n- [[Changelog](https://github.com/ImtheKaiwen/kaiwen-gateway/blob/main/CHANGELOG.md)](https://github.com/ImtheKaiwen/kaiwen-gateway/blob/main/CHANGELOG.md)\n\n---\n\n**Kaiwen Gateway v0.1.0a1 is an experimental foundation for real-time communication infrastructure, intended for developers, testing, and continued integration work.**",
+            "assets": []
+          }
+        ]
+      }
+    },
+    "kaiwen-technologies/kaiwen-quantization": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://github.com/kaiwen-technologies/kaiwen-quantization",
+      "data": {
+        "owner": "kaiwen-technologies",
+        "name": "kaiwen-quantization",
+        "url": "https://github.com/kaiwen-technologies/kaiwen-quantization",
+        "description": "Quantize ONNX and PyTorch models, compare them with the original, and reject results that lose too much quality.",
+        "license": "Apache-2.0",
+        "language": "Python",
+        "pushedAt": "2026-12-28T04:32:01Z",
+        "metrics": {
+          "stars": 0
+        },
+        "releases": [
+          {
+            "id": 500334824,
+            "tag": "v0.1.0",
+            "name": "v0.1.0",
+            "prerelease": false,
+            "publishedAt": "2026-12-28T04:07:17Z",
+            "url": "https://github.com/kaiwen-technologies/kaiwen-quantization/releases/tag/v0.1.0",
+            "notes": "Changes: https://github.com/kaiwen-technologies/kaiwen-quantization/blob/v0.1.0/CHANGELOG.md",
+            "assets": [
+              {
+                "name": "kaiwen_quantization-0.1.0-py3-none-any.whl",
+                "size": 54082,
+                "url": "https://github.com/kaiwen-technologies/kaiwen-quantization/releases/download/v0.1.0/kaiwen_quantization-0.1.0-py3-none-any.whl",
+                "sha256": "d5cd1bcf14c4fa20734793cc09b500edf4d6ca5bbace347ca49e0301192c57bd"
+              },
+              {
+                "name": "kaiwen_quantization-0.1.0.tar.gz",
+                "size": 60661,
+                "url": "https://github.com/kaiwen-technologies/kaiwen-quantization/releases/download/v0.1.0/kaiwen_quantization-0.1.0.tar.gz",
+                "sha256": "8c09b9634b0270a7632477b3377e54f38b963c1308afe4fc75a347490264a8c2"
+              },
+              {
+                "name": "SHA256SUMS",
+                "size": 208,
+                "url": "https://github.com/kaiwen-technologies/kaiwen-quantization/releases/download/v0.1.0/SHA256SUMS",
+                "sha256": "17adedfd1659f0879a54c0429423aae6bb05c307b79b71a77747d6a3fc8f2599"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "kaiwen-technologies/kaiwen-ui": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://github.com/kaiwen-technologies/kaiwen-ui",
+      "data": {
+        "owner": "kaiwen-technologies",
+        "name": "kaiwen-ui",
+        "url": "https://github.com/kaiwen-technologies/kaiwen-ui",
+        "description": "Compact, content-first design system for web, desktop and mobile apps",
+        "license": "MIT",
+        "language": "TypeScript",
+        "pushedAt": "2026-12-28T05:02:08Z",
+        "metrics": {
+          "stars": 0
+        },
+        "releases": [
+          {
+            "id": 500364964,
+            "tag": "v0.1.1",
+            "name": "v0.1.1",
+            "prerelease": false,
+            "publishedAt": "2026-12-28T04:47:20Z",
+            "url": "https://github.com/kaiwen-technologies/kaiwen-ui/releases/tag/v0.1.1",
+            "notes": "## What's Changed\n* First version of Kaiwen UI by @ImtheKaiwen in https://github.com/kaiwen-technologies/kaiwen-ui/pull/1\n* feat: @kaiwen-ui package names, one-click releases and Turkish documentation by @ImtheKaiwen in https://github.com/kaiwen-technologies/kaiwen-ui/pull/6\n* docs: full READMEs for the packages on npm by @ImtheKaiwen in https://github.com/kaiwen-technologies/kaiwen-ui/pull/7\n\n## New Contributors\n* @ImtheKaiwen made their first contribution in https://github.com/kaiwen-technologies/kaiwen-ui/pull/1\n\n**Full Changelog**: https://github.com/kaiwen-technologies/kaiwen-ui/commits/v0.1.1",
+            "assets": []
+          }
+        ]
+      }
+    }
+  },
+  "packages": {
+    "npm:@imthekaiwen/agent-protocol": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://www.npmjs.com/package/@imthekaiwen/agent-protocol",
+      "data": {
+        "registry": "npm",
+        "name": "@imthekaiwen/agent-protocol",
+        "version": "0.1.0-alpha.1",
+        "prerelease": true,
+        "license": "MIT",
+        "publishedAt": "2026-09-17T19:24:15.166Z",
+        "url": "https://www.npmjs.com/package/@imthekaiwen/agent-protocol",
+        "requires": null,
+        "metrics": {
+          "downloads": 72,
+          "window": "last-month"
+        }
+      }
+    },
+    "npm:@imthekaiwen/agent-ui": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://www.npmjs.com/package/@imthekaiwen/agent-ui",
+      "data": {
+        "registry": "npm",
+        "name": "@imthekaiwen/agent-ui",
+        "version": "0.1.0-alpha.1",
+        "prerelease": true,
+        "license": "MIT",
+        "publishedAt": "2026-09-17T19:24:40.857Z",
+        "url": "https://www.npmjs.com/package/@imthekaiwen/agent-ui",
+        "requires": null,
+        "metrics": {
+          "downloads": 66,
+          "window": "last-month"
+        }
+      }
+    },
+    "npm:@kaiwen-ui/desktop": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://www.npmjs.com/package/@kaiwen-ui/desktop",
+      "data": {
+        "registry": "npm",
+        "name": "@kaiwen-ui/desktop",
+        "version": "0.1.1",
+        "prerelease": false,
+        "license": "MIT",
+        "publishedAt": "2026-12-28T04:47:42.290Z",
+        "url": "https://www.npmjs.com/package/@kaiwen-ui/desktop",
+        "requires": null,
+        "metrics": null
+      }
+    },
+    "npm:@kaiwen-ui/mcp": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://www.npmjs.com/package/@kaiwen-ui/mcp",
+      "data": {
+        "registry": "npm",
+        "name": "@kaiwen-ui/mcp",
+        "version": "0.1.1",
+        "prerelease": false,
+        "license": "MIT",
+        "publishedAt": "2026-12-28T04:48:47.792Z",
+        "url": "https://www.npmjs.com/package/@kaiwen-ui/mcp",
+        "requires": null,
+        "metrics": null
+      }
+    },
+    "npm:@kaiwen-ui/native": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://www.npmjs.com/package/@kaiwen-ui/native",
+      "data": {
+        "registry": "npm",
+        "name": "@kaiwen-ui/native",
+        "version": "0.1.1",
+        "prerelease": false,
+        "license": "MIT",
+        "publishedAt": "2026-12-28T04:48:21.107Z",
+        "url": "https://www.npmjs.com/package/@kaiwen-ui/native",
+        "requires": null,
+        "metrics": null
+      }
+    },
+    "npm:@kaiwen-ui/web": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://www.npmjs.com/package/@kaiwen-ui/web",
+      "data": {
+        "registry": "npm",
+        "name": "@kaiwen-ui/web",
+        "version": "0.1.1",
+        "prerelease": false,
+        "license": "MIT",
+        "publishedAt": "2026-12-28T04:49:41.740Z",
+        "url": "https://www.npmjs.com/package/@kaiwen-ui/web",
+        "requires": null,
+        "metrics": null
+      }
+    },
+    "npm:kaiwen-ui": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://www.npmjs.com/package/kaiwen-ui",
+      "data": {
+        "registry": "npm",
+        "name": "kaiwen-ui",
+        "version": "0.1.1",
+        "prerelease": false,
+        "license": "MIT",
+        "publishedAt": "2026-12-28T04:47:49.627Z",
+        "url": "https://www.npmjs.com/package/kaiwen-ui",
+        "requires": null,
+        "metrics": null
+      }
+    },
+    "pypi:kaiwen-agent": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://pypi.org/project/kaiwen-agent",
+      "data": {
+        "registry": "pypi",
+        "name": "kaiwen-agent",
+        "version": "0.8.0b1",
+        "prerelease": true,
+        "license": "MIT",
+        "publishedAt": "2026-11-19T06:33:21.124453Z",
+        "url": "https://pypi.org/project/kaiwen-agent/",
+        "requires": "Python >=3.11",
+        "metrics": null
+      }
+    },
+    "pypi:kaiwen-gateway": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://pypi.org/project/kaiwen-gateway",
+      "data": {
+        "registry": "pypi",
+        "name": "kaiwen-gateway",
+        "version": "0.1.0b2",
+        "prerelease": true,
+        "license": "MIT",
+        "publishedAt": "2026-11-19T08:50:57.453234Z",
+        "url": "https://pypi.org/project/kaiwen-gateway/",
+        "requires": "Python >=3.11",
+        "metrics": null
+      }
+    },
+    "pypi:kaiwen-quantization": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://pypi.org/project/kaiwen-quantization",
+      "data": {
+        "registry": "pypi",
+        "name": "kaiwen-quantization",
+        "version": "0.1.0",
+        "prerelease": false,
+        "license": "Apache-2.0",
+        "publishedAt": "2026-12-28T04:07:06.706426Z",
+        "url": "https://pypi.org/project/kaiwen-quantization/",
+        "requires": "Python >=3.11",
+        "metrics": null
+      }
+    }
+  },
+  "hub": {
+    "kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF": {
+      "fetchedAt": "2026-12-28T20:29:10.347Z",
+      "source": "https://huggingface.co/kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF",
+      "data": {
+        "id": "kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF",
+        "type": "model",
+        "url": "https://huggingface.co/kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF",
+        "updatedAt": "2026-12-13T01:23:08.000Z",
+        "license": "bilge-community-1.0",
+        "metrics": {
+          "downloads": 6356,
+          "likes": 1,
+          "window": "last-month"
+        }
+      }
+    }
+  }
+}

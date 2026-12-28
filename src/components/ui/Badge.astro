@@ -1,0 +1,11 @@
+---
+import { badgeVariants } from "@kaiwen-ui/web/ui/badge";
+
+interface Props {
+  class?: string;
+}
+---
+
+<span class:list={[badgeVariants({ variant: "outline", className: "h-6 px-2 text-xs" }), Astro.props.class]}>
+  <slot />
+</span>

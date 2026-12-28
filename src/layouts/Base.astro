@@ -1,0 +1,130 @@
+---
+import "@fontsource-variable/funnel-display/index.css";
+import "@fontsource-variable/funnel-sans/index.css";
+import displayFont from "@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2?url";
+import sansFont from "@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+import Analytics from "../components/shared/Analytics.astro";
+import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
+import Footer from "../components/shared/Footer.astro";
+import Header from "../components/shared/Header.astro";
+import SearchDialog from "../components/shared/SearchDialog.astro";
+import { defaultLocale, locales, site, type Locale } from "../config/site.ts";
+import { localizePath, useTranslations } from "../i18n/index.ts";
+import { getArticles } from "../lib/data.ts";
+import { absolute, withBase } from "../lib/paths.ts";
+import { breadcrumbList, organization, serializeJsonLd, website, type Crumb } from "../lib/seo.ts";
+
+interface Props {
+  locale: Locale;
+  /** Path shared by all languages, such as `/products/`. */
+  path: string;
+  title: string;
+  description: string;
+  /** Name of the generated social image, see src/lib/og.ts. */
+  image?: string;
+  crumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+  type?: "website" | "article";
+  searchGroup?: "product" | "research" | "journal" | "page";
+  /** Languages this page exists in. */
+  available?: readonly Locale[];
+  noindex?: boolean;
+}
+const {
+  locale,
+  path,
+  title,
+  description,
+  image = "home",
+  crumbs = [],
+  jsonLd = [],
+  type = "website",
+  searchGroup = "page",
+  available = locales,
+  noindex = false,
+} = Astro.props;
+const t = useTranslations(locale);
+const canonical = absolute(localizePath(path, locale));
+const fullTitle = path === "/" ? `${site.name}: ${title}` : `${title} | ${site.name}`;
+const social = absolute(`/og/${locale}/${image}.png`);
+const other: Locale = locale === "en" ? "tr" : "en";
+const trail = crumbs.length > 0 ? [{ label: t("nav.home"), path: "/" }, ...crumbs] : [];
+const graph = [organization(), website(locale), ...(trail.length > 0 ? [breadcrumbList(trail, locale)] : []), ...jsonLd];
+const hasJournal = (await getArticles(locale)).length > 0;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <script is:inline>
+      (() => {
+        let choice = "system";
+        try {
+          choice = localStorage.getItem("theme") || choice;
+        } catch {}
+        const dark = choice === "dark" || (choice !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {/* The project preview must not compete with the real domain in search results. */}
+    {(noindex || import.meta.env.BASE_URL !== "/") && <meta name="robots" content="noindex" />}
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonical} />
+        {available.length > 1 && available.map((item) => <link rel="alternate" hreflang={item} href={absolute(localizePath(path, item))} />)}
+        {available.length > 1 && <link rel="alternate" hreflang="x-default" href={absolute(localizePath(path, defaultLocale))} />}
+      </>
+    )}
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="icon" href={withBase("/favicon.ico")} sizes="32x32" />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="application/rss+xml" title={t("feed.all")} href={absolute(localizePath("/rss.xml", locale))} />
+    <link rel="alternate" type="application/rss+xml" title={t("feed.releases")} href={absolute(localizePath("/releases.xml", locale))} />
+    {hasJournal && <link rel="alternate" type="application/rss+xml" title={t("feed.journal")} href={absolute(localizePath("/blog/rss.xml", locale))} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={path === "/" ? site.name : title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === "tr" ? "tr_TR" : "en_US"} />
+    {available.length > 1 && <meta property="og:locale:alternate" content={other === "tr" ? "tr_TR" : "en_US"} />}
+    <meta property="og:image" content={social} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title}, ${site.name}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={site.xHandle} />
+    <script type="application/ld+json" is:inline set:html={serializeJsonLd(graph)} />
+    <slot name="head" />
+    <Analytics />
+  </head>
+  <body>
+    <a href="#content" class="bg-background sr-only z-50 rounded-md border px-4 py-3 font-medium focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+      {t("nav.skip")}
+    </a>
+    <Header locale={locale} path={path} alternate={available.includes(other) ? path : "/"} />
+    <main id="content" tabindex="-1" data-pagefind-body={noindex ? undefined : true} data-pagefind-meta={`group:${searchGroup}`} class="w-full">
+      {trail.length > 0 && (
+        <div class="wrap pt-4">
+          <Breadcrumbs items={trail} locale={locale} />
+        </div>
+      )}
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <SearchDialog locale={locale} />
+    <script>
+      import "../client/site.ts";
+    </script>
+  </body>
+</html>

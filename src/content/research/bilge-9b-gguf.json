@@ -1,0 +1,283 @@
+{
+  "id": "bilge-9b-gguf",
+  "slug": "bilge-9b-gguf",
+  "name": "Kaiwen-Bilge-9B-base-GGUF",
+  "kind": "model",
+  "visibility": "published",
+  "order": 10,
+  "huggingface": {
+    "type": "model",
+    "id": "kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF"
+  },
+  "released": "2026-12-12",
+  "version": "0.2.0",
+  "languages": ["tr", "en"],
+  "license": {
+    "name": "Bilge Community License 1.0",
+    "url": "https://huggingface.co/kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF/blob/main/LICENSE"
+  },
+  "attribution": {
+    "en": "Built with Bilge. TÜBİTAK BİLGEM trained the original model. This is an independent conversion, not an official TÜBİTAK release.",
+    "tr": "Bilge ile geliştirilmiştir. Orijinal modeli TÜBİTAK BİLGEM eğitti. Bu, bağımsız bir dönüştürmedir; resmî bir TÜBİTAK sürümü değildir."
+  },
+  "links": [
+    {
+      "label": {
+        "en": "Model and files",
+        "tr": "Model ve dosyalar"
+      },
+      "url": "https://huggingface.co/kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF"
+    },
+    {
+      "label": {
+        "en": "Technical report",
+        "tr": "Teknik rapor"
+      },
+      "url": "https://huggingface.co/kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF/blob/main/docs/TECHNICAL_REPORT.md"
+    },
+    {
+      "label": {
+        "en": "Methodology",
+        "tr": "Yöntem"
+      },
+      "url": "https://huggingface.co/kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF/blob/main/docs/METHODOLOGY.md"
+    },
+    {
+      "label": {
+        "en": "Original model",
+        "tr": "Orijinal model"
+      },
+      "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base"
+    }
+  ],
+  "title": {
+    "en": "How small can a Turkish 9B model get?",
+    "tr": "Türkçe 9B model ne kadar küçülebilir?"
+  },
+  "summary": {
+    "en": "25 compressed versions of Bilge-9B-base for llama.cpp, each measured on Turkish text. Eleven of them were calibrated with Turkish data.",
+    "tr": "Bilge-9B-base modelinin llama.cpp için 25 sıkıştırılmış sürümü. Her biri Türkçe metinle ölçüldü, on biri Türkçe veriyle kalibre edildi."
+  },
+  "sections": [
+    {
+      "title": {
+        "en": "Calibration in Turkish pays off at small sizes",
+        "tr": "Türkçe kalibrasyon küçük boyutlarda işe yarıyor"
+      },
+      "body": {
+        "en": "At the same file size, the versions calibrated with Turkish text lose less quality. The gap is widest at the smallest sizes: Q2_K gets 31.20% worse than the reference, and its calibrated twin 16.70%. By Q5 the difference has almost gone.",
+        "tr": "Aynı dosya boyutunda, Türkçe metinle kalibre edilen sürümler daha az kalite kaybeder. Fark en çok küçük boyutlarda açılır: Q2_K referansa göre %31,20 kötüleşirken kalibre edilmiş eşi %16,70 kötüleşir. Q5 düzeyinde fark neredeyse kaybolur."
+      }
+    },
+    {
+      "title": {
+        "en": "A sensible place to start",
+        "tr": "Başlamak için makul bir seçim"
+      },
+      "body": {
+        "en": "IQ4_XS-IMAT-TR is 4.656 GiB, 72.34% smaller than the BF16 reference. Its perplexity on held-out Turkish text is 1.95% higher.",
+        "tr": "IQ4_XS-IMAT-TR 4,656 GiB boyutundadır; BF16 referansından %72,34 daha küçüktür. Ayrılmış Türkçe metindeki perplexity değeri %1,95 daha yüksektir."
+      },
+      "code": "hf download kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF \\\n  Kaiwen-Bilge-9B-base-IQ4_XS-IMAT-TR.gguf --local-dir ./models"
+    }
+  ],
+  "measurements": {
+    "source": "https://huggingface.co/kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF",
+    "method": {
+      "en": "Perplexity increase relative to the BF16 file on 128 Turkish Wikipedia documents. Speed measured with llama.cpp on one A100 80 GB. File size is not the same as memory use.",
+      "tr": "128 Türkçe Vikipedi belgesinde, BF16 dosyasına göre perplexity artışı. Hız, tek bir A100 80 GB üzerinde llama.cpp ile ölçüldü. Dosya boyutu bellek kullanımıyla aynı değildir."
+    },
+    "rows": [
+      {
+        "name": "IQ2_XS-IMAT-TR",
+        "sizeGiB": 2.725,
+        "perplexityIncrease": 38.03,
+        "tokensPerSecond": 146.63,
+        "calibrated": true
+      },
+      {
+        "name": "Q2_K_S-IMAT-TR",
+        "sizeGiB": 3.121,
+        "perplexityIncrease": 22.59,
+        "tokensPerSecond": 179.35,
+        "calibrated": true
+      },
+      {
+        "name": "Q2_K",
+        "sizeGiB": 3.327,
+        "perplexityIncrease": 31.2,
+        "tokensPerSecond": 167.84,
+        "calibrated": false
+      },
+      {
+        "name": "Q2_K-IMAT-TR",
+        "sizeGiB": 3.327,
+        "perplexityIncrease": 16.7,
+        "tokensPerSecond": 167.75,
+        "calibrated": true
+      },
+      {
+        "name": "IQ3_XXS-IMAT-TR",
+        "sizeGiB": 3.427,
+        "perplexityIncrease": 12.06,
+        "tokensPerSecond": 139.89,
+        "calibrated": true
+      },
+      {
+        "name": "Q3_K_S",
+        "sizeGiB": 3.835,
+        "perplexityIncrease": 14.66,
+        "tokensPerSecond": 148.83,
+        "calibrated": false
+      },
+      {
+        "name": "Q3_K_S-IMAT-TR",
+        "sizeGiB": 3.835,
+        "perplexityIncrease": 11.77,
+        "tokensPerSecond": 148.92,
+        "calibrated": true
+      },
+      {
+        "name": "IQ3_S-IMAT-TR",
+        "sizeGiB": 3.854,
+        "perplexityIncrease": 5.11,
+        "tokensPerSecond": 135.49,
+        "calibrated": true
+      },
+      {
+        "name": "Q3_K_M",
+        "sizeGiB": 4.205,
+        "perplexityIncrease": 7.43,
+        "tokensPerSecond": 144.29,
+        "calibrated": false
+      },
+      {
+        "name": "Q3_K_M-IMAT-TR",
+        "sizeGiB": 4.205,
+        "perplexityIncrease": 4.58,
+        "tokensPerSecond": 144.65,
+        "calibrated": true
+      },
+      {
+        "name": "Q3_K_L",
+        "sizeGiB": 4.524,
+        "perplexityIncrease": 5.05,
+        "tokensPerSecond": 142.44,
+        "calibrated": false
+      },
+      {
+        "name": "Q3_K_L-IMAT-TR",
+        "sizeGiB": 4.524,
+        "perplexityIncrease": 3.93,
+        "tokensPerSecond": 142.48,
+        "calibrated": true
+      },
+      {
+        "name": "IQ4_XS-IMAT-TR",
+        "sizeGiB": 4.656,
+        "perplexityIncrease": 1.95,
+        "tokensPerSecond": 171.17,
+        "calibrated": true
+      },
+      {
+        "name": "Q4_0",
+        "sizeGiB": 4.879,
+        "perplexityIncrease": 5.08,
+        "tokensPerSecond": 162.91,
+        "calibrated": false
+      },
+      {
+        "name": "Q4_K_S",
+        "sizeGiB": 4.909,
+        "perplexityIncrease": 3.96,
+        "tokensPerSecond": 140.55,
+        "calibrated": false
+      },
+      {
+        "name": "Q4_K_S-IMAT-TR",
+        "sizeGiB": 4.909,
+        "perplexityIncrease": 2.13,
+        "tokensPerSecond": 140.55,
+        "calibrated": true
+      },
+      {
+        "name": "Q4_K_M",
+        "sizeGiB": 5.151,
+        "perplexityIncrease": 2.94,
+        "tokensPerSecond": 137.8,
+        "calibrated": false
+      },
+      {
+        "name": "Q4_K_M-IMAT-TR",
+        "sizeGiB": 5.151,
+        "perplexityIncrease": 1.91,
+        "tokensPerSecond": 137.52,
+        "calibrated": true
+      },
+      {
+        "name": "Q4_1",
+        "sizeGiB": 5.371,
+        "perplexityIncrease": 4.46,
+        "tokensPerSecond": 171.53,
+        "calibrated": false
+      },
+      {
+        "name": "Q5_K_S",
+        "sizeGiB": 5.862,
+        "perplexityIncrease": 1.57,
+        "tokensPerSecond": 134.73,
+        "calibrated": false
+      },
+      {
+        "name": "Q5_0",
+        "sizeGiB": 5.862,
+        "perplexityIncrease": 1.84,
+        "tokensPerSecond": 142.33,
+        "calibrated": false
+      },
+      {
+        "name": "Q5_K_M",
+        "sizeGiB": 6.002,
+        "perplexityIncrease": 1.34,
+        "tokensPerSecond": 132.8,
+        "calibrated": false
+      },
+      {
+        "name": "Q5_1",
+        "sizeGiB": 6.353,
+        "perplexityIncrease": 1.84,
+        "tokensPerSecond": 149.93,
+        "calibrated": false
+      },
+      {
+        "name": "Q6_K",
+        "sizeGiB": 6.906,
+        "perplexityIncrease": 1.09,
+        "tokensPerSecond": 126.72,
+        "calibrated": false
+      },
+      {
+        "name": "Q8_0",
+        "sizeGiB": 8.943,
+        "perplexityIncrease": 0.17,
+        "tokensPerSecond": 119.9,
+        "calibrated": false
+      }
+    ],
+    "highlight": "IQ4_XS-IMAT-TR"
+  },
+  "limits": [
+    {
+      "en": "This is a base model that continues text. It is not a chat assistant.",
+      "tr": "Bu, metni sürdüren bir temel modeldir. Sohbet asistanı değildir."
+    },
+    {
+      "en": "Results cover one dataset, one GPU type and one runtime. They do not predict speed on consumer hardware.",
+      "tr": "Sonuçlar tek bir veri kümesini, tek bir GPU türünü ve tek bir çalıştırma ortamını kapsar. Tüketici donanımındaki hızı öngörmez."
+    },
+    {
+      "en": "The model can produce inaccurate, biased or inappropriate text.",
+      "tr": "Model yanlış, yanlı ya da uygunsuz metin üretebilir."
+    }
+  ]
+}

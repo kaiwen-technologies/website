@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Astro's checker and typescript-eslint do not support a newer compiler yet.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # Version 6 dropped the WOFF files that the social images are drawn with.
+      - dependency-name: "@fontsource/funnel-display"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/setup]
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

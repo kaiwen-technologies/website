@@ -1,0 +1,30 @@
+---
+import Button from "../components/ui/Button.astro";
+import Mark from "../components/ui/Mark.astro";
+import Base from "../layouts/Base.astro";
+import { href } from "../lib/paths.ts";
+/** GitHub Pages serves this one file for every missing address, so it speaks both languages. */
+---
+
+<Base locale="en" path="/404/" title="Page not found" description="This page does not exist." available={["en"]} noindex>
+  <section class="wrap grid min-h-[60dvh] content-center items-center gap-x-16 gap-y-12 py-16 lg:grid-cols-[1fr_auto]">
+    <div>
+      <h1 class="text-hero">This page does not exist</h1>
+      <p class="text-lead text-muted-foreground mt-4 max-w-[36rem]">The address may be old or mistyped. Search the site, or start from the product list.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <Button href={href("/products/", "en")}>Browse products</Button>
+        <Button variant="outline" data-search-open aria-haspopup="dialog">
+          Search
+        </Button>
+      </div>
+      <div lang="tr" class="mt-12 max-w-[36rem] border-t pt-8">
+        <h2 class="text-title">Bu sayfa yok</h2>
+        <p class="text-muted-foreground mt-2">Adres eski ya da hatalı olabilir. Ürün listesinden başlayabilirsiniz.</p>
+        <Button href={href("/products/", "tr")} variant="outline" class="mt-5">
+          Ürünlere göz atın
+        </Button>
+      </div>
+    </div>
+    <Mark class="text-foreground hidden h-72 w-auto rotate-12 lg:block" />
+  </section>
+</Base>

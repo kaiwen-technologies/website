@@ -1,0 +1,60 @@
+{
+  "id": "kaiwen-drop",
+  "slug": "drop",
+  "name": "Kaiwen Drop",
+  "visibility": "published",
+  "featured": true,
+  "order": 60,
+  "category": "desktop",
+  "tone": "silver",
+  "platforms": ["windows"],
+  "tags": ["windows-app", "files", "productivity"],
+  "logo": "../../assets/products/drop.png",
+  "repository": { "owner": "ImtheKaiwen", "name": "kaiwen-drop" },
+  "documentation": "https://github.com/ImtheKaiwen/kaiwen-drop#readme",
+  "releases": {
+    "assets": [{ "platform": "windows", "arch": "x64", "kind": "exe", "pattern": "^Kaiwen\\.Drop_.+_x64-setup\\.exe$" }],
+    "notesLanguage": "tr",
+    "installNote": {
+      "en": "The installer is not code-signed, so Windows SmartScreen may show an unknown publisher warning. No administrator rights are needed.",
+      "tr": "Kurulum dosyası kod imzalı değildir; bu yüzden Windows SmartScreen bilinmeyen yayımcı uyarısı gösterebilir. Yönetici yetkisi gerekmez."
+    }
+  },
+  "related": [{ "id": "kaiwen-notify", "note": { "en": "Another small tool that stays in the tray.", "tr": "Sistem tepsisinde duran bir başka küçük araç." } }],
+  "visual": "drop",
+  "tagline": { "en": "Move files from a menu at your cursor", "tr": "Dosyaları imlecinizdeki menüden taşıyın" },
+  "summary": {
+    "en": "Select files in Windows 11, press a shortcut and pick a folder from a small menu that opens next to the cursor. There is no second Explorer window and no dragging across screens.",
+    "tr": "Windows 11'de dosyaları seçin, kısayola basın ve imlecin yanında açılan küçük menüden klasörü seçin. İkinci bir Gezgin penceresi yok, ekranlar arasında sürükleme yok."
+  },
+  "sections": [
+    {
+      "title": { "en": "Your folders, one shortcut away", "tr": "Klasörleriniz bir kısayol uzakta" },
+      "body": {
+        "en": "Choose the root folders you use. Ctrl + Alt + M opens them as nested menus that work with the mouse or the arrow keys.",
+        "tr": "Kullandığınız kök klasörleri seçin. Ctrl + Alt + M onları iç içe menüler olarak açar; fareyle ya da ok tuşlarıyla gezersiniz."
+      }
+    },
+    {
+      "title": { "en": "Nothing is overwritten", "tr": "Hiçbir şeyin üzerine yazılmaz" },
+      "body": {
+        "en": "If the target already has a file with the same name, you choose: skip it, move it under a new name, or cancel.",
+        "tr": "Hedefte aynı adlı bir dosya varsa siz seçersiniz: atlayın, yeni adla taşıyın ya da iptal edin."
+      }
+    },
+    {
+      "title": { "en": "File names stay on your computer", "tr": "Dosya adları bilgisayarınızda kalır" },
+      "body": {
+        "en": "There is no telemetry. The only network request checks GitHub for a new version. Updates are installed automatically after their signature is verified.",
+        "tr": "Telemetri yoktur. Tek ağ isteği, yeni sürüm için GitHub'ı denetler. Güncellemeler, imzaları doğrulandıktan sonra otomatik kurulur."
+      }
+    }
+  ],
+  "limits": [
+    { "en": "Windows 11 on x64 only.", "tr": "Yalnızca Windows 11, x64." },
+    {
+      "en": "The source is public, but no open-source license has been chosen yet.",
+      "tr": "Kaynak kodu herkese açık, ancak henüz bir açık kaynak lisansı seçilmedi."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+---
+/**
+ * Kaiwen UI's button styles on a native link or button. No script reaches the browser.
+ * The height is raised to 44px, because this site is read on phones as well.
+ */
+import type { HTMLAttributes } from "astro/types";
+import { buttonVariants } from "@kaiwen-ui/web/ui/button";
+
+interface Props extends Omit<HTMLAttributes<"a">, "type"> {
+  variant?: "default" | "outline" | "secondary" | "ghost";
+  type?: "button" | "submit";
+}
+const { variant = "default", href, type = "button", class: className, ...rest } = Astro.props;
+const classes = [
+  buttonVariants({ variant, className: "min-h-11 h-auto gap-2 px-5 py-2.5 text-[0.9375rem] whitespace-normal text-center" }),
+  "blade-small",
+  variant === "outline" && "border-input! border",
+  className,
+];
+---
+
+{href ? (
+  <a href={href} class:list={classes} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class:list={classes} {...(rest as HTMLAttributes<"button">)}>
+    <slot />
+  </button>
+)}

@@ -1,0 +1,11 @@
+---
+/** The Kaiwen mark in the current text color. Decorative, so always place the name next to it. */
+import { markPath, markViewBox } from "../../config/mark.ts";
+interface Props {
+  class?: string;
+}
+---
+
+<svg viewBox={markViewBox} fill="currentColor" aria-hidden="true" class={Astro.props.class}>
+  <path d={markPath}></path>
+</svg>

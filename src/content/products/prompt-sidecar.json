@@ -1,0 +1,95 @@
+{
+  "id": "prompt-sidecar",
+  "slug": "prompt-sidecar",
+  "name": "Prompt Sidecar",
+  "visibility": "published",
+  "featured": true,
+  "order": 70,
+  "category": "desktop",
+  "tone": "yellow",
+  "platforms": ["windows"],
+  "tags": ["windows-app", "productivity", "prompts"],
+  "logo": "../../assets/products/prompt-sidecar.png",
+  "repository": {
+    "owner": "ImtheKaiwen",
+    "name": "prompt-kit"
+  },
+  "releases": {
+    "assets": [
+      {
+        "platform": "windows",
+        "arch": "x64",
+        "kind": "exe",
+        "pattern": "^Prompt-Sidecar-Setup-.+\\.exe$"
+      }
+    ],
+    "installNote": {
+      "en": "The installer is not code-signed, so Windows SmartScreen may show a warning. No administrator rights are needed.",
+      "tr": "Kurulum dosyası kod imzalı değildir; bu yüzden Windows SmartScreen uyarı gösterebilir. Yönetici yetkisi gerekmez."
+    }
+  },
+  "related": [
+    {
+      "id": "kaiwen-notify",
+      "note": {
+        "en": "Hear when the agent you prompted is done.",
+        "tr": "Prompt verdiğiniz ajan bitirince duyun."
+      }
+    }
+  ],
+  "visual": "sidecar",
+  "tagline": {
+    "en": "Your prompts, one shortcut away",
+    "tr": "Promptlarınız bir kısayol uzakta"
+  },
+  "summary": {
+    "en": "A Windows app that keeps the prompts you reuse, sorted by project. Open it with a shortcut, search, and copy the one you need.",
+    "tr": "Tekrar kullandığınız promptları projelere göre saklayan bir Windows uygulaması. Kısayolla açın, arayın, gerekeni kopyalayın."
+  },
+  "sections": [
+    {
+      "title": {
+        "en": "Search from any window",
+        "tr": "Her pencereden arayın"
+      },
+      "body": {
+        "en": "Ctrl + Shift + P opens the app with the cursor in the search field, and hides it again. Pin prompts, mark favorites, or keep a compact window on top of your editor.",
+        "tr": "Ctrl + Shift + P uygulamayı imleç arama alanındayken açar, yeniden basınca gizler. Promptları sabitleyin, favorilere ekleyin ya da küçük pencereyi editörünüzün üstünde tutun."
+      }
+    },
+    {
+      "title": {
+        "en": "Fill in the blanks when you copy",
+        "tr": "Kopyalarken boşlukları doldurun"
+      },
+      "body": {
+        "en": "Write a name in double braces, such as {{version}}, and the app asks for its value before it copies the text. You can also select several prompts and join them in the order you picked.",
+        "tr": "{{surum}} gibi çift süslü parantez içine bir ad yazın; uygulama metni kopyalamadan önce değerini sorar. Birkaç promptu seçip seçtiğiniz sırayla birleştirebilirsiniz."
+      }
+    },
+    {
+      "title": {
+        "en": "Plain files in and out",
+        "tr": "Düz dosyalarla içeri ve dışarı"
+      },
+      "body": {
+        "en": "Drop Markdown files on the window to add them, drag a prompt out into a project folder, or back up everything as JSON. Prompts are stored on your computer.",
+        "tr": "Markdown dosyalarını pencereye bırakarak ekleyin, bir promptu proje klasörüne sürükleyin ya da hepsini JSON olarak yedekleyin. Promptlar bilgisayarınızda saklanır."
+      }
+    }
+  ],
+  "limits": [
+    {
+      "en": "Released for Windows on x64 only.",
+      "tr": "Yalnızca Windows x64 için yayımlandı."
+    },
+    {
+      "en": "There is no sync between computers. Move your prompts with a JSON backup.",
+      "tr": "Bilgisayarlar arasında eşitleme yoktur. Promptlarınızı JSON yedeğiyle taşıyın."
+    },
+    {
+      "en": "The interface mixes English and Turkish.",
+      "tr": "Arayüzde İngilizce ve Türkçe karışıktır."
+    }
+  ]
+}

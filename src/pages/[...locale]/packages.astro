@@ -1,0 +1,54 @@
+---
+import PackageItem from "../../components/product/PackageItem.astro";
+import Status from "../../components/product/Status.astro";
+import DataNote from "../../components/shared/DataNote.astro";
+import PageHeader from "../../components/shared/PageHeader.astro";
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import Base from "../../layouts/Base.astro";
+import { getProducts, packagesOf } from "../../lib/data.ts";
+import { href, localePaths } from "../../lib/paths.ts";
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const products = (await getProducts()).filter((product) => product.packages.length > 0);
+---
+
+<Base
+  locale={locale}
+  path="/packages/"
+  title={t("packages.title")}
+  description={t("packages.description")}
+  image="packages"
+  crumbs={[{ label: t("nav.packages"), path: "/packages/" }]}
+>
+  <PageHeader title={t("packages.title")} lead={t("packages.lead")} />
+  <div class="wrap grid gap-y-14 pb-(--section)">
+    {products.map((product) => (
+      <section class="grid gap-x-14 gap-y-6 border-t pt-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <div data-tone={product.tone} aria-hidden="true" class="bg-tone h-12 w-10 rounded-[4px_16px_4px_16px]" />
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <h2 class="text-title">
+              <a href={href(`/products/${product.slug}/`, locale)} class="hover:underline hover:underline-offset-4">
+                {product.name}
+              </a>
+            </h2>
+            <Status product={product} locale={locale} />
+          </div>
+          <p class="text-muted-foreground mt-2">{product.tagline[locale]}</p>
+        </div>
+        <div class="grid min-w-0 gap-9 lg:col-span-8">
+          {packagesOf(product).map((item) => (
+            <PackageItem item={item} locale={locale} />
+          ))}
+        </div>
+      </section>
+    ))}
+    <DataNote locale={locale} />
+  </div>
+</Base>

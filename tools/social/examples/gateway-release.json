@@ -1,0 +1,9 @@
+{
+  "$schema": "../card.schema.json",
+  "name": "gateway-0-1-0b2",
+  "template": "release",
+  "product": "kaiwen-gateway",
+  "locales": ["en", "tr"],
+  "themes": ["light"],
+  "platforms": ["x", "linkedin", "instagram"]
+}
