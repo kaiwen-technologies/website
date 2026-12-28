@@ -106,7 +106,6 @@ const hasJournal = (await getArticles(locale)).length > 0;
     <meta name="twitter:site" content={site.xHandle} />
     <script type="application/ld+json" is:inline set:html={serializeJsonLd(graph)} />
     <slot name="head" />
-    <Analytics />
   </head>
   <body>
     <a href="#content" class="bg-background sr-only z-50 rounded-md border px-4 py-3 font-medium focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
@@ -126,5 +125,7 @@ const hasJournal = (await getArticles(locale)).length > 0;
     <script>
       import "../client/site.ts";
     </script>
+    {/* Last on purpose: module scripts run in order, so a slow answer from Cloudflare must not hold up the menu and search. */}
+    <Analytics />
   </body>
 </html>

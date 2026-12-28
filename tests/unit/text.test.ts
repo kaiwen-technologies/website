@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { readAnalyticsToken } from "../../src/config/analytics.ts";
+import { activeAnalyticsToken, readAnalyticsToken } from "../../src/config/analytics.ts";
 import { en } from "../../src/i18n/en.ts";
 import { formatDate, localizePath, splitLocale, useTranslations, type UiKey } from "../../src/i18n/index.ts";
 import { tr } from "../../src/i18n/tr.ts";
@@ -50,6 +50,13 @@ describe("analytics", () => {
     expect(readAnalyticsToken("a".repeat(32))).toBe("a".repeat(32));
     expect(() => readAnalyticsToken("paste-token-here")).toThrow();
   });
+  it("counts only the real site, not local work or the preview address", () => {
+    const env = { PROD: true, BASE_URL: "/", PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN: "a".repeat(32) };
+    expect(activeAnalyticsToken(env)).toBe("a".repeat(32));
+    expect(activeAnalyticsToken({ ...env, PROD: false })).toBeNull();
+    expect(activeAnalyticsToken({ ...env, BASE_URL: "/website/" })).toBeNull();
+    expect(activeAnalyticsToken({ PROD: true, BASE_URL: "/" })).toBeNull();
+  });
 });
 
 describe("security policy", () => {
@@ -60,7 +67,7 @@ describe("security policy", () => {
     expect(policy).not.toContain("https:");
   });
   it("adds Cloudflare only when the beacon is on the page", () => {
-    expect(contentSecurityPolicy('<script defer src="https://static.cloudflareinsights.com/beacon.min.js"></script>')).toContain(
+    expect(contentSecurityPolicy('<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"></script>')).toContain(
       "https://static.cloudflareinsights.com",
     );
   });

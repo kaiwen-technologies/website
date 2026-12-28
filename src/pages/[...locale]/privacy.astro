@@ -1,6 +1,6 @@
 ---
 import PageHeader from "../../components/shared/PageHeader.astro";
-import { readAnalyticsToken } from "../../config/analytics.ts";
+import { activeAnalyticsToken } from "../../config/analytics.ts";
 import { channels } from "../../config/contact.ts";
 import type { Locale } from "../../config/site.ts";
 import { formatDate, useTranslations } from "../../i18n/index.ts";
@@ -13,10 +13,10 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const analytics = readAnalyticsToken(import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN) !== null;
+const analytics = activeAnalyticsToken(import.meta.env) !== null;
 const email = channels.find((channel) => channel.id === "collaboration")!.email;
 // Change this date together with the text below.
-const updated = "2026-12-28";
+const updated = "2026-12-29";
 const link = "text-link";
 ---
 
@@ -48,14 +48,25 @@ const link = "text-link";
           </p>
           <h2>Visitor statistics</h2>
           {analytics ? (
-            <p>
-              We use Cloudflare Web Analytics to count visits. It reports page views, the referring site, country, browser, device type and page speed as
-              totals. It sets no cookies and does not identify you. Blocking it does not affect the site. See{" "}
-              <a class={link} href="https://www.cloudflare.com/web-analytics/">
-                Cloudflare Web Analytics
-              </a>
-              .
-            </p>
+            <>
+              <p>
+                We use Cloudflare Web Analytics to see how many visits the site gets and how fast it loads. When you open a page, your browser loads a small
+                script from Cloudflare and sends it the address of the page, the page you came from and loading times. As with every request, Cloudflare
+                receives your IP address and browser details too. The statistics show us totals by page, referring site, country, browser, operating system and
+                device type.
+              </p>
+              <p>
+                The script sets no cookies and saves nothing in your browser. If you block it, the site works the same. Cloudflare explains more in its{" "}
+                <a class={link} href="https://developers.cloudflare.com/web-analytics/about/">
+                  description of the service
+                </a>{" "}
+                and its{" "}
+                <a class={link} href="https://www.cloudflare.com/privacypolicy/">
+                  privacy policy
+                </a>
+                .
+              </p>
+            </>
           ) : (
             <p>No statistics or tracking service is active on this site.</p>
           )}
@@ -104,14 +115,25 @@ const link = "text-link";
           </p>
           <h2>Ziyaret istatistikleri</h2>
           {analytics ? (
-            <p>
-              Ziyaretleri saymak için Cloudflare Web Analytics kullanıyoruz. Sayfa görüntülemelerini, yönlendiren siteyi, ülkeyi, tarayıcıyı, cihaz türünü ve
-              sayfa hızını toplam olarak bildirir. Çerez kullanmaz ve sizi tanımlamaz. Engellemeniz siteyi etkilemez. Bkz.{" "}
-              <a class={link} href="https://www.cloudflare.com/web-analytics/">
-                Cloudflare Web Analytics
-              </a>
-              .
-            </p>
+            <>
+              <p>
+                Sitenin kaç kez ziyaret edildiğini ve ne kadar hızlı açıldığını görmek için Cloudflare Web Analytics kullanıyoruz. Bir sayfa açtığınızda
+                tarayıcınız Cloudflare'den küçük bir betik yükler; sayfanın adresini, geldiğiniz sayfayı ve yüklenme sürelerini Cloudflare'e gönderir. Her
+                istekte olduğu gibi Cloudflare IP adresinizi ve tarayıcı bilgilerinizi de alır. İstatistikler bize sayfa, yönlendiren site, ülke, tarayıcı,
+                işletim sistemi ve cihaz türüne göre toplamları gösterir.
+              </p>
+              <p>
+                Betik çerez kullanmaz ve tarayıcınıza hiçbir şey kaydetmez. Engellerseniz site aynı şekilde çalışır. Ayrıntılar Cloudflare'in{" "}
+                <a class={link} href="https://developers.cloudflare.com/web-analytics/about/">
+                  hizmet açıklamasında
+                </a>{" "}
+                ve{" "}
+                <a class={link} href="https://www.cloudflare.com/privacypolicy/">
+                  gizlilik politikasında
+                </a>{" "}
+                (İngilizce).
+              </p>
+            </>
           ) : (
             <p>Bu sitede etkin bir istatistik ya da izleme servisi yoktur.</p>
           )}

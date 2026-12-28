@@ -1,6 +1,6 @@
 # Search Console and analytics
 
-Both need the owner's accounts. Neither is active until the steps below are done.
+Both use the owner's accounts and were set up in December 2026.
 
 ## Google Search Console
 
@@ -15,25 +15,25 @@ Bing: [Webmaster Tools](https://www.bing.com/webmasters) can import the property
 
 ## Cloudflare Web Analytics
 
-The site has no analytics until a token is set.
+The site counts visits with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/). The site token is the Actions variable `PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` (repository Settings, Secrets and variables, Actions, **Variables**). It is public, not a secret.
 
-1. Cloudflare dashboard, Analytics and Logs, Web Analytics, Add a site: `kaiwen.com.tr`. Choose the manual installation with a JavaScript snippet. The DNS records are not proxied, so automatic installation does not work.
-2. Copy the 32 character `token` from the snippet. It is public, not a secret.
-3. Repository Settings, Secrets and variables, Actions, **Variables**: add `PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN`.
-4. Run the Deploy workflow.
+With the token, the build adds the script to every page (`src/components/shared/Analytics.astro`), allows Cloudflare in the security policy and changes the privacy notice. A malformed token stops the build. `pnpm verify:dist` checks that each page has the script exactly once, or not at all. `pnpm dev`, a build without the variable and the preview address never have it.
 
-The build then adds the script, allows Cloudflare in the security policy and changes the privacy notice. A malformed token stops the build. Delete the variable and deploy again to turn it off.
+- **Turn it off:** delete the variable and run the Deploy workflow. All three changes go away.
+- **Use another site token:** in the Cloudflare dashboard open Web Analytics, copy the 32 character `token` from the JavaScript snippet, change the variable and deploy.
+
+Do not turn on the automatic setup in Cloudflare as well: a page may have only one of these scripts. The older static files in `public/`, such as the app privacy notices, are not counted. Ad blockers often block the script, so real numbers are higher.
 
 ## What the site stores
 
-| Where           | What                       | Why                                                                                        |
-| --------------- | -------------------------- | ------------------------------------------------------------------------------------------ |
-| Local storage   | `theme`: `light` or `dark` | Remembers the choice in the theme menu. Written only after a choice, removed with "System" |
-| Cookies         | nothing                    |                                                                                            |
-| Session storage | nothing                    |                                                                                            |
-| Other hosts     | nothing                    | Fonts, search and images come from the site itself                                         |
+| Where           | What                                  | Why                                                                                                              |
+| --------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Local storage   | `theme`: `light` or `dark`            | Remembers the choice in the theme menu. Written only after a choice, removed with "System"                       |
+| Cookies         | nothing                               |                                                                                                                  |
+| Session storage | nothing                               |                                                                                                                  |
+| Other hosts     | page address, referrer, loading times | Sent to Cloudflare Web Analytics, as the privacy notice says. Fonts, search and images come from the site itself |
 
-The setting never leaves the browser and is there because the visitor asked for it, so the site shows no cookie banner. Cloudflare Web Analytics does not use cookies either. Whoever adds storage or a request must update this table and the privacy notice.
+The setting never leaves the browser and is there because the visitor asked for it, so the site shows no cookie banner. The Cloudflare script sets no cookies and stores nothing. Whoever adds storage or a request must update this table and the privacy notice.
 
 ## Links from other places
 

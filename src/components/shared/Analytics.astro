@@ -1,6 +1,7 @@
 ---
-import { readAnalyticsToken } from "../../config/analytics.ts";
-const token = readAnalyticsToken(import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN);
+import { activeAnalyticsToken } from "../../config/analytics.ts";
+const token = activeAnalyticsToken(import.meta.env);
 ---
 
-{token && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token })} />}
+{/* The official snippet. `is:inline` keeps Astro from bundling it or changing its attributes. */}
+{token && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token })} />}
