@@ -17,6 +17,17 @@ Static Astro site, English at `/` and Turkish at `/tr/`. Read `docs/architecture
 
 Plain words, active voice, sentence case. Say what a thing does and what it does not do. No slogans, no arrows after link text, no all-caps labels.
 
+## Social media images
+
+For an announcement, release or milestone image, do not draw one by hand. Write a JSON file and run the tool:
+
+```bash
+pnpm social:generate --list
+pnpm social:generate path/to/card.json
+```
+
+It fills in names, versions, dates, colors and logos from the verified records. Read `docs/social-cards.md` first. Numbers you write yourself need a `source`. Keep files about unannounced work out of this public repository.
+
 ## Before you finish
 
 ```bash

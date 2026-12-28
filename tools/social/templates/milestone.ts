@@ -1,19 +1,17 @@
-import { box } from "../../../src/lib/canvas.ts";
-import { copy, frame, place, wideLine, type Card } from "../kit.ts";
+import { box, font } from "../../../src/lib/canvas.ts";
+import { copy, flood, frame, place, wideLine, type Card } from "../kit.ts";
 
-/** One number on a page that is all color. The dark version uses the deep shade. */
+/** One number on a page that is all color. */
 export default async function milestone(card: Card) {
-  const { body, u, tone, stats } = card;
+  const { body, u, stats } = card;
   const wide = card.shape === "wide";
-  const dark = card.theme === "dark" && card.toned;
-  const background = dark ? tone.deep : tone.background;
-  // Graphite is dark already and has a light second shade.
-  const text = dark ? (tone.background === "#2a2b2e" ? "#1a1a1a" : "#ffffff") : tone.ink;
+  const { background, text } = flood(card);
   const [main] = stats;
   const number = await wideLine(main!.value, body.width, body.height * (wide ? 0.42 : 0.4), { letterSpacing: "-0.05em" });
   const label = (wide ? 72 : 134) * u;
   const note = card.note ? 62 * u : 0;
   const words = { ...body, y: body.y + number.size + label + 34 * u, height: body.height - number.size - label - 34 * u - note };
+  const source = card.note ? await wideLine(card.note, body.width, 25 * u, { fontFamily: font.sans, fontWeight: 400, letterSpacing: 0 }) : undefined;
   return frame(
     card,
     [
@@ -29,9 +27,7 @@ export default async function milestone(card: Card) {
         muted: text,
         align: "flex-end",
       }),
-      ...(card.note
-        ? [place({ ...body, y: body.y + body.height - 30 * u, height: 30 * u }, { alignItems: "center", fontSize: 25 * u, color: text }, card.note)]
-        : []),
+      ...(source ? [place({ ...body, y: body.y + body.height - 30 * u, height: 30 * u }, { alignItems: "center", color: text }, source.node)] : []),
     ],
     { on: { text, muted: text }, background },
   );

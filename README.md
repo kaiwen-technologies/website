@@ -30,6 +30,7 @@ pnpm preview
 | `pnpm test:e2e`               | Browser and accessibility tests against `dist`           |
 | `pnpm verify:links`           | Requests every external link                             |
 | `pnpm lighthouse [--desktop]` | Lighthouse scores for the main pages                     |
+| `pnpm social:generate`        | Makes images for social media posts from a JSON file     |
 
 ## Documentation
 
@@ -37,6 +38,7 @@ pnpm preview
 - [Change content](docs/content.md): products, packages, applications, models, articles, translations, contact details
 - [Design system](docs/design-system.md)
 - [Provider data](docs/integrations.md)
+- [Social media images](docs/social-cards.md)
 - [Testing](docs/testing.md)
 - [Deployment and DNS](docs/deployment.md)
 - [Search Console and analytics](docs/search-and-analytics.md)

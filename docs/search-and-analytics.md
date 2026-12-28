@@ -24,6 +24,17 @@ The site has no analytics until a token is set.
 
 The build then adds the script, allows Cloudflare in the security policy and changes the privacy notice. A malformed token stops the build. Delete the variable and deploy again to turn it off.
 
+## What the site stores
+
+| Where           | What                       | Why                                                                                        |
+| --------------- | -------------------------- | ------------------------------------------------------------------------------------------ |
+| Local storage   | `theme`: `light` or `dark` | Remembers the choice in the theme menu. Written only after a choice, removed with "System" |
+| Cookies         | nothing                    |                                                                                            |
+| Session storage | nothing                    |                                                                                            |
+| Other hosts     | nothing                    | Fonts, search and images come from the site itself                                         |
+
+The setting never leaves the browser and is there because the visitor asked for it, so the site shows no cookie banner. Cloudflare Web Analytics does not use cookies either. Whoever adds storage or a request must update this table and the privacy notice.
+
 ## Links from other places
 
 Links from our own pages help people and search engines: the repository READMEs, the `homepage` field of the npm packages, `project_urls` on PyPI, the Hugging Face organization, and the GitHub organization profile.

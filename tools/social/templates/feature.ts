@@ -1,9 +1,9 @@
 import { blades, type BladeName } from "./shapes.ts";
 import { art, commandBox, copy, drawing, frame, place, type Card } from "../kit.ts";
 
-const shapes: Record<string, BladeName> = { "kaiwen-agent": "stem", "kaiwen-gateway": "lower" };
+const shapes: Record<string, BladeName> = { "kaiwen-gateway": "lower" };
 
-/** One blade of the mark, larger than the page, with the product inside it. */
+/** One blade of the mark in the product's color, with the product inside it. */
 export default async function feature(card: Card) {
   const { body, u, width, pad } = card;
   const wide = card.shape === "wide";
@@ -14,7 +14,7 @@ export default async function feature(card: Card) {
   const at = wide
     ? { x: width - pad - size.width, y: body.y + (body.height - size.height) / 2, ...size }
     : { x: body.x + body.width - size.width, y: body.y + body.height - size.height, ...size };
-  const side = Math.min(size.width, size.height) * 0.5;
+  const side = Math.min(size.width, size.height) * 0.33;
   const words = wide ? { ...body, width: at.x - body.x - 56 * u } : { ...body, height: body.height - size.height - 40 * u };
   const after = card.command ? [await commandBox(card, card.command, words.width)] : [];
   return frame(card, [

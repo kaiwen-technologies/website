@@ -16,10 +16,10 @@ The base is [Kaiwen UI](https://ui.kaiwen.com.tr): its neutral tokens, button an
 
 - Colors, tones, spacing and header height: `src/styles/tokens.css`, with a light and a dark value.
 - Shapes, type sizes and layout utilities (`wrap`, `section-gap`, `reading`): `src/styles/global.css`.
-- Social images are drawn without a browser, so their tones are repeated as hex values in `src/lib/og.ts`. Change both.
+- Social images are drawn without a browser, so their tones are repeated as hex values in `src/lib/canvas.ts`. Change both; a test compares them.
 - Icons and the logo files in `public/` are made from `src/config/mark.ts` by `node scripts/brand-assets.ts`.
 
-To add a tone, add it to `tones` in `src/schemas/product.ts`, to `tokens.css` and to `og.ts`.
+To add a tone, add it to `tones` in `src/schemas/product.ts`, to `tokens.css` and to `canvas.ts`.
 
 ## Rules
 

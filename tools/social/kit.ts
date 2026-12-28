@@ -1,7 +1,7 @@
 /** Building blocks of the templates: the frame, text that fits its box, panels and pictures. */
 import sharp from "sharp";
 import { blades, markPath, markViewBox } from "../../src/config/mark.ts";
-import { box, font, mark, toSvg, type Node } from "../../src/lib/canvas.ts";
+import { box, font, mark, tones, toSvg, type Node } from "../../src/lib/canvas.ts";
 import { root } from "../../scripts/records.ts";
 import type { Content } from "./resolve.ts";
 
@@ -183,18 +183,18 @@ export async function art(card: Card, width: number, height: number, ink = card.
   if (card.image) return picture(card.image, width, height);
   if (card.product === "kaiwen-agent") return picture(`${root}/src/assets/products/agent-team.webp`, width, height);
   const motif = card.product && motifs[card.product];
-  if (motif)
+  // The renderer stretches a drawing to its box, so the box gets the drawing's own proportions.
+  const fitted = (w: number, h: number, viewBox: string, content: string) => {
+    const scale = Math.min(width / w, height / h);
     return drawing(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="${width}" height="${height}">${motif(ink, card.tone.deep)}</svg>`,
-      width,
-      height,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${w * scale}" height="${h * scale}">${content}</svg>`,
+      w * scale,
+      h * scale,
     );
+  };
+  if (motif) return fitted(400, 300, "0 0 400 300", motif(ink, card.tone.deep));
   if (card.logo) return picture(card.logo, width, height);
-  return drawing(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${markViewBox}" width="${width}" height="${height}"><path d="${markPath}" fill="${ink}"/></svg>`,
-    width,
-    height,
-  );
+  return fitted(617, 738, markViewBox, `<path d="${markPath}" fill="${ink}"/>`);
 }
 
 /** The mark drawn from its three blades, each with its own paint. */
@@ -225,6 +225,13 @@ export async function commandBox(card: Card, command: string, width: number, col
     },
     node,
   );
+}
+
+/** A page that is all color. The dark version uses the deep shade. */
+export function flood({ theme, toned, tone }: Pick<Content, "theme" | "toned" | "tone">) {
+  if (theme === "light" || !toned) return { background: tone.background, text: tone.ink };
+  // Graphite is dark already, so its second shade is light.
+  return { background: tone.deep, text: tone.deep === tones.graphite.deep ? "#1a1a1a" : "#ffffff" };
 }
 
 /** Top and bottom lines are the same on every card. */

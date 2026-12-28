@@ -1,5 +1,5 @@
 import { box, font } from "../../../src/lib/canvas.ts";
-import { copy, frame, place, type Card } from "../kit.ts";
+import { copy, frame, place, wideLine, widthOf, type Card } from "../kit.ts";
 
 /** Bars that start at zero and share one scale. The tone marks the subject; the value is always written out. */
 export default async function benchmark(card: Card) {
@@ -17,7 +17,9 @@ export default async function benchmark(card: Card) {
   const text = Math.min(27 * u, slot * 0.3);
   const thick = Math.min(40 * u, slot * 0.4);
   const top = Math.max(...bars.map(({ value }) => value)) || 1;
-  const room = chart.width - 6 * text;
+  const number = { fontFamily: font.display, fontWeight: 600, fontSize: Math.min(text * 1.35, thick) };
+  const room = chart.width - 24 * u - Math.max(...(await Promise.all(bars.map(({ display }) => widthOf(display, number)))));
+  const source = card.note ? await wideLine(card.note, body.width, 24 * u, { fontFamily: font.sans, fontWeight: 400, letterSpacing: 0 }) : undefined;
   return frame(card, [
     await copy(card, words, { title: card.title, description: card.description, size: wide ? 62 : 74 }),
     place(
@@ -39,9 +41,8 @@ export default async function benchmark(card: Card) {
             box(
               {
                 marginLeft: 16 * u,
-                fontFamily: font.display,
-                fontWeight: 600,
-                fontSize: Math.min(text * 1.35, thick),
+                ...number,
+                whiteSpace: "nowrap",
                 color: highlight ? colors.text : colors.muted,
               },
               display,
@@ -50,8 +51,6 @@ export default async function benchmark(card: Card) {
         ]),
       ),
     ),
-    ...(card.note
-      ? [place({ ...body, y: body.y + body.height - 34 * u, height: 34 * u }, { alignItems: "center", fontSize: 24 * u, color: colors.muted }, card.note)]
-      : []),
+    ...(source ? [place({ ...body, y: body.y + body.height - 34 * u, height: 34 * u }, { alignItems: "center", color: colors.muted }, source.node)] : []),
   ]);
 }
