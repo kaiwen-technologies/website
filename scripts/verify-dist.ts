@@ -1,5 +1,6 @@
 /** Checks the finished build: metadata, internal links, feeds, sitemap, size budgets and leaks. */
 import { XMLParser, XMLValidator } from "fast-xml-parser";
+import { existsSync } from "node:fs";
 import { glob, readFile } from "node:fs/promises";
 import { HtmlValidate } from "html-validate";
 import { join, posix, relative, resolve } from "node:path";
@@ -26,6 +27,8 @@ const attribute = (html: string, pattern: RegExp) => {
   return value === undefined ? undefined : decode(value);
 };
 
+// The build reads these files as well. The first value wins, and one that is already set stays.
+for (const file of [".env.production.local", ".env.production", ".env.local", ".env"]) if (existsSync(file)) process.loadEnvFile(file);
 /** Statistics run on the real address only, and only with a token. */
 const analyticsToken = base === "/" ? readAnalyticsToken(process.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN) : null;
 
