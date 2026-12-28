@@ -1,6 +1,7 @@
 ---
 import ProductHeading from "../../../components/product/ProductHeading.astro";
 import PageHeader from "../../../components/shared/PageHeader.astro";
+import Select from "../../../components/ui/Select.astro";
 import Button from "../../../components/ui/Button.astro";
 import ProductVisual from "../../../components/visuals/ProductVisual.astro";
 import type { Locale } from "../../../config/site.ts";
@@ -59,12 +60,12 @@ const filters = [
       {filters.map((filter) => (
         <label class="text-note text-muted-foreground block md:w-52">
           {filter.label}
-          <select name={filter.name} class="border-input bg-background text-foreground mt-1 block h-11 w-full rounded-md border px-3 text-base">
+          <Select name={filter.name} class="mt-1">
             <option value="">{t("filter.all")}</option>
             {filter.options.map((option) => (
               <option value={option.value}>{option.label}</option>
             ))}
-          </select>
+          </Select>
         </label>
       ))}
       <div class="flex min-h-11 items-center gap-4 self-end md:ms-auto">

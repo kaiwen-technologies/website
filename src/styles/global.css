@@ -87,6 +87,32 @@
   ::selection {
     background: color-mix(in oklab, var(--ring) 30%, transparent);
   }
+  /* A thin scrollbar without arrow buttons. Touch screens keep their own. */
+  @media (hover: hover) {
+    ::-webkit-scrollbar {
+      width: 0.625rem;
+      height: 0.625rem;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      border: 3px solid transparent;
+      border-radius: 1rem;
+      background: var(--scrollbar) padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--foreground);
+    }
+    /* Firefox. The standard properties would switch the rules above off in Chromium. */
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar) transparent;
+      }
+    }
+  }
   time,
   [data-numeric] {
     font-variant-numeric: tabular-nums;

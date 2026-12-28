@@ -45,15 +45,27 @@ test("the theme choice survives a reload", async ({ page }) => {
   await expect(root).toHaveClass(/dark/);
 });
 
+test("the styled select list opens and takes a choice", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "other browsers open the system list, which a test cannot click");
+  await page.goto("/products/");
+  const select = page.getByLabel("Platform");
+  await select.click();
+  await page.getByRole("option", { name: "macOS" }).click();
+  await expect(select).toHaveValue("macos");
+  await expect(page).toHaveURL(/platform=macos/);
+});
+
 test("filters narrow the list, live in the address and can be cleared", async ({ page }) => {
   await page.goto("/products/");
   const items = page.locator("[data-product]:visible");
   const all = await items.count();
+  const desktop = await page.locator("[data-product][data-category=desktop]").count();
+  expect(desktop).toBeLessThan(all);
   await page.getByLabel("Category").selectOption("desktop");
-  await expect(items).toHaveCount(2);
+  await expect(items).toHaveCount(desktop);
   await expect(page).toHaveURL(/category=desktop/);
   await page.reload();
-  await expect(items).toHaveCount(2);
+  await expect(items).toHaveCount(desktop);
   await page.getByLabel("Platform").selectOption("python");
   await expect(items).toHaveCount(0);
   await page.locator("[data-filter-clear]").click();
@@ -132,7 +144,8 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("content, navigation and downloads still work", async ({ page }) => {
     await page.goto("/products/");
-    await expect(page.locator("[data-product]")).toHaveCount(6);
+    await expect(page.locator("[data-product]").first()).toBeVisible();
+    await expect(page.locator("[data-product][hidden]")).toHaveCount(0);
     await expect(page.locator("[data-filters]")).toBeHidden();
     await page.goto("/contact/");
     await expect(page.locator('main a[href^="mailto:support@"]')).toBeVisible();

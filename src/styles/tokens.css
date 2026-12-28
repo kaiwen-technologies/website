@@ -9,6 +9,7 @@
   --surface: oklch(0.968 0 0);
   --border: oklch(0.9 0 0);
   --ring: oklch(0.525 0.158 261.98);
+  --scrollbar: color-mix(in oklab, var(--foreground) 48%, transparent);
 
   --page-width: 77.5rem;
   --reading-width: 44rem;

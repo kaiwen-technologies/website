@@ -102,9 +102,14 @@ const needs = products.flatMap((product) => {
         <p class="text-lead text-muted-foreground mt-3">{t("home.desktop.body")}</p>
         <div class="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
           {applications.map((product) => (
-            <article class="flex flex-col gap-6">
-              <ProductVisual product={product} locale={locale} sizes="(min-width: 48rem) 38rem, 94vw" />
-              <ProductHeading product={product} locale={locale} class="flex-1" />
+            <article class="flex flex-col gap-6 md:last:odd:col-span-2 md:last:odd:grid md:last:odd:grid-cols-2 md:last:odd:gap-x-10">
+              <ProductVisual
+                product={product}
+                locale={locale}
+                sizes="(min-width: 48rem) 38rem, 94vw"
+                class="md:in-[article:last-child:nth-child(odd)]:row-span-2"
+              />
+              <ProductHeading product={product} locale={locale} class="flex-1 md:in-[article:last-child:nth-child(odd)]:self-end" />
               <DownloadPanel product={product} locale={locale} />
             </article>
           ))}

@@ -17,21 +17,21 @@ const viewports = [
   [1920, 1080],
 ] as const;
 
-const watch = (page: Page) => {
+const watch = (page: Page, baseURL: string) => {
   const problems: string[] = [];
   page.on("console", (message) => ["error", "warning"].includes(message.type()) && problems.push(message.text()));
   page.on("pageerror", (error) => problems.push(error.message));
   page.on("requestfailed", (request) => problems.push(`failed: ${request.url()}`));
   page.on(
     "request",
-    (request) => !/^(data|blob):/.test(request.url()) && new URL(request.url()).host !== "127.0.0.1:4321" && problems.push(`external: ${request.url()}`),
+    (request) => !/^(data|blob):/.test(request.url()) && new URL(request.url()).origin !== baseURL && problems.push(`external: ${request.url()}`),
   );
   return problems;
 };
 
 for (const path of paths) {
-  test(`${path} fits every width and logs nothing`, async ({ page }) => {
-    const problems = watch(page);
+  test(`${path} fits every width and logs nothing`, async ({ page, baseURL }) => {
+    const problems = watch(page, baseURL!);
     await page.goto(path, { waitUntil: "load" });
     for (const [width, height] of viewports) {
       await page.setViewportSize({ width, height });

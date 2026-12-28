@@ -80,7 +80,7 @@ export const tr: Record<keyof typeof en, string> = {
   "home.source": "Kaynak kodunu görün",
   "home.mark": "Kaiwen işareti. Üç parçası Kaiwen Agent, Kaiwen UI ve Kaiwen Gateway sayfalarını açar.",
   "home.desktop.title": "Windows için küçük araçlar",
-  "home.desktop.body": "Sistem tepsisinde duran ve her biri tek bir iş yapan iki araç.",
+  "home.desktop.body": "Sistem tepsisinde duran ve her biri tek bir iş yapan araçlar.",
   "home.ecosystem.title": "Birini de kullanın, birkaçını da",
   "home.ecosystem.body":
     "Her proje tek başına kurulur. Koddan çok alışkanlık paylaşırlar: açık sınırlar, test edilmiş iddialar ve okuyabileceğiniz bir kaynak kodu.",
@@ -100,7 +100,7 @@ export const tr: Record<keyof typeof en, string> = {
   "home.founder.link": "Kurucuyla tanışın",
   "products.title": "Ürünler",
   "products.description": "Kaiwen Technologies'in ajan çalışma zamanı, ses geçidi, tasarım sistemi, model araçları ve Windows uygulamaları.",
-  "products.lead": "Altı proje; her biri güncel durumu ve bilinen sınırlarıyla.",
+  "products.lead": "Tüm projeler, güncel durumları ve bilinen sınırlarıyla.",
   "filter.category": "Kategori",
   "filter.platform": "Platform",
   "filter.status": "Durum",

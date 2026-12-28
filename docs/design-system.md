@@ -10,6 +10,8 @@ The base is [Kaiwen UI](https://ui.kaiwen.com.tr): its neutral tokens, button an
 
 **The home page mark.** Each blade is a window onto one product. It is the one large gesture of the site; keep everything around it quiet.
 
+**Drop-downs and scrollbars.** `Select.astro` is a native `select` with a styled list where the browser supports it, and the system list elsewhere. Scrollbars are thin, without arrows; the rules are in `global.css`.
+
 ## Change the theme
 
 - Colors, tones, spacing and header height: `src/styles/tokens.css`, with a light and a dark value.

@@ -1,0 +1,88 @@
+---
+/**
+ * A native select. Browsers with customizable selects (`appearance: base-select`) also get a list in the
+ * site's own style; the others open their system list. Keyboard, screen readers and forms work in both.
+ */
+import type { HTMLAttributes } from "astro/types";
+import { ChevronDown } from "@lucide/astro";
+
+type Props = HTMLAttributes<"select">;
+const { class: className, ...rest } = Astro.props;
+---
+
+<span class:list={["relative block", className]}>
+  <select class="select border-input bg-background text-foreground block h-11 w-full rounded-md border ps-3 pe-10 text-base font-normal" {...rest}>
+    <slot />
+  </select>
+  <ChevronDown size={16} aria-hidden="true" class="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2" />
+</span>
+
+<style is:global>
+  .select {
+    appearance: none;
+    cursor: pointer;
+    transition: border-color var(--k-duration-base);
+  }
+  .select:hover {
+    border-color: var(--muted-foreground);
+  }
+  @supports (appearance: base-select) {
+    .select,
+    .select::picker(select) {
+      appearance: base-select;
+    }
+    .select {
+      display: flex;
+      align-items: center;
+    }
+    .select::picker-icon {
+      display: none;
+    }
+    .select::picker(select) {
+      margin-block: 0.375rem;
+      padding: 0.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--k-radius-lg);
+      background: var(--background);
+      color: var(--foreground);
+      box-shadow: var(--shadow-floating);
+    }
+    .select option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 2.75rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: var(--k-radius-md);
+      outline: none;
+    }
+    .select option:is(:hover, :focus-visible) {
+      background: var(--surface);
+    }
+    .select option:checked {
+      font-weight: 600;
+    }
+    /* The chosen option carries a small blade, like the lists on product pages. */
+    .select option::checkmark {
+      content: "";
+      order: 1;
+      width: 0.625rem;
+      height: 0.875rem;
+      border-radius: 1px 5px 1px 5px;
+      background: currentColor;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .select::picker(select) {
+        transition:
+          opacity 0.14s var(--ease),
+          translate 0.14s var(--ease);
+      }
+      @starting-style {
+        .select:open::picker(select) {
+          opacity: 0;
+          translate: 0 -0.25rem;
+        }
+      }
+    }
+  }
+</style>

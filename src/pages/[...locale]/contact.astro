@@ -1,5 +1,6 @@
 ---
 import PageHeader from "../../components/shared/PageHeader.astro";
+import Select from "../../components/ui/Select.astro";
 import Button from "../../components/ui/Button.astro";
 import CopyButton from "../../components/ui/CopyButton.astro";
 import { businessPhone, channels } from "../../config/contact.ts";
@@ -72,20 +73,20 @@ const field = "border-input bg-background mt-1.5 block w-full rounded-md border 
       <div class="mt-6 grid gap-5">
         <label class="font-medium">
           {t("contact.compose.topic")}
-          <select name="channel" class:list={[field, "h-11"]}>
+          <Select name="channel" class="mt-1.5">
             {channels.map((channel) => (
               <option value={channel.email}>{channel.title[locale]}</option>
             ))}
-          </select>
+          </Select>
         </label>
         <label class="font-medium">
           {t("contact.compose.product")}
-          <select name="product" class:list={[field, "h-11"]}>
+          <Select name="product" class="mt-1.5">
             <option value="">{t("contact.compose.none")}</option>
             {products.map((product) => (
               <option>{product.name}</option>
             ))}
-          </select>
+          </Select>
         </label>
         <div>
           <label for="message" class="font-medium">
