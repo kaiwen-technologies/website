@@ -7,3 +7,9 @@ minimumReleaseAgeExclude:
   - "@kaiwen-ui/core@0.1.1"
   - "@kaiwen-ui/tokens@0.1.1"
   - "@kaiwen-ui/web@0.1.1"
+# svgo, which Astro uses only during the build, still asks for versions with published advisories.
+# Remove these lines when `pnpm audit` stays clean without them.
+overrides:
+  "svgo@4>css-what": ^8.1.0
+  "css-select@6>css-what": ^8.1.0
+  "css-select@6>domutils": ^4.0.3
