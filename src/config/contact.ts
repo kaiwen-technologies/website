@@ -1,7 +1,7 @@
 import type { Localized } from "../schemas/common.ts";
 
 export interface Profile {
-  id: "github" | "huggingface" | "npm" | "x" | "linkedin" | "github-founder";
+  id: "github" | "huggingface" | "npm" | "x" | "linkedin" | "instagram" | "github-founder" | "linkedin-founder";
   label: string;
   url: string;
   /** Footer and Organization structured data, or the founder page and Person data. */
@@ -13,9 +13,11 @@ export const profiles: Profile[] = [
   { id: "github", label: "GitHub", url: "https://github.com/kaiwen-technologies", scope: "organization" },
   { id: "huggingface", label: "Hugging Face", url: "https://huggingface.co/kaiwen-technologies", scope: "organization" },
   { id: "x", label: "X", url: "https://x.com/KaiwenTech", scope: "organization" },
+  { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/company/kaiwen-technologies/", scope: "organization" },
+  { id: "instagram", label: "Instagram", url: "https://www.instagram.com/kaiwentechnologies/", scope: "organization" },
   { id: "github-founder", label: "GitHub", url: "https://github.com/ImtheKaiwen", scope: "founder" },
   { id: "npm", label: "npm", url: "https://www.npmjs.com/~imthekaiwen", scope: "founder" },
-  { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/kerem-keskino%C4%9Flu-977387299/", scope: "founder" },
+  { id: "linkedin-founder", label: "LinkedIn", url: "https://www.linkedin.com/in/kerem-keskino%C4%9Flu-977387299/", scope: "founder" },
 ];
 
 export interface Channel {
