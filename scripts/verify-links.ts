@@ -2,7 +2,7 @@
 import { glob, readFile } from "node:fs/promises";
 
 /** These answer automated requests with an error although the page exists for visitors. */
-const unreliable = new Set(["www.npmjs.com", "www.linkedin.com"]);
+const unreliable = new Set(["www.npmjs.com", "www.linkedin.com", "www.instagram.com"]);
 
 const links = new Map<string, string>();
 for await (const file of glob("dist/**/*.html")) {
