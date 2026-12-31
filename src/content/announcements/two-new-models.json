@@ -1,0 +1,15 @@
+{
+  "id": "two-new-models",
+  "type": "roadmap",
+  "status": "active",
+  "placement": "home-updates",
+  "priority": 10,
+  "title": { "en": "Two new models are on the way", "tr": "İki yeni model yolda" },
+  "description": {
+    "en": "We are working on them. Names and test results will be here when they are ready.",
+    "tr": "Üzerinde çalışıyoruz. Hazır olduklarında adlarını ve test sonuçlarını burada paylaşacağız."
+  },
+  "cta": { "label": { "en": "Research", "tr": "Araştırmalar" }, "url": "/research/" },
+  "startAt": "2026-12-31T00:00:00+03:00",
+  "endAt": "2027-02-01T00:00:00+03:00"
+}
