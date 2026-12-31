@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { announcementSchema } from "./schemas/announcement.ts";
 import { slug } from "./schemas/common.ts";
 import { productSchema } from "./schemas/product.ts";
 import { researchSchema } from "./schemas/research.ts";
@@ -18,6 +19,12 @@ const research = defineCollection({
   schema: researchSchema,
 });
 
+const announcements = defineCollection({
+  // The browser tests build the site with sample entries from another folder.
+  loader: glob({ base: process.env.ANNOUNCEMENTS_DIR ?? "./src/content/announcements", pattern: "*.json", generateId }),
+  schema: ({ image }) => announcementSchema(image),
+});
+
 /** Files live in `journal/<locale>/<slug>.md`. The same slug in both folders links the translations. */
 const journal = defineCollection({
   loader: glob({ base: "./src/content/journal", pattern: "{en,tr}/*.{md,mdx}", generateId }),
@@ -33,4 +40,4 @@ const journal = defineCollection({
     .strict(),
 });
 
-export const collections = { products, research, journal };
+export const collections = { products, research, announcements, journal };

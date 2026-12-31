@@ -1,13 +1,13 @@
 name: Deploy
 
-# A push deploys the code. The schedule looks for new releases and package versions, and deploys only
-# when the content changed. The last deployed snapshot is kept in the Actions cache, so the workflow
+# A push deploys the code. The schedule looks for new releases and package versions, and for announcements
+# that started or ended, and deploys only when the content changed. The last deployed snapshot is kept in the Actions cache, so the workflow
 # never writes to the repository. See docs/deployment.md.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,60 @@
+---
+/** One announcement in the same layout as a product row. Without a picture the words stand on the panel. */
+import { Image } from "astro:assets";
+import type { Locale } from "../../config/site.ts";
+import { getAnnouncements } from "../../lib/data.ts";
+import AnnouncementLink from "./AnnouncementLink.astro";
+import AnnouncementMeta from "./AnnouncementMeta.astro";
+import RemoveEnded from "./RemoveEnded.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const [item] = await getAnnouncements("home-highlight");
+const picture = item?.image?.[locale];
+const tone = item?.theme === "neutral" ? undefined : item?.theme;
+const panel = ["blade overflow-hidden", tone ? "bg-tone text-tone-ink" : "bg-foreground text-background"];
+---
+
+{item && (
+  <>
+    <section class="wrap pb-20 lg:pb-28" aria-labelledby="highlight-title" data-pagefind-ignore>
+      {picture ? (
+        <div data-announcement={item.id} data-ends={item.endAt} class="grid items-center gap-x-14 gap-y-6 lg:grid-cols-12">
+          <div data-tone={tone} class:list={[panel, "lg:col-span-7"]}>
+            <Image
+              src={picture.src}
+              alt={picture.alt}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 80rem) 44rem, (min-width: 64rem) 56vw, 94vw"
+              quality={86}
+              loading="lazy"
+              class="h-auto w-full"
+            />
+          </div>
+          <div class="lg:col-span-5">
+            <h2 id="highlight-title" class="text-section">
+              {item.title[locale]}
+            </h2>
+            <p class="text-lead text-muted-foreground mt-3">{item.description[locale]}</p>
+            <AnnouncementMeta item={item} locale={locale} />
+            <AnnouncementLink item={item} locale={locale} class="mt-6" />
+          </div>
+        </div>
+      ) : (
+        <div data-announcement={item.id} data-ends={item.endAt} data-tone={tone} class:list={[panel, "p-8 sm:p-14"]}>
+          <div class="max-w-[42rem]">
+            <h2 id="highlight-title" class="text-section">
+              {item.title[locale]}
+            </h2>
+            <p class="text-lead mt-4">{item.description[locale]}</p>
+            <AnnouncementMeta item={item} locale={locale} />
+            <AnnouncementLink item={item} locale={locale} class="mt-6 border-current! bg-transparent! text-inherit! hover:underline" />
+          </div>
+        </div>
+      )}
+    </section>
+    <RemoveEnded />
+  </>
+)}

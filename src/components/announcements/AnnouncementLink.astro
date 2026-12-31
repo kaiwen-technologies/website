@@ -1,0 +1,30 @@
+---
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import { getProducts, type Announcement } from "../../lib/data.ts";
+import { href } from "../../lib/paths.ts";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  item: Announcement;
+  locale: Locale;
+  class?: string;
+}
+const { item, locale, class: className } = Astro.props;
+const t = useTranslations(locale);
+const { cta, reference } = item;
+const product = reference && "product" in reference ? (await getProducts()).find(({ id }) => id === reference.product) : undefined;
+const event = reference && "event" in reference ? reference.event : undefined;
+// Its own link first, then the product or event it is about.
+const link = cta
+  ? { url: cta.url, label: cta.label[locale] }
+  : product
+    ? { url: `/products/${product.slug}/`, label: t("announcement.product", { name: product.name }) }
+    : event && { url: event.url, label: t("announcement.event") };
+---
+
+{link && (
+  <Button href={link.url.startsWith("/") ? href(link.url, locale) : link.url} variant="outline" class={className}>
+    {link.label}
+  </Button>
+)}

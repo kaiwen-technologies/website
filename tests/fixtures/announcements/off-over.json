@@ -1,0 +1,17 @@
+{
+  "id": "off-over",
+  "type": "highlight",
+  "status": "active",
+  "placement": "home-updates",
+  "priority": 100,
+  "title": {
+    "en": "Over",
+    "tr": "Bitti"
+  },
+  "description": {
+    "en": "Must not be shown.",
+    "tr": "Gösterilmemeli."
+  },
+  "startAt": "2020-01-01T00:00:00Z",
+  "endAt": "2020-02-01T00:00:00Z"
+}

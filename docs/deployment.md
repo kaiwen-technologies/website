@@ -3,7 +3,7 @@
 `.github/workflows/deploy.yml` builds and deploys to GitHub Pages:
 
 - on every push to `main`,
-- every six hours, when a release or package version changed, or when the data is a week old,
+- every hour, when a release or package version changed, an announcement started or ended, a new year began, or the data is a week old,
 - by hand: Actions, Deploy, Run workflow.
 
 A failed check stops the deployment and the current site stays online. GitHub turns off scheduled workflows after 60 days without a commit; one click on the Actions page turns them on again.

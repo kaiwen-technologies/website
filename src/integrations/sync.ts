@@ -87,6 +87,14 @@ export function isOlderThan(snapshot: Snapshot, days: number, now = Date.now()):
   return times.length > 0 && now - Math.min(...times) > days * 86_400_000;
 }
 
+/** When the snapshot was last written. The deploy workflow keeps the last deployed copy, so there it is the time of that deployment. */
+export function newestFetch(snapshot: Snapshot): number {
+  return Math.max(
+    0,
+    ...[snapshot.repositories, snapshot.packages, snapshot.hub].flatMap((section) => Object.values(section).map((entry) => Date.parse(entry.fetchedAt))),
+  );
+}
+
 /** Identifies the content. Fetch times, counters and push dates change without anything new to publish. */
 export function contentHash(snapshot: Snapshot): string {
   const ignored = new Set(["fetchedAt", "metrics", "pushedAt"]);

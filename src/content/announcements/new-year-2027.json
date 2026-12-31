@@ -1,0 +1,25 @@
+{
+  "id": "new-year-2027",
+  "type": "highlight",
+  "status": "scheduled",
+  "placement": "home-highlight",
+  "priority": 10,
+  "theme": "neutral",
+  "title": { "en": "A new chapter begins.", "tr": "Yeni bir sayfa açılıyor." },
+  "description": {
+    "en": "New ideas. New systems. New possibilities.",
+    "tr": "Yeni fikirler. Yeni sistemler. Yeni olasılıklar."
+  },
+  "image": {
+    "en": {
+      "src": "../../assets/announcements/new-year-2027.webp",
+      "alt": "The year 2027 in large white numbers. The zero is a firework of seven colored petals."
+    },
+    "tr": {
+      "src": "../../assets/announcements/new-year-2027.webp",
+      "alt": "Büyük beyaz rakamlarla 2027. Sıfırın yerinde yedi renkli yapraktan oluşan bir havai fişek var."
+    }
+  },
+  "startAt": "2027-01-01T00:00:00+03:00",
+  "endAt": "2027-01-11T00:00:00+03:00"
+}

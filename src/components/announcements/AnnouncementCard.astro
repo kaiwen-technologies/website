@@ -1,0 +1,36 @@
+---
+/** A picture with its words below. The parent decides how many stand side by side. */
+import { Image } from "astro:assets";
+import type { Locale } from "../../config/site.ts";
+import type { Announcement } from "../../lib/data.ts";
+import AnnouncementLink from "./AnnouncementLink.astro";
+import AnnouncementMeta from "./AnnouncementMeta.astro";
+
+interface Props {
+  item: Announcement;
+  locale: Locale;
+}
+const { item, locale } = Astro.props;
+const picture = item.image?.[locale];
+const tone = item.theme === "neutral" ? undefined : item.theme;
+---
+
+<article data-announcement={item.id} data-ends={item.endAt}>
+  {picture && (
+    <div data-tone={tone} class:list={["blade mb-5 overflow-hidden", tone ? "bg-tone" : "bg-foreground"]}>
+      <Image
+        src={picture.src}
+        alt={picture.alt}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 45vw, 94vw"
+        quality={86}
+        loading="lazy"
+        class="h-auto w-full"
+      />
+    </div>
+  )}
+  <h3 class="text-title">{item.title[locale]}</h3>
+  <p class="text-muted-foreground mt-2">{item.description[locale]}</p>
+  <AnnouncementMeta item={item} locale={locale} />
+  <AnnouncementLink item={item} locale={locale} class="mt-5" />
+</article>

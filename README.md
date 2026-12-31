@@ -27,7 +27,8 @@ pnpm preview
 | `pnpm format`                 | Formats every file                                       |
 | `pnpm test`                   | Unit tests                                               |
 | `pnpm verify:dist`            | Checks links, metadata, feeds and size budgets in `dist` |
-| `pnpm test:e2e`               | Browser and accessibility tests against `dist`           |
+| `pnpm build:samples`          | Builds sample announcements for the browser tests        |
+| `pnpm test:e2e`               | Browser and accessibility tests against both builds      |
 | `pnpm verify:links`           | Requests every external link                             |
 | `pnpm lighthouse [--desktop]` | Lighthouse scores for the main pages                     |
 | `pnpm social:generate`        | Makes images for social media posts from a JSON file     |
@@ -36,6 +37,7 @@ pnpm preview
 
 - [Architecture](docs/architecture.md)
 - [Change content](docs/content.md): products, packages, applications, models, articles, translations, contact details
+- [Announcements](docs/announcements.md): create, schedule and end them
 - [Design system](docs/design-system.md)
 - [Provider data](docs/integrations.md)
 - [Social media images](docs/social-cards.md)

@@ -4,11 +4,14 @@ import { staleAfterDays } from "../config/sources.ts";
 import generated from "../data/generated/snapshot.json";
 import { packageKey, repositoryKey } from "../integrations/sync.ts";
 import { snapshotSchema, type PackageData, type RepositoryData } from "../schemas/snapshot.ts";
+import type { Placement } from "../schemas/announcement.ts";
+import { announcementProblems, buildTime, visibleIn } from "./announcements.ts";
 import { catalogProblems, isPublished } from "./catalog.ts";
 import { downloadableReleases, installCommand, mergeReleases } from "./releases.ts";
 
 export type Product = CollectionEntry<"products">["data"];
 export type Research = CollectionEntry<"research">["data"];
+export type Announcement = CollectionEntry<"announcements">["data"];
 export type Article = CollectionEntry<"journal">;
 
 const snapshot = snapshotSchema.parse(generated);
@@ -29,6 +32,22 @@ export async function getResearch(): Promise<Research[]> {
     .map(({ data }) => data)
     .filter(isPublished)
     .sort((a, b) => a.order - b.order);
+}
+
+/** The only way pages read announcements. Drafts and entries outside their dates never leave this function. */
+export async function getAnnouncements(placement: Placement): Promise<Announcement[]> {
+  const entries = await getCollection("announcements");
+  const products = (await getProducts()).map(({ id }) => id);
+  const problems = announcementProblems(
+    entries.map(({ id, data }) => ({ file: id, data })),
+    products,
+  );
+  if (problems.length > 0) throw new Error(`Invalid announcements:\n${problems.join("\n")}`);
+  return visibleIn(
+    entries.map(({ data }) => data),
+    placement,
+    buildTime(),
+  );
 }
 
 export async function getArticles(locale: Locale): Promise<Article[]> {

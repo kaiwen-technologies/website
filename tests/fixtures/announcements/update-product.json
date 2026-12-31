@@ -1,0 +1,20 @@
+{
+  "id": "update-product",
+  "type": "product",
+  "status": "active",
+  "placement": "home-updates",
+  "priority": 5,
+  "title": {
+    "en": "Sample product news",
+    "tr": "Örnek ürün haberi"
+  },
+  "description": {
+    "en": "A line about a product, without a link of its own.",
+    "tr": "Kendi bağlantısı olmayan bir ürün satırı."
+  },
+  "reference": {
+    "product": "kaiwen-ui"
+  },
+  "startAt": "2026-01-01T00:00:00Z",
+  "endAt": "2090-01-01T00:00:00Z"
+}

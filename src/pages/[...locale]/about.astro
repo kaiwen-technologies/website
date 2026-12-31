@@ -1,4 +1,5 @@
 ---
+import StudioShowcase from "../../components/announcements/StudioShowcase.astro";
 import PageHeader from "../../components/shared/PageHeader.astro";
 import Button from "../../components/ui/Button.astro";
 import Mark from "../../components/ui/Mark.astro";
@@ -45,6 +46,7 @@ const t = useTranslations(locale);
       ))}
     </dl>
   </section>
+  <StudioShowcase locale={locale} />
   <section class="wrap pb-(--section)">
     <div class="grid gap-x-14 gap-y-6 border-t pt-12 lg:grid-cols-12">
       <h2 class="text-section lg:col-span-4">{t("about.now.title")}</h2>

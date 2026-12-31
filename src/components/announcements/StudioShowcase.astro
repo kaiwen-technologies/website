@@ -1,0 +1,29 @@
+---
+/** Artwork from campaigns and social posts, on the about page. */
+import type { Locale } from "../../config/site.ts";
+import { useTranslations } from "../../i18n/index.ts";
+import { getAnnouncements } from "../../lib/data.ts";
+import AnnouncementCard from "./AnnouncementCard.astro";
+import RemoveEnded from "./RemoveEnded.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const items = await getAnnouncements("about-studio");
+---
+
+{items.length > 0 && (
+  <>
+    <section class="wrap pb-(--section)" data-pagefind-ignore>
+      <h2 class="text-section">{t("announcement.studio.title")}</h2>
+      <div class="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
+        {items.map((item) => (
+          <AnnouncementCard item={item} locale={locale} />
+        ))}
+      </div>
+    </section>
+    <RemoveEnded />
+  </>
+)}

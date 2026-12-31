@@ -1,0 +1,44 @@
+---
+/** Short lines without pictures, in the style of the release list. */
+import type { Locale } from "../../config/site.ts";
+import { formatDate, useTranslations } from "../../i18n/index.ts";
+import { dayOf } from "../../lib/announcements.ts";
+import { getAnnouncements } from "../../lib/data.ts";
+import Badge from "../ui/Badge.astro";
+import AnnouncementLink from "./AnnouncementLink.astro";
+import RemoveEnded from "./RemoveEnded.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const items = await getAnnouncements("home-updates");
+const dateOf = (item: (typeof items)[number]) => dayOf(item.reference && "event" in item.reference ? item.reference.event.startsAt : item.startAt);
+---
+
+{items.length > 0 && (
+  <>
+    <section class="wrap border-t py-16" data-pagefind-ignore>
+      <h2 class="text-section">{t("announcement.updates.title")}</h2>
+      <ul class="mt-6 divide-y border-y">
+        {items.map((item) => (
+          <li data-announcement={item.id} data-ends={item.endAt} class="grid items-center gap-x-10 gap-y-3 py-5 md:grid-cols-[1fr_auto]">
+            <div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h3 class="font-sans text-[1rem] tracking-normal">{item.title[locale]}</h3>
+                <Badge>{t(`announcement.type.${item.type}`)}</Badge>
+                <time datetime={dateOf(item)} class="text-note text-muted-foreground">
+                  {formatDate(dateOf(item), locale)}
+                </time>
+              </div>
+              <p class="text-muted-foreground reading mt-1">{item.description[locale]}</p>
+            </div>
+            <AnnouncementLink item={item} locale={locale} class="justify-self-start" />
+          </li>
+        ))}
+      </ul>
+    </section>
+    <RemoveEnded />
+  </>
+)}

@@ -1,0 +1,17 @@
+{
+  "id": "off-stopped",
+  "type": "highlight",
+  "status": "expired",
+  "placement": "home-highlight",
+  "priority": 100,
+  "title": {
+    "en": "Stopped by hand",
+    "tr": "Elle kapatılmış"
+  },
+  "description": {
+    "en": "Must not be shown.",
+    "tr": "Gösterilmemeli."
+  },
+  "startAt": "2026-01-01T00:00:00Z",
+  "endAt": "2090-01-01T00:00:00Z"
+}
