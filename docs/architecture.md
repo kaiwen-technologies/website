@@ -20,7 +20,7 @@ Applications, packages, downloads, open source and the changelog are views of th
 
 | Folder             | Content                                                                            |
 | ------------------ | ---------------------------------------------------------------------------------- |
-| `src/content`      | Products, research, journal articles                                               |
+| `src/content`      | Products, research, announcements, journal articles                                |
 | `src/config`       | Site name, contact channels, profiles, navigation, trusted accounts, old addresses |
 | `src/i18n`         | Interface text and formatting                                                      |
 | `src/schemas`      | Shape of records and of the snapshot                                               |
@@ -38,6 +38,8 @@ Applications, packages, downloads, open source and the changelog are views of th
 **Data is fetched in the workflow, not in the browser.** Visitors do not depend on provider limits or uptime, and no token can leak. A provider that fails keeps its last good entry.
 
 **The snapshot is not committed by automation.** The deploy workflow keeps the last deployed copy in the Actions cache, so no workflow needs write access to the repository. The committed copy is the fallback.
+
+**Announcements follow the clock without a server.** The deploy workflow compares what is active now with what was active at the last deployment, and builds again when they differ. A page that is older than the end of an announcement removes it by itself. See `docs/announcements.md`.
 
 **The security policy is a meta element,** because GitHub Pages cannot send headers. `frame-ancestors` and `X-Frame-Options` are therefore not available.
 

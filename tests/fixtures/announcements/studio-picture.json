@@ -1,0 +1,27 @@
+{
+  "id": "studio-picture",
+  "type": "studio",
+  "status": "active",
+  "placement": "about-studio",
+  "priority": 2,
+  "title": {
+    "en": "Sample campaign",
+    "tr": "Örnek kampanya"
+  },
+  "description": {
+    "en": "With a picture.",
+    "tr": "Resimli."
+  },
+  "image": {
+    "en": {
+      "src": "../../../src/assets/announcements/new-year-2027.webp",
+      "alt": "Sample picture"
+    },
+    "tr": {
+      "src": "../../../src/assets/announcements/new-year-2027.webp",
+      "alt": "Örnek resim"
+    }
+  },
+  "startAt": "2026-01-01T00:00:00Z",
+  "endAt": "2090-01-01T00:00:00Z"
+}

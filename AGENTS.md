@@ -28,11 +28,15 @@ pnpm social:generate path/to/card.json
 
 It fills in names, versions, dates, colors and logos from the verified records. Read `docs/social-cards.md` first. Numbers you write yourself need a `source`. Keep files about unannounced work out of this public repository.
 
+## Announcements
+
+One JSON file in `src/content/announcements`, no code. Read `docs/announcements.md`. Do not invent dates, events or plans, and do not commit one for unannounced work.
+
 ## Before you finish
 
 ```bash
 pnpm format && pnpm lint && pnpm check && pnpm test
-pnpm build && pnpm verify:dist && pnpm test:e2e
+pnpm build && pnpm verify:dist && pnpm build:samples && pnpm test:e2e
 ```
 
 Look at changed pages in both themes, both languages, and at 320 and 1440 pixels.

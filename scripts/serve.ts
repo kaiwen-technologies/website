@@ -6,7 +6,7 @@ import { createGzip } from "node:zlib";
 
 /**
  * Serves dist the way GitHub Pages does: gzip, a redirect to the trailing slash and 404.html for missing pages.
- * Usage: node scripts/serve.ts [--port 4321] [--base /website/]
+ * Usage: node scripts/serve.ts [--port 4321] [--base /website/] [--dir dist]
  */
 const types: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -73,6 +73,6 @@ if (import.meta.main) {
   };
   const port = Number(option("port", "4321"));
   const base = option("base", "/");
-  await serve({ port, base });
+  await serve({ port, base, directory: option("dir", "dist") });
   console.log(`http://127.0.0.1:${port}${base}`);
 }

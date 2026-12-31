@@ -1,0 +1,15 @@
+---
+/**
+ * The site is static, so a page may be older than the end of an announcement. This runs right after the section is
+ * read and before it is drawn, removes what has ended, and removes the section when nothing is left.
+ * Place it directly after the section.
+ */
+---
+
+<script is:inline>
+  {
+    const section = document.currentScript.previousElementSibling;
+    for (const item of section.querySelectorAll("[data-ends]")) if (Date.parse(item.dataset.ends) <= Date.now()) item.remove();
+    if (!section.querySelector("[data-ends]")) section.remove();
+  }
+</script>

@@ -74,6 +74,10 @@ Text.
 
 `draft: true` or a future date keeps it out of the build. A future date is not published by itself; the next deployment does it. The journal, its menu entry and `/blog/rss.xml` appear in a language with its first article.
 
+## Announce something
+
+See [Announcements](announcements.md).
+
 ## Translate
 
 - Interface text: the same key in `src/i18n/en.ts` and `src/i18n/tr.ts`. The type check fails when one is missing.

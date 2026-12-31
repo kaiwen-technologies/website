@@ -1,0 +1,17 @@
+{
+  "id": "off-later",
+  "type": "highlight",
+  "status": "scheduled",
+  "placement": "home-updates",
+  "priority": 100,
+  "title": {
+    "en": "Later",
+    "tr": "Sonra"
+  },
+  "description": {
+    "en": "Must not be shown.",
+    "tr": "Gösterilmemeli."
+  },
+  "startAt": "2089-01-01T00:00:00Z",
+  "endAt": "2090-01-01T00:00:00Z"
+}

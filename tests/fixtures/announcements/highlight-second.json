@@ -1,0 +1,17 @@
+{
+  "id": "highlight-second",
+  "type": "highlight",
+  "status": "active",
+  "placement": "home-highlight",
+  "priority": 10,
+  "title": {
+    "en": "Lower priority",
+    "tr": "Düşük öncelik"
+  },
+  "description": {
+    "en": "Must not be shown.",
+    "tr": "Gösterilmemeli."
+  },
+  "startAt": "2026-01-01T00:00:00Z",
+  "endAt": "2090-01-01T00:00:00Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "update-event",
+  "type": "event",
+  "status": "active",
+  "placement": "home-updates",
+  "priority": 9,
+  "title": {
+    "en": "Sample event with a long title that has to wrap on a small phone",
+    "tr": "Küçük bir telefonda alt satıra geçmesi gereken uzun başlıklı örnek etkinlik"
+  },
+  "description": {
+    "en": "The date comes from the event.",
+    "tr": "Tarih etkinlikten gelir."
+  },
+  "reference": {
+    "event": {
+      "url": "https://github.com/kaiwen-technologies",
+      "startsAt": "2030-05-01T00:30:00+03:00",
+      "place": {
+        "en": "Istanbul",
+        "tr": "İstanbul"
+      }
+    }
+  },
+  "startAt": "2026-01-01T00:00:00Z",
+  "endAt": "2090-01-01T00:00:00Z"
+}

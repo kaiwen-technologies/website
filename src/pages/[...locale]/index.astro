@@ -1,4 +1,6 @@
 ---
+import AnnouncementList from "../../components/announcements/AnnouncementList.astro";
+import FeaturedHighlight from "../../components/announcements/FeaturedHighlight.astro";
 import DownloadPanel from "../../components/product/DownloadPanel.astro";
 import ProductHeading from "../../components/product/ProductHeading.astro";
 import Badge from "../../components/ui/Badge.astro";
@@ -61,6 +63,8 @@ const needs = products.flatMap((product) => {
     </div>
     <HeroMark locale={locale} />
   </section>
+
+  <FeaturedHighlight locale={locale} />
 
   <div class="wrap grid gap-y-20 lg:gap-y-28">
     {first && (
@@ -162,6 +166,8 @@ const needs = products.flatMap((product) => {
       ))}
     </dl>
   </section>
+
+  <AnnouncementList locale={locale} />
 
   <section class="wrap grid gap-x-14 gap-y-16 border-t py-16 lg:grid-cols-12">
     <div class="lg:col-span-7">

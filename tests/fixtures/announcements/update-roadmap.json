@@ -1,0 +1,16 @@
+{
+  "id": "update-roadmap",
+  "type": "roadmap",
+  "status": "active",
+  "placement": "home-updates",
+  "title": {
+    "en": "Sample roadmap line",
+    "tr": "Örnek yol haritası satırı"
+  },
+  "description": {
+    "en": "No link and no date are needed.",
+    "tr": "Bağlantı ve tarih gerekmez."
+  },
+  "startAt": "2026-01-01T00:00:00Z",
+  "endAt": "2090-01-01T00:00:00Z"
+}

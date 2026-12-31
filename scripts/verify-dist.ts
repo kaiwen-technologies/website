@@ -8,8 +8,9 @@ import { gzipSync } from "node:zlib";
 import sharp from "sharp";
 import { readAnalyticsToken } from "../src/config/analytics.ts";
 import { site } from "../src/config/site.ts";
+import { buildTime, isVisible } from "../src/lib/announcements.ts";
 import { snapshotSchema } from "../src/schemas/snapshot.ts";
-import { loadRecords, snapshotPath } from "./records.ts";
+import { loadAnnouncements, loadRecords, snapshotPath } from "./records.ts";
 
 const root = resolve(process.env.DIST ?? "dist");
 const base = process.env.SITE_BASE || "/";
@@ -192,6 +193,11 @@ check(feedCount >= 4, "feeds are missing");
 // Content that must not be published
 const { products, research } = await loadRecords();
 const hidden = [...products, ...research].filter((item) => item.visibility === "hidden");
+// The build is a few minutes old, so an entry that ended in the last hour may still be there. The page hides it by itself.
+const now = buildTime();
+const unseen = (await loadAnnouncements()).filter((item) => !isVisible(item, now) && !isVisible(item, now - 3_600_000));
+for (const [file, html] of pages)
+  for (const { id } of unseen) check(!html.includes(`data-announcement="${id}"`), `${urlOf(file)}: shows announcement "${id}", which is not active`);
 const secret =
   /(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{20,}|npm_[A-Za-z0-9]{30,}|hf_[A-Za-z0-9]{30,}|AIza[\w-]{30,}|sk-[A-Za-z0-9_-]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY)/;
 for (const file of files) {

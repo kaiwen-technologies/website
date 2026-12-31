@@ -1,12 +1,13 @@
 # Testing
 
-| Command             | Needs a build | Covers                                                                                                                                                                                        |
-| ------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm test`         | no            | Download selection, catalog rules, hidden products, provider answers, retries, fallback data, translations, release note cleaning, security policy, social cards in every template and format |
-| `pnpm verify:dist`  | yes           | HTML validity, titles, descriptions, canonical and language links, JSON-LD, internal links and anchors, social images, sitemap, feeds, size budgets, leaked credentials                       |
-| `pnpm test:e2e`     | yes           | Every page at eight sizes and in both themes with axe, search, menu, theme, filters, copy, contact form, old addresses, no JavaScript. Behavior also runs in Firefox and WebKit               |
-| `pnpm verify:links` | yes           | External links. npm, LinkedIn and Instagram refuse automated requests, so check those by hand                                                                                                 |
-| `pnpm lighthouse`   | yes           | Fails below 95 for performance and best practices, and below 100 for accessibility and SEO                                                                                                    |
+| Command              | Needs a build | Covers                                                                                                                                                                                                                      |
+| -------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm test`          | no            | Download selection, catalog rules, hidden products, provider answers, retries, fallback data, translations, release note cleaning, security policy, announcement dates and order, social cards in every template and format |
+| `pnpm verify:dist`   | yes           | HTML validity, titles, descriptions, canonical and language links, JSON-LD, internal links and anchors, social images, sitemap, feeds, size budgets, leaked credentials                                                     |
+| `pnpm build:samples` | no            | Builds the site with `tests/fixtures/announcements` into `dist-samples` and checks it. The browser tests need it                                                                                                            |
+| `pnpm test:e2e`      | yes           | Every page at eight sizes and in both themes with axe, search, menu, theme, filters, copy, contact form, old addresses, announcements, no JavaScript. Behavior also runs in Firefox and WebKit                              |
+| `pnpm verify:links`  | yes           | External links. npm, LinkedIn and Instagram refuse automated requests, so check those by hand                                                                                                                               |
+| `pnpm lighthouse`    | yes           | Fails below 95 for performance and best practices, and below 100 for accessibility and SEO                                                                                                                                  |
 
 The browser tests need `pnpm exec playwright install` once.
 

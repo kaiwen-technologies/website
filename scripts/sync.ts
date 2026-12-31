@@ -3,9 +3,10 @@
  * A source that fails keeps its last good entry. GITHUB_TOKEN is optional and only raises the rate limit.
  */
 import { appendFile, readFile, writeFile } from "node:fs/promises";
-import { contentHash, emptySnapshot, isOlderThan, planJobs, synchronize } from "../src/integrations/sync.ts";
+import { contentHash, emptySnapshot, isOlderThan, newestFetch, planJobs, synchronize } from "../src/integrations/sync.ts";
+import { timedContent } from "../src/lib/announcements.ts";
 import { snapshotSchema, type Snapshot } from "../src/schemas/snapshot.ts";
-import { loadRecords, snapshotPath } from "./records.ts";
+import { loadAnnouncements, loadRecords, snapshotPath } from "./records.ts";
 
 async function readPrevious(): Promise<Snapshot> {
   try {
@@ -27,7 +28,10 @@ if (jobs.length > 0 && failures.length === jobs.length) {
   process.exit(1);
 }
 
-const changed = contentHash(previous) !== contentHash(snapshot) || isOlderThan(previous, 7);
+// An announcement that started or ended since the last deployment, or a new year, is a change as well.
+const announcements = await loadAnnouncements();
+const timePassed = timedContent(announcements, newestFetch(previous)) !== timedContent(announcements, Date.now());
+const changed = timePassed || contentHash(previous) !== contentHash(snapshot) || isOlderThan(previous, 7);
 await writeFile(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`);
 console.log(`${jobs.length - failures.length} of ${jobs.length} sources updated. Content ${changed ? "changed" : "unchanged"}.`);
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);

@@ -1,0 +1,25 @@
+{
+  "id": "highlight-first",
+  "type": "highlight",
+  "status": "active",
+  "placement": "home-highlight",
+  "priority": 20,
+  "title": {
+    "en": "Sample highlight",
+    "tr": "Örnek duyuru"
+  },
+  "description": {
+    "en": "Sample text. It announces nothing.",
+    "tr": "Örnek metin. Bir duyuru değildir."
+  },
+  "cta": {
+    "label": {
+      "en": "All products",
+      "tr": "Tüm ürünler"
+    },
+    "url": "/products/"
+  },
+  "startAt": "2026-01-01T00:00:00Z",
+  "endAt": "2090-01-01T00:00:00Z",
+  "theme": "purple"
+}

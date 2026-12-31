@@ -1,0 +1,35 @@
+{
+  "id": "studio-review",
+  "type": "year-end",
+  "status": "active",
+  "placement": "about-studio",
+  "priority": 1,
+  "theme": "purple",
+  "title": {
+    "en": "Sample review",
+    "tr": "Örnek yıl özeti"
+  },
+  "description": {
+    "en": "With a picture on a color.",
+    "tr": "Renkli zeminde resimli."
+  },
+  "image": {
+    "en": {
+      "src": "../../../src/assets/announcements/new-year-2027.webp",
+      "alt": "Sample picture"
+    },
+    "tr": {
+      "src": "../../../src/assets/announcements/new-year-2027.webp",
+      "alt": "Örnek resim"
+    }
+  },
+  "cta": {
+    "label": {
+      "en": "Changelog",
+      "tr": "Sürüm geçmişi"
+    },
+    "url": "/changelog/"
+  },
+  "startAt": "2026-01-01T00:00:00Z",
+  "endAt": "2090-01-01T00:00:00Z"
+}
